@@ -1,0 +1,1052 @@
+[
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 898,
+    "exception": "AIServiceError",
+    "message": "Candidate generation ended without a validated result."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 1380,
+    "exception": "AIServiceError",
+    "message": "The model response contained an incomplete JSON object."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 480,
+    "exception": "StructuredOutputError",
+    "message": "The compact response contained no atomic phrases aligned to the exact claim."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 928,
+    "exception": "AIServiceError",
+    "message": "Load at least one patent before strategic analysis."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 951,
+    "exception": "AIServiceError",
+    "message": "Prior-art depth must be quick, standard, or deep."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 1295,
+    "exception": "TerminalAIServiceError",
+    "message": "f'OpenAI returned an incomplete response ({reason}). Retry once; if it repeats, run ./verify_installation.sh --api.'"
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 1299,
+    "exception": "TerminalAIServiceError",
+    "message": "f'OpenAI reported the request as {status}. Retry once; if it repeats, run ./verify_installation.sh --api.'"
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 1358,
+    "exception": "AIServiceError",
+    "message": "The model response did not contain a JSON object."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 106,
+    "exception": "AIServiceError",
+    "message": "The OpenAI Python package is not installed. Run run_patent_braker.sh again."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 115,
+    "exception": "AIServiceError",
+    "message": "f'The OpenAI client could not initialize ({exc.__class__.__name__}). Run ./verify_installation.sh --api; if needed, run ./run_patent_braker.sh --repair.'"
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 374,
+    "exception": "StructuredOutputError",
+    "message": "The section response contained no exact phrases that align to the claim."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 754,
+    "exception": "AIServiceError",
+    "message": "f'OpenAI returned an insufficiently distinct candidate twice: {detail}. Select Generate another workaround to make a fresh bounded attempt.'"
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 885,
+    "exception": "AIServiceError",
+    "message": "OpenAI returned an insufficiently distinct coordinated candidate twice. Generate again or change the workstream objective/constraints."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 1316,
+    "exception": "StructuredOutputError",
+    "message": "The model completed but did not return one complete JSON object. Patent Braker will use a staged or local recovery path when available."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 1307,
+    "exception": "TerminalAIServiceError",
+    "message": "OpenAI declined this request. Revise the input or configured model and try again."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "line": 1326,
+    "exception": "StructuredOutputError",
+    "message": "The model completed but its structured object did not match the required fields. Patent Braker will use a staged or local recovery path when available."
+  },
+  {
+    "file": "patent_braker/application.py",
+    "line": 81,
+    "exception": "ValueError",
+    "message": "runtime metadata is oversized"
+  },
+  {
+    "file": "patent_braker/application.py",
+    "line": 93,
+    "exception": "ValueError",
+    "message": "runtime URL is invalid"
+  },
+  {
+    "file": "patent_braker/config.py",
+    "line": 92,
+    "exception": "ConfigurationError",
+    "message": "Enter only an OpenAI model name, such as gpt-5.5. Do not paste an API key, claim text, or spaces into the model field."
+  },
+  {
+    "file": "patent_braker/config.py",
+    "line": 124,
+    "exception": "ConfigurationError",
+    "message": "f'The API key file does not exist: {target}\\nCreate it and paste exactly one OpenAI API key with no label or quotes.'"
+  },
+  {
+    "file": "patent_braker/config.py",
+    "line": 137,
+    "exception": "ConfigurationError",
+    "message": "f'The API key file is empty: {target}\\nPaste exactly the OpenAI API key into that file, then restart or test again.'"
+  },
+  {
+    "file": "patent_braker/config.py",
+    "line": 142,
+    "exception": "ConfigurationError",
+    "message": "OpenAI_API_Key must contain exactly one API key and no spaces, labels, equals sign, or extra lines."
+  },
+  {
+    "file": "patent_braker/config.py",
+    "line": 146,
+    "exception": "ConfigurationError",
+    "message": "The value in OpenAI_API_Key does not look like an OpenAI API key. Paste the complete value beginning with sk-."
+  },
+  {
+    "file": "patent_braker/config.py",
+    "line": 150,
+    "exception": "ConfigurationError",
+    "message": "The value in OpenAI_API_Key is too short to be a valid API key."
+  },
+  {
+    "file": "patent_braker/config.py",
+    "line": 130,
+    "exception": "ConfigurationError",
+    "message": "OpenAI_API_Key is unexpectedly large. It must contain only one API key."
+  },
+  {
+    "file": "patent_braker/config.py",
+    "line": 133,
+    "exception": "ConfigurationError",
+    "message": "f'The API key file could not be read: {exc}'"
+  },
+  {
+    "file": "patent_braker/jobs.py",
+    "line": 48,
+    "exception": "JobCancelled",
+    "message": "Canceled by the user."
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "line": 68,
+    "exception": "ValueError",
+    "message": "f'Unsafe instance-lock path: {lock_path}'"
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "line": 96,
+    "exception": "ValueError",
+    "message": "f'Refusing to use a symbolic-link sessions directory: {directory}'"
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "line": 100,
+    "exception": "ValueError",
+    "message": "f'The sessions path is not a directory: {directory}'"
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "line": 125,
+    "exception": "ValueError",
+    "message": "Explicit session directories may be used only by the already-running local service."
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "line": 88,
+    "exception": "RuntimeError",
+    "message": "Patent Braker is currently running. Close the browser application and stop its launching Terminal before clearing recent projects."
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 111,
+    "exception": "PatentSourceError",
+    "message": "Patent loading was canceled. No request continues in the background."
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 270,
+    "exception": "PatentSourceError",
+    "message": "The patent provider returned an empty page."
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 303,
+    "exception": "PatentSourceError",
+    "message": "No complete numbered claims could be reconstructed from this page. The provider may have changed its layout or returned an interstitial page. Open the source page normally and use Paste claim text instead."
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 308,
+    "exception": "PatentSourceError",
+    "message": "The page produced more than 500 claim records and was rejected as malformed."
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 322,
+    "exception": "PatentSourceError",
+    "message": "The page contained numbered fragments but no complete patent claim text."
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 317,
+    "exception": "PatentSourceError",
+    "message": "f'Claim {claim.number} exceeds the {MAX_CLAIM_CHARACTERS:,}-character claim safety limit.'"
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 233,
+    "exception": "PatentSourceError",
+    "message": "The patent provider exceeded the redirect safety limit."
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 237,
+    "exception": "PatentSourceError",
+    "message": "f'The patent page did not finish within {timeout_seconds} seconds. Check the connection, VPN, or provider availability, then retry.'"
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 241,
+    "exception": "PatentSourceError",
+    "message": "f'The patent page could not be reached ({exc.__class__.__name__}). Check DNS, firewall, proxy, or VPN settings, then retry.'"
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 183,
+    "exception": "PatentSourceError",
+    "message": "The patent provider redirected to an unsupported host, so the response was blocked."
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 192,
+    "exception": "PatentSourceError",
+    "message": "f'The patent provider returned HTTP {response.status_code}.'"
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 194,
+    "exception": "PatentSourceError",
+    "message": "f'The patent provider returned unsupported redirect status HTTP {response.status_code}.'"
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 198,
+    "exception": "PatentSourceError",
+    "message": "f\"The URL returned {content_type.split(';', 1)[0] or 'a non-HTML file'}, not a patent web page.\""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 203,
+    "exception": "PatentSourceError",
+    "message": "The patent page is larger than the 16 MB safety limit."
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 162,
+    "exception": "PatentSourceError",
+    "message": "The patent provider returned a redirect without a destination."
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 170,
+    "exception": "PatentSourceError",
+    "message": "The patent provider exceeded the five-redirect safety limit."
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 188,
+    "exception": "PatentSourceError",
+    "message": "f'The patent provider returned HTTP {response.status_code} and did not allow the automated reader. Open the source page in your normal browser, then use Paste claim text instead.'"
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 212,
+    "exception": "PatentSourceError",
+    "message": "The patent page exceeded the 16 MB safety limit while downloading."
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "line": 166,
+    "exception": "PatentSourceError",
+    "message": "The patent provider redirected to an unsupported host or page, so the response was blocked."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 64,
+    "exception": "ProjectLogicError",
+    "message": "Select at least one atomic or broad design lever."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 66,
+    "exception": "ProjectLogicError",
+    "message": "A workstream may contain at most 40 design levers."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 80,
+    "exception": "ProjectLogicError",
+    "message": "f'The exact wording for design lever {component.id} could not be aligned to the current claim. Remap the claim before generating another candidate.'"
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 157,
+    "exception": "ProjectLogicError",
+    "message": "The candidate did not preserve the exact selected-lever set."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 365,
+    "exception": "ProjectLogicError",
+    "message": "Select at least one candidate to assemble."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 368,
+    "exception": "ProjectLogicError",
+    "message": "The same candidate cannot be added to an assembly twice."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 488,
+    "exception": "ProjectLogicError",
+    "message": "That assembly conflict no longer exists."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 60,
+    "exception": "ProjectLogicError",
+    "message": "f'Design lever {component_id} no longer exists in this claim map.'"
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 167,
+    "exception": "ProjectLogicError",
+    "message": "A candidate edit did not identify any selected design lever."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 170,
+    "exception": "ProjectLogicError",
+    "message": "f'A candidate edit referenced unselected design levers: {unknown}'"
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 189,
+    "exception": "ProjectLogicError",
+    "message": "A candidate edit returned an empty replacement."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 191,
+    "exception": "ProjectLogicError",
+    "message": "A candidate edit did not materially change the selected claim language."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 222,
+    "exception": "ProjectLogicError",
+    "message": "The generated edits overlap each other. Patent Braker rejected the candidate instead of applying an ambiguous claim reconstruction."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 304,
+    "exception": "ProjectLogicError",
+    "message": "f'Candidate {candidate.id} no longer has an exact source-span record and cannot be assembled safely.'"
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 319,
+    "exception": "ProjectLogicError",
+    "message": "f'Candidate {candidate.id} contains internally overlapping edits.'"
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 444,
+    "exception": "ProjectLogicError",
+    "message": "Internal assembly regions overlap after conflict grouping."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 491,
+    "exception": "ProjectLogicError",
+    "message": "Choose one of the candidate options shown for this conflict."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 296,
+    "exception": "ProjectLogicError",
+    "message": "f'Candidate {candidate.id} has incomplete component provenance and cannot be assembled safely.'"
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 498,
+    "exception": "ProjectLogicError",
+    "message": "Enter the exact claim wording to use for the custom resolution."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 500,
+    "exception": "ProjectLogicError",
+    "message": "The custom conflict resolution is unexpectedly long."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "line": 509,
+    "exception": "ProjectLogicError",
+    "message": "Conflict resolution must be candidate, custom, or original."
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "line": 306,
+    "exception": "ValueError",
+    "message": "f'Every selected design lever must be addressed; missing IDs: {missing}'"
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "line": 309,
+    "exception": "ValueError",
+    "message": "f'Edits may not target unselected design levers: {extras}'"
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "line": 253,
+    "exception": "ValueError",
+    "message": "Component IDs must be positive integers."
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "line": 296,
+    "exception": "ValueError",
+    "message": "Targeted component IDs must be positive integers."
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "line": 355,
+    "exception": "ValueError",
+    "message": "Selected component IDs must be positive integers."
+  },
+  {
+    "file": "patent_braker/secure_io.py",
+    "line": 30,
+    "exception": "NotADirectoryError",
+    "message": "f'The parent path is not a directory: {parent}'"
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "line": 67,
+    "exception": "ValueError",
+    "message": "Unsupported Patent Braker project format."
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "line": 81,
+    "exception": "ValueError",
+    "message": "The project payload must be a JSON object."
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "line": 90,
+    "exception": "ValueError",
+    "message": "f'The project is {size / 1000000:.1f} MB and exceeds the {MAX_SESSION_BYTES / 1000000:.1f} MB safety limit. Archive or export older work before continuing.'"
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "line": 104,
+    "exception": "ValueError",
+    "message": "The project contains invalid or oversized claim text."
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "line": 58,
+    "exception": "ValueError",
+    "message": "The selected project must be a regular file; symbolic links and special files are not accepted."
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "line": 60,
+    "exception": "ValueError",
+    "message": "The selected project exceeds the supported size limit."
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "line": 63,
+    "exception": "ValueError",
+    "message": "f'The project could not be read: {exc}'"
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "line": 65,
+    "exception": "ValueError",
+    "message": "f'The project is not valid JSON: {exc}'"
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "line": 172,
+    "exception": "ValueError",
+    "message": "The project contains an invalid claim analysis."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 104,
+    "exception": "ValueError",
+    "message": "The claim map is not ready yet."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 109,
+    "exception": "ValueError",
+    "message": "The claim map is not ready yet."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 115,
+    "exception": "ValueError",
+    "message": "No saved candidate exists for this design lever."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 119,
+    "exception": "ValueError",
+    "message": "The requested candidate number is outside the saved history."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 125,
+    "exception": "ValueError",
+    "message": "That design workstream no longer exists."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 131,
+    "exception": "ValueError",
+    "message": "That candidate no longer exists in this project history."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 137,
+    "exception": "ValueError",
+    "message": "That claim assembly no longer exists."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 653,
+    "exception": "ValueError",
+    "message": "f'A project may contain at most {MAX_WORKSTREAMS} workstreams.'"
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 1085,
+    "exception": "ValueError",
+    "message": "The selected claim changed while this operation was running. Patent Braker discarded the late result; start the action again on the current claim."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 1135,
+    "exception": "ValueError",
+    "message": "Invalid saved-project filename."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 1142,
+    "exception": "ValueError",
+    "message": "That saved project is not a regular file and cannot be opened."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 1299,
+    "exception": "ValueError",
+    "message": "f'The saved project contains invalid {model.__name__} data.'"
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 486,
+    "exception": "ValueError",
+    "message": "This case does not contain a fetched patent document."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 489,
+    "exception": "ValueError",
+    "message": "That claim number was not reconstructed from the patent page."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 520,
+    "exception": "ValueError",
+    "message": "This Patent Braker project is no longer available. Return home and reopen the patent or saved project."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 735,
+    "exception": "ValueError",
+    "message": "f'A project may contain at most {MAX_CANDIDATES} candidates.'"
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 822,
+    "exception": "ValueError",
+    "message": "f'A project may contain at most {MAX_ASSEMBLIES} assemblies.'"
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 826,
+    "exception": "ValueError",
+    "message": "Only accepted candidates can be assembled. Review and accept each selected candidate first."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 880,
+    "exception": "ValueError",
+    "message": "Resolve every overlapping candidate conflict before accepting this assembly."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 914,
+    "exception": "ValueError",
+    "message": "f'A project may contain at most {MAX_REPORTS} strategic reports.'"
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 950,
+    "exception": "ValueError",
+    "message": "That strategic report no longer exists."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 952,
+    "exception": "ValueError",
+    "message": "That recommended workstream is outside the report."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 977,
+    "exception": "ValueError",
+    "message": "f'A project may contain at most {MAX_REPORTS} prior-art reports.'"
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 979,
+    "exception": "ValueError",
+    "message": "Prior-art basis must be original_claim, assembly, or custom."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 1013,
+    "exception": "ValueError",
+    "message": "That prior-art report no longer exists."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 1016,
+    "exception": "ValueError",
+    "message": "That source URL already exists in this prior-art report."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 1018,
+    "exception": "ValueError",
+    "message": "This prior-art report has reached its 100-reference limit."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 1046,
+    "exception": "ValueError",
+    "message": "f'A project may contain at most {MAX_FILING_VERSIONS} filing-package versions.'"
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 1049,
+    "exception": "ValueError",
+    "message": "Accept the assembled claim before building a filing-readiness package."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 1054,
+    "exception": "ValueError",
+    "message": "The parent filing-package version no longer exists."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 1140,
+    "exception": "ValueError",
+    "message": "That saved project is no longer available."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 694,
+    "exception": "ValueError",
+    "message": "Workstream name cannot be empty."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 704,
+    "exception": "ValueError",
+    "message": "Unsupported workstream status."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 784,
+    "exception": "ValueError",
+    "message": "Candidate status must be review, accepted, or rejected."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "line": 1052,
+    "exception": "ValueError",
+    "message": "One selected prior-art report no longer exists."
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "line": 33,
+    "exception": "ValueError",
+    "message": "Paste or select one complete patent claim before continuing."
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "line": 35,
+    "exception": "ValueError",
+    "message": "f'The selected text is {len(cleaned):,} characters, which is too large to be one claim. Select only the complete numbered claim, not the full patent document.'"
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "line": 146,
+    "exception": "ValueError",
+    "message": "The patent URL is unexpectedly long. Paste a normal Google Patents or Justia patent URL."
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "line": 148,
+    "exception": "ValueError",
+    "message": "Paste a Google Patents or Justia patent URL."
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "line": 156,
+    "exception": "ValueError",
+    "message": "Patent URLs containing embedded usernames or passwords are not accepted."
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "line": 162,
+    "exception": "ValueError",
+    "message": "Only standard HTTP/HTTPS ports are accepted for patent pages."
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "line": 169,
+    "exception": "ValueError",
+    "message": "Only Google Patents and Justia patent pages are accepted. Examples: https://patents.google.com/patent/US... or https://patents.justia.com/patent/..."
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "line": 174,
+    "exception": "ValueError",
+    "message": "The patent URL must use http or https."
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "line": 160,
+    "exception": "ValueError",
+    "message": "The patent URL contains an invalid network port."
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "line": 106,
+    "exception": "ValueError",
+    "message": "f'requirements.txt is not exactly pinned: {raw!r}'"
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "line": 335,
+    "exception": "ValueError",
+    "message": "Local API did not return a JSON object."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 349,
+    "exception": "ValueError",
+    "message": "f'{name} must be a list.'"
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 357,
+    "exception": "ValueError",
+    "message": "f'Select at least one item for {name}.'"
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 359,
+    "exception": "ValueError",
+    "message": "f'{name} may contain at most {maximum} items.'"
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 365,
+    "exception": "ValueError",
+    "message": "f'{name} must be a list.'"
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 374,
+    "exception": "ValueError",
+    "message": "f'Provide at least one item for {name}.'"
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 376,
+    "exception": "ValueError",
+    "message": "f'{name} may contain at most {maximum} items.'"
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 399,
+    "exception": "ValueError",
+    "message": "Select one complete numbered claim before analysis."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 447,
+    "exception": "ValueError",
+    "message": "The claim map is not ready yet."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 483,
+    "exception": "ValueError",
+    "message": "Explanation subject must be removed, inserted, or combined."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 524,
+    "exception": "ValueError",
+    "message": "Describe the product, process, or portfolio outcome in at least 20 characters."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 526,
+    "exception": "ValueError",
+    "message": "Describe the infringement or claim-language concern in at least 10 characters."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 608,
+    "exception": "ValueError",
+    "message": "Map the complete claim before generating a coordinated alternative."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 680,
+    "exception": "ValueError",
+    "message": "Explanation subject must be removed, inserted, or combined."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 799,
+    "exception": "ValueError",
+    "message": "Accept the assembled claim before building a filing-readiness package."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 810,
+    "exception": "ValueError",
+    "message": "Describe what should improve, or choose one of the suggested revision actions."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 870,
+    "exception": "ValueError",
+    "message": "Model must be a text value."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 886,
+    "exception": "ValueError",
+    "message": "autosave_sessions must be true or false."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 1252,
+    "exception": "ValueError",
+    "message": "This local API accepts JSON requests only."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 1255,
+    "exception": "ValueError",
+    "message": "Missing request length."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 1258,
+    "exception": "ValueError",
+    "message": "The request exceeds the 2 MB local safety limit."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 1265,
+    "exception": "ValueError",
+    "message": "The request body must be one JSON object."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 353,
+    "exception": "ValueError",
+    "message": "f'Every {name} item must be a whole number.'"
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 369,
+    "exception": "ValueError",
+    "message": "f'Every {name} item must be text.'"
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 408,
+    "exception": "JobCancelled",
+    "message": "Claim mapping was canceled."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 412,
+    "exception": "JobCancelled",
+    "message": "Claim mapping was canceled; the late result was discarded."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 464,
+    "exception": "JobCancelled",
+    "message": "Candidate generation was canceled; the late result was discarded."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 505,
+    "exception": "JobCancelled",
+    "message": "Deep comparison was canceled; the late result was discarded."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 564,
+    "exception": "JobCancelled",
+    "message": "Strategic Patent Intelligence was canceled."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 577,
+    "exception": "JobCancelled",
+    "message": "Strategic Patent Intelligence was canceled; the late result was discarded."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 581,
+    "exception": "ValueError",
+    "message": "The first patent did not contain a reconstructable numbered claim."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 616,
+    "exception": "ValueError",
+    "message": "Map the complete claim before generating a coordinated alternative."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 693,
+    "exception": "JobCancelled",
+    "message": "Candidate comparison was canceled; the late result was discarded."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 740,
+    "exception": "JobCancelled",
+    "message": "Prior-art discovery was canceled; the late result was discarded."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 779,
+    "exception": "ValueError",
+    "message": "That filing-readiness version no longer exists."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 804,
+    "exception": "ValueError",
+    "message": "One selected prior-art report no longer exists."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 826,
+    "exception": "JobCancelled",
+    "message": "Filing-readiness drafting was canceled; the late result was discarded."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 855,
+    "exception": "JobCancelled",
+    "message": "Connection test canceled; the late result was discarded."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 876,
+    "exception": "ValueError",
+    "message": "f'{name} must be a whole number between {minimum} and {maximum}.'"
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 1263,
+    "exception": "ValueError",
+    "message": "The request body is not valid UTF-8 JSON."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 543,
+    "exception": "JobCancelled",
+    "message": "Strategic Patent Intelligence was canceled."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 647,
+    "exception": "JobCancelled",
+    "message": "Coordinated candidate generation was canceled; the late result was discarded."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "line": 724,
+    "exception": "ValueError",
+    "message": "Prior-art basis must be original_claim, assembly, or custom."
+  }
+]

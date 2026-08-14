@@ -1,0 +1,450 @@
+[
+  {
+    "path": ".gitattributes",
+    "bytes": 119,
+    "sha256": "bac35c162ad7cb5490ee4f06d9cb8aab17f9a56f8d022eb49d227602453a43da",
+    "mode": "0o644",
+    "lines": 8
+  },
+  {
+    "path": ".github/workflows/quality.yml",
+    "bytes": 1252,
+    "sha256": "cdfd94dfdab24ee6b4f3e0dd6f8bb803fe64b48f6f4eecff7d12c1f369577c21",
+    "mode": "0o644",
+    "lines": 50
+  },
+  {
+    "path": ".gitignore",
+    "bytes": 482,
+    "sha256": "6a9a7be93f659304d8acdb77893172137f703b56d98c3620060b0999f20ed1ce",
+    "mode": "0o644",
+    "lines": 43
+  },
+  {
+    "path": "CONTRIBUTING.md",
+    "bytes": 4013,
+    "sha256": "b3a82251758f81fddf9160d9781561a0dd65212753f6c89fab0001add78942b3",
+    "mode": "0o644",
+    "lines": 83
+  },
+  {
+    "path": "LICENSE",
+    "bytes": 1078,
+    "sha256": "ca49a6ae39b67119edb87d4a6a13ba272a9c6cc4066a78261e5df16597e517fa",
+    "mode": "0o644",
+    "lines": 21
+  },
+  {
+    "path": "OpenAI_API_Key",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": "0o600",
+    "lines": 0
+  },
+  {
+    "path": "OpenAI_API_Key.example",
+    "bytes": 1,
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "mode": "0o644",
+    "lines": 1
+  },
+  {
+    "path": "PRIVACY.md",
+    "bytes": 2644,
+    "sha256": "1fc6d2a2f7de4125ea949a7d918f77f1a4a53901c8fdc568ae7fa3d31331934b",
+    "mode": "0o644",
+    "lines": 27
+  },
+  {
+    "path": "README.md",
+    "bytes": 20417,
+    "sha256": "344e39b8ba7b967b77dde9fff09e05a1655bf8b8cbb922fdf4a5fa30aca08d72",
+    "mode": "0o644",
+    "lines": 319
+  },
+  {
+    "path": "RELEASE_NOTES_5.2.0.md",
+    "bytes": 3796,
+    "sha256": "acce7140a585a86334f9c867b7230b2ea301069d94e511e38d6a0222f221e4ea",
+    "mode": "0o644",
+    "lines": 54
+  },
+  {
+    "path": "SECURITY.md",
+    "bytes": 2741,
+    "sha256": "1b595ef136063bf892e1b9d4187b07c88dda0475168ef047a5462350c8905db0",
+    "mode": "0o644",
+    "lines": 32
+  },
+  {
+    "path": "TECHNICAL_NOTES.md",
+    "bytes": 6502,
+    "sha256": "4d46030f0300816d20b4791b6711844cf5d0be94ae22c99b0a0d0fe301b0a6e7",
+    "mode": "0o644",
+    "lines": 73
+  },
+  {
+    "path": "Usage_Instructions.md",
+    "bytes": 13173,
+    "sha256": "6b7ce009c93f2d53e82fed2ddc8e0ca69b1955d4e2cd267b29951bb419b31780",
+    "mode": "0o644",
+    "lines": 342
+  },
+  {
+    "path": "Usage_Instructions.txt",
+    "bytes": 13173,
+    "sha256": "6b7ce009c93f2d53e82fed2ddc8e0ca69b1955d4e2cd267b29951bb419b31780",
+    "mode": "0o644",
+    "lines": 342
+  },
+  {
+    "path": "VALIDATION_REPORT.txt",
+    "bytes": 2073,
+    "sha256": "cb84147db16d6f0c3969ee877364bd40144e0f81c3878f33a34745d76cf33fd6",
+    "mode": "0o644",
+    "lines": 50
+  },
+  {
+    "path": "assets/patent_braker.svg",
+    "bytes": 965,
+    "sha256": "eb0a19ea5161427d5851c52bb8526d87867c8c35a87bc684abaec185850d14da",
+    "mode": "0o644",
+    "lines": 17
+  },
+  {
+    "path": "clear_recent_projects.sh",
+    "bytes": 409,
+    "sha256": "8ecf4c33ab74d8637c057cbe24eef3da66776b4d119463f43acd71113bbd6e41",
+    "mode": "0o755",
+    "lines": 13
+  },
+  {
+    "path": "create_desktop_shortcut.sh",
+    "bytes": 686,
+    "sha256": "f31c89052ea0c8b2c50693c004e609ef6762aa37663b471c1b34990ea4842e15",
+    "mode": "0o755",
+    "lines": 21
+  },
+  {
+    "path": "install_patent_braker.sh",
+    "bytes": 147,
+    "sha256": "a817f5e9841bf9d0d68c9739c9039ef649389a2db06e03754be971c3a6da66f9",
+    "mode": "0o755",
+    "lines": 4
+  },
+  {
+    "path": "install_patent_breaker.sh",
+    "bytes": 141,
+    "sha256": "17103362244a4a4cc7741efebac7ce6c666401c053dabbb4738001867b6a66f1",
+    "mode": "0o755",
+    "lines": 4
+  },
+  {
+    "path": "patent_braker/__init__.py",
+    "bytes": 104,
+    "sha256": "a916bd8965b2ac21a8cfba004584919d353840a666207f7be9ececc3be019106",
+    "mode": "0o644",
+    "lines": 5
+  },
+  {
+    "path": "patent_braker/__main__.py",
+    "bytes": 181,
+    "sha256": "6c89c6d1d14a6ee342227509d91c5e9869a0049c1971cc758d8a918ebea2b937",
+    "mode": "0o644",
+    "lines": 9
+  },
+  {
+    "path": "patent_braker/ai_service.py",
+    "bytes": 69775,
+    "sha256": "de57202d1ff064bd79d829aa4b4bf843ff13df881ff49a067c6aafd77d3118e3",
+    "mode": "0o644",
+    "lines": 1473
+  },
+  {
+    "path": "patent_braker/application.py",
+    "bytes": 7202,
+    "sha256": "e4cb9eb6a15b3468abc0d5d2d05927dc7aa57717c9985d99102020a13e6b526b",
+    "mode": "0o644",
+    "lines": 196
+  },
+  {
+    "path": "patent_braker/config.py",
+    "bytes": 5633,
+    "sha256": "242d35a94eac4a82db16e70cf1af93b569a454c8feb52afb70ec4ebe3beced57",
+    "mode": "0o644",
+    "lines": 163
+  },
+  {
+    "path": "patent_braker/constants.py",
+    "bytes": 1011,
+    "sha256": "969230cad394e67699f028ce23384ed2d332f95fe0017e461302bcbdc0feb58b",
+    "mode": "0o644",
+    "lines": 29
+  },
+  {
+    "path": "patent_braker/html_render.py",
+    "bytes": 1112,
+    "sha256": "0a21b19a84ef503414c64d9db5aa2b53d6a4390dd899fb17aab32d81fcd81f85",
+    "mode": "0o644",
+    "lines": 28
+  },
+  {
+    "path": "patent_braker/jobs.py",
+    "bytes": 11079,
+    "sha256": "e7a663b75e8010d5f08dcb47882f029cbb5dedd0a518c0ca5cf1397730f3aeae",
+    "mode": "0o644",
+    "lines": 268
+  },
+  {
+    "path": "patent_braker/logging_setup.py",
+    "bytes": 845,
+    "sha256": "07fd0acfc9cb7f9c9364aa859a11f1d513ba0ca33bee789ba80f6e6301b3dc1d",
+    "mode": "0o644",
+    "lines": 26
+  },
+  {
+    "path": "patent_braker/maintenance.py",
+    "bytes": 8191,
+    "sha256": "1ce223d1d3e6f5c529ab5387ac98168d27f2f829649a6d04f3f046788fafe779",
+    "mode": "0o644",
+    "lines": 220
+  },
+  {
+    "path": "patent_braker/patent_source.py",
+    "bytes": 25973,
+    "sha256": "5e7b9ba7be94709f9b19b5d0eddbd491a4da22c5f705054c2743e904a67ff200",
+    "mode": "0o644",
+    "lines": 615
+  },
+  {
+    "path": "patent_braker/project_logic.py",
+    "bytes": 20804,
+    "sha256": "097c5e2333b987e75b0dae16bd363ab585c724fbf676537df71ff51f93634806",
+    "mode": "0o644",
+    "lines": 520
+  },
+  {
+    "path": "patent_braker/prompts.py",
+    "bytes": 22679,
+    "sha256": "93ec40e967cd19e9e739604c00c0162a4127492f127b7abd79d46d95088c9c7a",
+    "mode": "0o644",
+    "lines": 461
+  },
+  {
+    "path": "patent_braker/quality.py",
+    "bytes": 3662,
+    "sha256": "c2d29d24a04cf2cfcecb6ab2bae9f5b7d7a4c8bef761bf2505f245033e2c0bff",
+    "mode": "0o644",
+    "lines": 92
+  },
+  {
+    "path": "patent_braker/schemas.py",
+    "bytes": 25084,
+    "sha256": "689a99ff39e1dc18def38dc6b03fde2554d2ce40f7f6a788dde9ccc39a7b7aae",
+    "mode": "0o644",
+    "lines": 576
+  },
+  {
+    "path": "patent_braker/secure_io.py",
+    "bytes": 1929,
+    "sha256": "28ae60fff26b433f8137a83d2f3e60a482c164b913d034a64226f8a4c5705b24",
+    "mode": "0o644",
+    "lines": 65
+  },
+  {
+    "path": "patent_braker/session_store.py",
+    "bytes": 7585,
+    "sha256": "4711c900412e97358a213fc9c7fa2b23dd2cce0ab3299a6d012ad5e41b6dfd5b",
+    "mode": "0o644",
+    "lines": 193
+  },
+  {
+    "path": "patent_braker/state.py",
+    "bytes": 78457,
+    "sha256": "54c69a300e0771ed92c9301be3dafa5c899dca6bd4efbf095106f5f651b8b619",
+    "mode": "0o644",
+    "lines": 1570
+  },
+  {
+    "path": "patent_braker/text_utils.py",
+    "bytes": 10831,
+    "sha256": "fbd8c3ae46c32358fc58c4f74b214ad874ac0b62edc0dcffd3489b399e1a46f9",
+    "mode": "0o644",
+    "lines": 280
+  },
+  {
+    "path": "patent_braker/verify.py",
+    "bytes": 30243,
+    "sha256": "9417eca45099db5c9a897781cf43df9081dbad69b073a5af94a9f195ec791d2f",
+    "mode": "0o644",
+    "lines": 676
+  },
+  {
+    "path": "patent_braker/web/app.css",
+    "bytes": 44549,
+    "sha256": "72198d98224443dd37450c4efafb6084f71c816141d5f9932893ac12559dee7b",
+    "mode": "0o644",
+    "lines": 551
+  },
+  {
+    "path": "patent_braker/web/app.js",
+    "bytes": 99643,
+    "sha256": "4a241e8374ddc5d7026b773cb3a1bdd0792698197e2b4dda436983eca11ad70e",
+    "mode": "0o644",
+    "lines": 1505
+  },
+  {
+    "path": "patent_braker/web/index.html",
+    "bytes": 991,
+    "sha256": "53815cfecffc9843ed767d8bc21375ef1b8ceba7d423cb2f903b49bca1d17952",
+    "mode": "0o644",
+    "lines": 26
+  },
+  {
+    "path": "patent_braker/web_server.py",
+    "bytes": 71472,
+    "sha256": "19370af9b361b63706660129775e914fade3cbd5f8a03768ddf33abec82c3b6d",
+    "mode": "0o644",
+    "lines": 1340
+  },
+  {
+    "path": "pyproject.toml",
+    "bytes": 1678,
+    "sha256": "1358f5fba541200523bd6e381338a1012eebcbe8e422f38e8a91a594e81f4f32",
+    "mode": "0o644",
+    "lines": 60
+  },
+  {
+    "path": "requirements-dev.txt",
+    "bytes": 53,
+    "sha256": "9d365ce688a26f7c0444d573ea8a36fbea1e61b12040aa7c5e46034a42a7b5c5",
+    "mode": "0o644",
+    "lines": 3
+  },
+  {
+    "path": "requirements.txt",
+    "bytes": 310,
+    "sha256": "110c7ac666f059bf6165873d85434af7b911b0eb54854160f45b3b948b903c86",
+    "mode": "0o644",
+    "lines": 18
+  },
+  {
+    "path": "run_patent_braker.sh",
+    "bytes": 14376,
+    "sha256": "f24477df604a7f71e872236888cae3357a84e9571bfc6ba14a8b3dbe412eba38",
+    "mode": "0o755",
+    "lines": 293
+  },
+  {
+    "path": "run_patent_breaker.sh",
+    "bytes": 137,
+    "sha256": "8dc21bd17acac207f0469ea59eaf8be0347849e656ea46c6f43b9d02f284a3de",
+    "mode": "0o755",
+    "lines": 4
+  },
+  {
+    "path": "sample_claim.txt",
+    "bytes": 255,
+    "sha256": "14ef23730abcc1279e63ea04369afc0cc0465eb67704f24e61f105a15d8ee5d6",
+    "mode": "0o644",
+    "lines": 1
+  },
+  {
+    "path": "tests/conftest.py",
+    "bytes": 246,
+    "sha256": "03f763a2ad01456fb1e6606490bf52ae3a89ce2b230c2e684397c2e2bdacf81c",
+    "mode": "0o644",
+    "lines": 11
+  },
+  {
+    "path": "tests/helpers.py",
+    "bytes": 4427,
+    "sha256": "d4bb4a3e9342f8d68e08ac132fbf9a24ccc5a0597d92ff57995c0b69c98bb9ac",
+    "mode": "0o644",
+    "lines": 83
+  },
+  {
+    "path": "tests/test_ai_service.py",
+    "bytes": 20954,
+    "sha256": "263fe1f141c6a06b933944ad54a20f77366d3c104744092a664eb94055e1c750",
+    "mode": "0o644",
+    "lines": 512
+  },
+  {
+    "path": "tests/test_application.py",
+    "bytes": 1663,
+    "sha256": "144d8cc1b1f5435bb7234e785d026dc31a304c67c336ad1f576b623b4eef045a",
+    "mode": "0o644",
+    "lines": 37
+  },
+  {
+    "path": "tests/test_jobs_quality_render.py",
+    "bytes": 5964,
+    "sha256": "644234e2067df75a8ba06130c99f8d395ebb4cc96cc6ac6aefafb1a0b410155f",
+    "mode": "0o644",
+    "lines": 158
+  },
+  {
+    "path": "tests/test_maintenance.py",
+    "bytes": 6814,
+    "sha256": "9914086c59e3bd938cef147533ef42cd83f86f2959364561e928a8d091d77352",
+    "mode": "0o644",
+    "lines": 181
+  },
+  {
+    "path": "tests/test_patent_source.py",
+    "bytes": 7240,
+    "sha256": "35d73c2b7247fbe1618212dcb46441f95dffc3f83dc49eed9c65a553fd11cecb",
+    "mode": "0o644",
+    "lines": 134
+  },
+  {
+    "path": "tests/test_production_workflows.py",
+    "bytes": 36482,
+    "sha256": "3ed4316895df3d71be2336e7676f3851161c2566dfd9eeee8713e1c159ef2774",
+    "mode": "0o644",
+    "lines": 751
+  },
+  {
+    "path": "tests/test_release_ui_contract.py",
+    "bytes": 8012,
+    "sha256": "caf45652c6f608bab6c867d6247b0eb1ce59189881908fab1c6bd685cabd3130",
+    "mode": "0o644",
+    "lines": 194
+  },
+  {
+    "path": "tests/test_state_session.py",
+    "bytes": 10184,
+    "sha256": "7de244070434d8b624dcea238caead47892223abb20911fb5e6fa1f02cc743ea",
+    "mode": "0o644",
+    "lines": 215
+  },
+  {
+    "path": "tests/test_text_config.py",
+    "bytes": 5132,
+    "sha256": "affa70150df13fb0943e43767596e78a7c6de7b02c06ac0c46705102cd1066b1",
+    "mode": "0o644",
+    "lines": 129
+  },
+  {
+    "path": "tests/test_visual_ui.py",
+    "bytes": 23437,
+    "sha256": "35ec18810852b6abb0b8eda06db20c6236e8d5d9ee6c6e65ce43c8cc7671efde",
+    "mode": "0o644",
+    "lines": 488
+  },
+  {
+    "path": "tests/test_web_server.py",
+    "bytes": 9602,
+    "sha256": "58e1b60badd701da7c6ebf2a815cc73fc0d1bf9e8148663c52de4873a3f90762",
+    "mode": "0o644",
+    "lines": 248
+  },
+  {
+    "path": "verify_installation.sh",
+    "bytes": 514,
+    "sha256": "786323bd94e91f13470d1d9dd889afa58f8de8a93348e96c315be9996bb0e3d2",
+    "mode": "0o755",
+    "lines": 11
+  }
+]

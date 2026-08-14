@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "description": "One coordinated source-to-replacement edit in a multi-lever candidate.\n\n``component_ids`` may contain more than one ID when a single coordinated\nreplacement intentionally addresses overlapping atomic and broad levers.",
+  "properties": {
+    "component_ids": {
+      "items": {
+        "type": "integer"
+      },
+      "maxItems": 40,
+      "minItems": 1,
+      "title": "Component Ids",
+      "type": "array"
+    },
+    "implementation_note": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Implementation Note",
+      "type": "string"
+    },
+    "rationale": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "removed_text": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "title": "Removed Text",
+      "type": "string"
+    },
+    "replacement_text": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "title": "Replacement Text",
+      "type": "string"
+    },
+    "uses_consequential_context": {
+      "default": false,
+      "title": "Uses Consequential Context",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "component_ids",
+    "removed_text",
+    "replacement_text",
+    "rationale",
+    "implementation_note"
+  ],
+  "title": "WorkaroundEdit",
+  "type": "object"
+}

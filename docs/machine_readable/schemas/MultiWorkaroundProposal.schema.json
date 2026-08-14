@@ -1,0 +1,260 @@
+{
+  "$defs": {
+    "Tradeoff": {
+      "properties": {
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "dimension": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Dimension",
+          "type": "string"
+        },
+        "direction": {
+          "default": "unknown",
+          "enum": [
+            "better",
+            "worse",
+            "mixed",
+            "neutral",
+            "unknown"
+          ],
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimension",
+        "detail"
+      ],
+      "title": "Tradeoff",
+      "type": "object"
+    },
+    "WorkaroundEdit": {
+      "additionalProperties": false,
+      "description": "One coordinated source-to-replacement edit in a multi-lever candidate.\n\n``component_ids`` may contain more than one ID when a single coordinated\nreplacement intentionally addresses overlapping atomic and broad levers.",
+      "properties": {
+        "component_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 40,
+          "minItems": 1,
+          "title": "Component Ids",
+          "type": "array"
+        },
+        "implementation_note": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Implementation Note",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "removed_text": {
+          "maxLength": 12000,
+          "minLength": 1,
+          "title": "Removed Text",
+          "type": "string"
+        },
+        "replacement_text": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Replacement Text",
+          "type": "string"
+        },
+        "uses_consequential_context": {
+          "default": false,
+          "title": "Uses Consequential Context",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "component_ids",
+        "removed_text",
+        "replacement_text",
+        "rationale",
+        "implementation_note"
+      ],
+      "title": "WorkaroundEdit",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A coordinated design-around that must cover every selected lever.",
+  "properties": {
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "benefits": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 40,
+      "title": "Benefits",
+      "type": "array"
+    },
+    "bottom_line": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "title": "Bottom Line",
+      "type": "string"
+    },
+    "claim_distinction_analysis": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "title": "Claim Distinction Analysis",
+      "type": "string"
+    },
+    "coverage_explanation": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 40,
+      "minItems": 1,
+      "title": "Coverage Explanation",
+      "type": "array"
+    },
+    "doctrine_of_equivalents_risk": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "title": "Doctrine Of Equivalents Risk",
+      "type": "string"
+    },
+    "drawbacks": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 40,
+      "title": "Drawbacks",
+      "type": "array"
+    },
+    "edits": {
+      "items": {
+        "$ref": "#/$defs/WorkaroundEdit"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "title": "Edits",
+      "type": "array"
+    },
+    "failure_modes": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 40,
+      "title": "Failure Modes",
+      "type": "array"
+    },
+    "feasibility": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "uncertain"
+      ],
+      "title": "Feasibility",
+      "type": "string"
+    },
+    "implementation_steps": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 40,
+      "minItems": 1,
+      "title": "Implementation Steps",
+      "type": "array"
+    },
+    "realism_score": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Realism Score",
+      "type": "integer"
+    },
+    "related_claims_risk": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "title": "Related Claims Risk",
+      "type": "string"
+    },
+    "result_equivalence": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "title": "Result Equivalence",
+      "type": "string"
+    },
+    "targeted_component_ids": {
+      "items": {
+        "type": "integer"
+      },
+      "maxItems": 40,
+      "minItems": 1,
+      "title": "Targeted Component Ids",
+      "type": "array"
+    },
+    "technical_mechanism": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "title": "Technical Mechanism",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 220,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "tradeoffs": {
+      "items": {
+        "$ref": "#/$defs/Tradeoff"
+      },
+      "maxItems": 30,
+      "title": "Tradeoffs",
+      "type": "array"
+    },
+    "verification_tests": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 40,
+      "minItems": 1,
+      "title": "Verification Tests",
+      "type": "array"
+    }
+  },
+  "required": [
+    "title",
+    "targeted_component_ids",
+    "edits",
+    "technical_mechanism",
+    "result_equivalence",
+    "coverage_explanation",
+    "implementation_steps",
+    "benefits",
+    "drawbacks",
+    "tradeoffs",
+    "failure_modes",
+    "verification_tests",
+    "assumptions",
+    "feasibility",
+    "realism_score",
+    "claim_distinction_analysis",
+    "doctrine_of_equivalents_risk",
+    "related_claims_risk",
+    "bottom_line"
+  ],
+  "title": "MultiWorkaroundProposal",
+  "type": "object"
+}

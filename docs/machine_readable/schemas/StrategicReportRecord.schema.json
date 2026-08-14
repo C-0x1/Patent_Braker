@@ -1,0 +1,360 @@
+{
+  "$defs": {
+    "CrossPatentPattern": {
+      "additionalProperties": false,
+      "properties": {
+        "engineering_implication": {
+          "maxLength": 6000,
+          "minLength": 1,
+          "title": "Engineering Implication",
+          "type": "string"
+        },
+        "legal_significance": {
+          "maxLength": 6000,
+          "minLength": 1,
+          "title": "Legal Significance",
+          "type": "string"
+        },
+        "patents_involved": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Patents Involved",
+          "type": "array"
+        },
+        "pattern": {
+          "maxLength": 6000,
+          "minLength": 1,
+          "title": "Pattern",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern",
+        "patents_involved",
+        "legal_significance",
+        "engineering_implication"
+      ],
+      "title": "CrossPatentPattern",
+      "type": "object"
+    },
+    "RecommendedWorkstream": {
+      "additionalProperties": false,
+      "properties": {
+        "attorney_review_questions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Attorney Review Questions",
+          "type": "array"
+        },
+        "name": {
+          "maxLength": 220,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "objective": {
+          "maxLength": 6000,
+          "minLength": 1,
+          "title": "Objective",
+          "type": "string"
+        },
+        "target_language_or_functions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Target Language Or Functions",
+          "type": "array"
+        },
+        "technical_direction": {
+          "maxLength": 6000,
+          "minLength": 1,
+          "title": "Technical Direction",
+          "type": "string"
+        },
+        "validation_plan": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Validation Plan",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "objective",
+        "target_language_or_functions",
+        "technical_direction",
+        "validation_plan",
+        "attorney_review_questions"
+      ],
+      "title": "RecommendedWorkstream",
+      "type": "object"
+    },
+    "StrategicIntelligenceReport": {
+      "additionalProperties": false,
+      "properties": {
+        "attorney_questions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Attorney Questions",
+          "type": "array"
+        },
+        "cross_patent_patterns": {
+          "items": {
+            "$ref": "#/$defs/CrossPatentPattern"
+          },
+          "maxItems": 30,
+          "title": "Cross Patent Patterns",
+          "type": "array"
+        },
+        "evidence_gaps": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Evidence Gaps",
+          "type": "array"
+        },
+        "executive_summary": {
+          "maxLength": 12000,
+          "minLength": 1,
+          "title": "Executive Summary",
+          "type": "string"
+        },
+        "inventor_questions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Inventor Questions",
+          "type": "array"
+        },
+        "legal_caution": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Legal Caution",
+          "type": "string"
+        },
+        "next_actions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 40,
+          "minItems": 1,
+          "title": "Next Actions",
+          "type": "array"
+        },
+        "patent_assessments": {
+          "items": {
+            "$ref": "#/$defs/StrategicPatentAssessment"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Patent Assessments",
+          "type": "array"
+        },
+        "prior_art_search_directions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Prior Art Search Directions",
+          "type": "array"
+        },
+        "product_goal_interpretation": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Product Goal Interpretation",
+          "type": "string"
+        },
+        "r_and_d_experiments": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "R And D Experiments",
+          "type": "array"
+        },
+        "recommended_workstreams": {
+          "items": {
+            "$ref": "#/$defs/RecommendedWorkstream"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Recommended Workstreams",
+          "type": "array"
+        }
+      },
+      "required": [
+        "executive_summary",
+        "product_goal_interpretation",
+        "patent_assessments",
+        "cross_patent_patterns",
+        "recommended_workstreams",
+        "r_and_d_experiments",
+        "prior_art_search_directions",
+        "inventor_questions",
+        "attorney_questions",
+        "evidence_gaps",
+        "next_actions",
+        "legal_caution"
+      ],
+      "title": "StrategicIntelligenceReport",
+      "type": "object"
+    },
+    "StrategicPatentAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_focus": {
+          "maxLength": 6000,
+          "minLength": 1,
+          "title": "Claim Focus",
+          "type": "string"
+        },
+        "concern_alignment": {
+          "maxLength": 6000,
+          "minLength": 1,
+          "title": "Concern Alignment",
+          "type": "string"
+        },
+        "design_space_openings": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Design Space Openings",
+          "type": "array"
+        },
+        "evidence_gaps": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Evidence Gaps",
+          "type": "array"
+        },
+        "high_attention_limitations": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "High Attention Limitations",
+          "type": "array"
+        },
+        "publication_number": {
+          "maxLength": 180,
+          "minLength": 1,
+          "title": "Publication Number",
+          "type": "string"
+        },
+        "source_url": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Source Url",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_url",
+        "publication_number",
+        "title",
+        "claim_focus",
+        "concern_alignment",
+        "high_attention_limitations",
+        "design_space_openings",
+        "evidence_gaps"
+      ],
+      "title": "StrategicPatentAssessment",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "constraints": {
+      "default": "",
+      "maxLength": 12000,
+      "title": "Constraints",
+      "type": "string"
+    },
+    "created_at": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Created At",
+      "type": "string"
+    },
+    "end_goal": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "End Goal",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 8,
+      "title": "Id",
+      "type": "string"
+    },
+    "infringement_concern": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Infringement Concern",
+      "type": "string"
+    },
+    "jurisdictions": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Jurisdictions",
+      "type": "string"
+    },
+    "must_preserve": {
+      "default": "",
+      "maxLength": 12000,
+      "title": "Must Preserve",
+      "type": "string"
+    },
+    "patent_urls": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Patent Urls",
+      "type": "array"
+    },
+    "report": {
+      "$ref": "#/$defs/StrategicIntelligenceReport"
+    },
+    "timing": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Timing",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "patent_urls",
+    "end_goal",
+    "infringement_concern",
+    "report",
+    "created_at"
+  ],
+  "title": "StrategicReportRecord",
+  "type": "object"
+}

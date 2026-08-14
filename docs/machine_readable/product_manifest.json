@@ -1,0 +1,13 @@
+{
+  "default_model": "gpt-5.5",
+  "documentation_scope": "Product, user, architecture, developer, SDK, API, data, model-integration, security, privacy, operations, testing, professional-workflow, and release documentation for Patent Braker 5.2.0.",
+  "folder_name": "Patent_Braker",
+  "generated_date": "2026-08-13",
+  "license": "MIT",
+  "product_name": "Patent Braker",
+  "python_minimum": "3.10",
+  "repository_layout": "source-and-documentation",
+  "screenshot_count": 29,
+  "target_os": "Ubuntu Linux",
+  "version": "5.2.0"
+}

@@ -1,0 +1,330 @@
+{
+  "$defs": {
+    "FilingClaimDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_text": {
+          "maxLength": 40000,
+          "minLength": 1,
+          "title": "Claim Text",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 180,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "strategic_purpose": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Strategic Purpose",
+          "type": "string"
+        },
+        "support_notes": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Support Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "claim_text",
+        "strategic_purpose",
+        "support_notes"
+      ],
+      "title": "FilingClaimDraft",
+      "type": "object"
+    },
+    "SupportMatrixRow": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_element": {
+          "maxLength": 6000,
+          "minLength": 1,
+          "title": "Claim Element",
+          "type": "string"
+        },
+        "figure_support": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Figure Support",
+          "type": "string"
+        },
+        "gap_or_action": {
+          "maxLength": 6000,
+          "minLength": 1,
+          "title": "Gap Or Action",
+          "type": "string"
+        },
+        "specification_support": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Specification Support",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_element",
+        "specification_support",
+        "figure_support",
+        "gap_or_action"
+      ],
+      "title": "SupportMatrixRow",
+      "type": "object"
+    },
+    "Tradeoff": {
+      "properties": {
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "dimension": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Dimension",
+          "type": "string"
+        },
+        "direction": {
+          "default": "unknown",
+          "enum": [
+            "better",
+            "worse",
+            "mixed",
+            "neutral",
+            "unknown"
+          ],
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimension",
+        "detail"
+      ],
+      "title": "Tradeoff",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "abstract": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Abstract",
+      "type": "string"
+    },
+    "alternative_implementations": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 80,
+      "title": "Alternative Implementations",
+      "type": "array"
+    },
+    "attorney_questions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 60,
+      "title": "Attorney Questions",
+      "type": "array"
+    },
+    "background": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "title": "Background",
+      "type": "string"
+    },
+    "dependent_claims": {
+      "items": {
+        "$ref": "#/$defs/FilingClaimDraft"
+      },
+      "maxItems": 80,
+      "minItems": 1,
+      "title": "Dependent Claims",
+      "type": "array"
+    },
+    "detailed_description_outline": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 80,
+      "minItems": 1,
+      "title": "Detailed Description Outline",
+      "type": "array"
+    },
+    "drawing_recommendations": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 60,
+      "minItems": 1,
+      "title": "Drawing Recommendations",
+      "type": "array"
+    },
+    "embodiments": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 80,
+      "minItems": 1,
+      "title": "Embodiments",
+      "type": "array"
+    },
+    "enablement_review": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 60,
+      "title": "Enablement Review",
+      "type": "array"
+    },
+    "field": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Field",
+      "type": "string"
+    },
+    "independent_claims": {
+      "items": {
+        "$ref": "#/$defs/FilingClaimDraft"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Independent Claims",
+      "type": "array"
+    },
+    "invention_strategy": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "title": "Invention Strategy",
+      "type": "string"
+    },
+    "invention_title": {
+      "maxLength": 400,
+      "minLength": 1,
+      "title": "Invention Title",
+      "type": "string"
+    },
+    "inventor_questions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 60,
+      "title": "Inventor Questions",
+      "type": "array"
+    },
+    "legal_caution": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Legal Caution",
+      "type": "string"
+    },
+    "nonobviousness_positions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 60,
+      "minItems": 1,
+      "title": "Nonobviousness Positions",
+      "type": "array"
+    },
+    "novelty_positions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 60,
+      "minItems": 1,
+      "title": "Novelty Positions",
+      "type": "array"
+    },
+    "prior_art_dossier": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Prior Art Dossier",
+      "type": "array"
+    },
+    "readiness_dimensions": {
+      "items": {
+        "$ref": "#/$defs/Tradeoff"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "title": "Readiness Dimensions",
+      "type": "array"
+    },
+    "summary": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "title": "Summary",
+      "type": "string"
+    },
+    "support_matrix": {
+      "items": {
+        "$ref": "#/$defs/SupportMatrixRow"
+      },
+      "maxItems": 120,
+      "minItems": 1,
+      "title": "Support Matrix",
+      "type": "array"
+    },
+    "technical_differentiators": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 40,
+      "minItems": 1,
+      "title": "Technical Differentiators",
+      "type": "array"
+    },
+    "unresolved_blockers": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 60,
+      "title": "Unresolved Blockers",
+      "type": "array"
+    },
+    "written_description_review": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 60,
+      "title": "Written Description Review",
+      "type": "array"
+    }
+  },
+  "required": [
+    "invention_title",
+    "invention_strategy",
+    "technical_differentiators",
+    "independent_claims",
+    "dependent_claims",
+    "abstract",
+    "field",
+    "background",
+    "summary",
+    "detailed_description_outline",
+    "embodiments",
+    "alternative_implementations",
+    "drawing_recommendations",
+    "support_matrix",
+    "prior_art_dossier",
+    "novelty_positions",
+    "nonobviousness_positions",
+    "enablement_review",
+    "written_description_review",
+    "unresolved_blockers",
+    "inventor_questions",
+    "attorney_questions",
+    "readiness_dimensions",
+    "legal_caution"
+  ],
+  "title": "FilingPackage",
+  "type": "object"
+}

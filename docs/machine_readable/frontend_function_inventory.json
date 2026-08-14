@@ -1,0 +1,450 @@
+[
+  {
+    "function": "node",
+    "line": 29
+  },
+  {
+    "function": "button",
+    "line": 51
+  },
+  {
+    "function": "isPlainRecord",
+    "line": 60
+  },
+  {
+    "function": "externalLink",
+    "line": 66
+  },
+  {
+    "function": "icon",
+    "line": 70
+  },
+  {
+    "function": "values",
+    "line": 79
+  },
+  {
+    "function": "asArray",
+    "line": 83
+  },
+  {
+    "function": "formatDate",
+    "line": 87
+  },
+  {
+    "function": "formatDuration",
+    "line": 94
+  },
+  {
+    "function": "truncate",
+    "line": 105
+  },
+  {
+    "function": "slugLabel",
+    "line": 110
+  },
+  {
+    "function": "api",
+    "line": 114
+  },
+  {
+    "function": "toast",
+    "line": 148
+  },
+  {
+    "function": "guard",
+    "line": 157
+  },
+  {
+    "function": "closeModal",
+    "line": 162
+  },
+  {
+    "function": "modalFocusables",
+    "line": 171
+  },
+  {
+    "function": "openModal",
+    "line": 176
+  },
+  {
+    "function": "field",
+    "line": 203
+  },
+  {
+    "function": "textInput",
+    "line": 207
+  },
+  {
+    "function": "textArea",
+    "line": 211
+  },
+  {
+    "function": "selectInput",
+    "line": 215
+  },
+  {
+    "function": "emptyState",
+    "line": 219
+  },
+  {
+    "function": "bulletList",
+    "line": 226
+  },
+  {
+    "function": "definitionRows",
+    "line": 231
+  },
+  {
+    "function": "statusBadge",
+    "line": 235
+  },
+  {
+    "function": "brand",
+    "line": 240
+  },
+  {
+    "function": "topHeader",
+    "line": 247
+  },
+  {
+    "function": "activeJobCount",
+    "line": 261
+  },
+  {
+    "function": "progressCard",
+    "line": 265
+  },
+  {
+    "function": "renderJobsDrawer",
+    "line": 293
+  },
+  {
+    "function": "cancelJob",
+    "line": 305
+  },
+  {
+    "function": "trackJob",
+    "line": 312
+  },
+  {
+    "function": "pollJob",
+    "line": 328
+  },
+  {
+    "function": "goHome",
+    "line": 361
+  },
+  {
+    "function": "refreshCase",
+    "line": 372
+  },
+  {
+    "function": "openCase",
+    "line": 384
+  },
+  {
+    "function": "allComponents",
+    "line": 395
+  },
+  {
+    "function": "componentById",
+    "line": 400
+  },
+  {
+    "function": "render",
+    "line": 404
+  },
+  {
+    "function": "renderHome",
+    "line": 414
+  },
+  {
+    "function": "renderHomeModes",
+    "line": 437
+  },
+  {
+    "function": "renderHomeComposer",
+    "line": 449
+  },
+  {
+    "function": "renderManualComposer",
+    "line": 464
+  },
+  {
+    "function": "renderStrategicComposer",
+    "line": 474
+  },
+  {
+    "function": "renderWorkflow",
+    "line": 493
+  },
+  {
+    "function": "recentCard",
+    "line": 502
+  },
+  {
+    "function": "renderRecentProjects",
+    "line": 510
+  },
+  {
+    "function": "openClearRecentProjects",
+    "line": 521
+  },
+  {
+    "function": "startPatent",
+    "line": 554
+  },
+  {
+    "function": "startManual",
+    "line": 563
+  },
+  {
+    "function": "startDemo",
+    "line": 572
+  },
+  {
+    "function": "openRecent",
+    "line": 579
+  },
+  {
+    "function": "startStrategic",
+    "line": 586
+  },
+  {
+    "function": "renderProject",
+    "line": 605
+  },
+  {
+    "function": "projectNavItem",
+    "line": 622
+  },
+  {
+    "function": "renderProjectNav",
+    "line": 628
+  },
+  {
+    "function": "renderProjectView",
+    "line": 641
+  },
+  {
+    "function": "renderProjectFooter",
+    "line": 651
+  },
+  {
+    "function": "renderClaimChooser",
+    "line": 661
+  },
+  {
+    "function": "selectClaim",
+    "line": 684
+  },
+  {
+    "function": "sectionHeading",
+    "line": 693
+  },
+  {
+    "function": "renderClaimMap",
+    "line": 700
+  },
+  {
+    "function": "renderLeverSearch",
+    "line": 733
+  },
+  {
+    "function": "renderInteractiveClaim",
+    "line": 746
+  },
+  {
+    "function": "renderLeverCard",
+    "line": 771
+  },
+  {
+    "function": "toggleLever",
+    "line": 784
+  },
+  {
+    "function": "renderSelectionTray",
+    "line": 790
+  },
+  {
+    "function": "startAnalysis",
+    "line": 804
+  },
+  {
+    "function": "openWorkstreamModal",
+    "line": 811
+  },
+  {
+    "function": "renderWorkstreams",
+    "line": 923
+  },
+  {
+    "function": "renderWorkstreamCard",
+    "line": 931
+  },
+  {
+    "function": "renderCandidateMiniCard",
+    "line": 947
+  },
+  {
+    "function": "generateCandidate",
+    "line": 956
+  },
+  {
+    "function": "openCandidate",
+    "line": 964
+  },
+  {
+    "function": "candidateTabs",
+    "line": 1005
+  },
+  {
+    "function": "renderCandidateTab",
+    "line": 1010
+  },
+  {
+    "function": "analysisCard",
+    "line": 1042
+  },
+  {
+    "function": "renderCandidateCompare",
+    "line": 1046
+  },
+  {
+    "function": "alignEdits",
+    "line": 1068
+  },
+  {
+    "function": "updateCandidate",
+    "line": 1082
+  },
+  {
+    "function": "explainCandidate",
+    "line": 1090
+  },
+  {
+    "function": "openExplanation",
+    "line": 1098
+  },
+  {
+    "function": "copyText",
+    "line": 1115
+  },
+  {
+    "function": "renderHistory",
+    "line": 1120
+  },
+  {
+    "function": "renderHistoryCandidate",
+    "line": 1139
+  },
+  {
+    "function": "renderAssembly",
+    "line": 1148
+  },
+  {
+    "function": "renderAssemblyCandidateChoice",
+    "line": 1162
+  },
+  {
+    "function": "openAssemblyModal",
+    "line": 1170
+  },
+  {
+    "function": "renderAssemblyCard",
+    "line": 1182
+  },
+  {
+    "function": "openAssemblyConflicts",
+    "line": 1192
+  },
+  {
+    "function": "openCustomConflict",
+    "line": 1207
+  },
+  {
+    "function": "resolveConflict",
+    "line": 1212
+  },
+  {
+    "function": "acceptAssembly",
+    "line": 1221
+  },
+  {
+    "function": "renderIntelligence",
+    "line": 1228
+  },
+  {
+    "function": "openStrategicModal",
+    "line": 1236
+  },
+  {
+    "function": "renderStrategicReport",
+    "line": 1247
+  },
+  {
+    "function": "openStrategyWorkstream",
+    "line": 1307
+  },
+  {
+    "function": "renderPriorArt",
+    "line": 1319
+  },
+  {
+    "function": "openPriorArtModal",
+    "line": 1327
+  },
+  {
+    "function": "startPriorArt",
+    "line": 1343
+  },
+  {
+    "function": "renderPriorArtReport",
+    "line": 1350
+  },
+  {
+    "function": "renderReferenceCard",
+    "line": 1360
+  },
+  {
+    "function": "openManualReference",
+    "line": 1371
+  },
+  {
+    "function": "renderFiling",
+    "line": 1391
+  },
+  {
+    "function": "openFilingBuildModal",
+    "line": 1401
+  },
+  {
+    "function": "startFiling",
+    "line": 1415
+  },
+  {
+    "function": "renderFilingPackage",
+    "line": 1422
+  },
+  {
+    "function": "renderDraftClaim",
+    "line": 1454
+  },
+  {
+    "function": "renderSupportTable",
+    "line": 1458
+  },
+  {
+    "function": "openSettings",
+    "line": 1462
+  },
+  {
+    "function": "testConnection",
+    "line": 1477
+  },
+  {
+    "function": "boot",
+    "line": 1485
+  }
+]

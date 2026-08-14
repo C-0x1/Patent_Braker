@@ -1,0 +1,10 @@
+flowchart TD
+  S[Clean source] --> V[Version/dependency/docs update]
+  V --> T[Deterministic tests + static/security gates]
+  T --> B[Rendered Chromium tests + manual inspection]
+  B --> C[Clean canonical release tree]
+  C --> M[Internal SHA-256 manifest]
+  M --> A[Build release ZIP]
+  A --> Z[Fresh extraction tests]
+  Z --> E[Path, checksum, and mode verification]
+  E --> O[Archive checksum + release record]

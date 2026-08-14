@@ -1,0 +1,3269 @@
+[
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_progress",
+    "line_start": 69,
+    "line_end": 71,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "class",
+    "parent": "",
+    "name": "AIServiceError",
+    "line_start": 74,
+    "line_end": 75,
+    "docstring": "User-presentable failure from configuration, transport, API, or validation."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "class",
+    "parent": "",
+    "name": "TerminalAIServiceError",
+    "line_start": 78,
+    "line_end": 79,
+    "docstring": "Failure that should not be retried through a compatibility path."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "class",
+    "parent": "",
+    "name": "OutputLimitExceeded",
+    "line_start": 82,
+    "line_end": 91,
+    "docstring": "A completed provider call stopped because its combined reasoning/output budget ended."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "class",
+    "parent": "",
+    "name": "StructuredOutputError",
+    "line_start": 94,
+    "line_end": 95,
+    "docstring": "The provider completed, but the returned object did not validate."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "class",
+    "parent": "",
+    "name": "AIService",
+    "line_start": 98,
+    "line_end": 1473,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "OutputLimitExceeded",
+    "name": "__init__",
+    "line_start": 85,
+    "line_end": 91,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "__init__",
+    "line_start": 99,
+    "line_end": 100,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_client",
+    "line_start": 102,
+    "line_end": 118,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "analyze_claim",
+    "line_start": 123,
+    "line_end": 244,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_analyze_claim_staged",
+    "line_start": 246,
+    "line_end": 336,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_map_atomic_segment",
+    "line_start": 338,
+    "line_end": 466,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_analysis_from_generated",
+    "line_start": 468,
+    "line_end": 497,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_normalize_analysis",
+    "line_start": 499,
+    "line_end": 504,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_components_from_generated",
+    "line_start": 507,
+    "line_end": 535,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_dedupe_components",
+    "line_start": 538,
+    "line_end": 546,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_dedupe_strings",
+    "line_start": 549,
+    "line_end": 558,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_evenly_limit_components",
+    "line_start": 561,
+    "line_end": 566,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_atomic_segment_quality",
+    "line_start": 569,
+    "line_end": 595,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_fallback_overview",
+    "line_start": 598,
+    "line_end": 613,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_fallback_components",
+    "line_start": 615,
+    "line_end": 665,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_infer_category",
+    "line_start": 668,
+    "line_end": 686,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_fallback_function",
+    "line_start": 689,
+    "line_end": 700,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "generate_workaround",
+    "line_start": 705,
+    "line_end": 759,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_normalize_proposal",
+    "line_start": 762,
+    "line_end": 765,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "explain_workaround",
+    "line_start": 767,
+    "line_end": 786,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "generate_multi_workaround",
+    "line_start": 788,
+    "line_end": 898,
+    "docstring": "Generate and locally reconstruct one coordinated multi-lever candidate."
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "explain_multi_candidate",
+    "line_start": 900,
+    "line_end": 919,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "build_strategic_intelligence",
+    "line_start": 921,
+    "line_end": 939,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "discover_prior_art",
+    "line_start": 941,
+    "line_end": 979,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "build_filing_package",
+    "line_start": 981,
+    "line_end": 1020,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "test_connection",
+    "line_start": 1022,
+    "line_end": 1062,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_structured_request",
+    "line_start": 1067,
+    "line_end": 1231,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_close_client",
+    "line_start": 1234,
+    "line_end": 1242,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_schema_name",
+    "line_start": 1245,
+    "line_end": 1247,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_strict_json_schema",
+    "line_start": 1250,
+    "line_end": 1276,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_field",
+    "line_start": 1279,
+    "line_end": 1285,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_check_response",
+    "line_start": 1288,
+    "line_end": 1309,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_validate_text",
+    "line_start": 1312,
+    "line_end": 1328,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_response_text",
+    "line_start": 1331,
+    "line_end": 1342,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_extract_json_object",
+    "line_start": 1345,
+    "line_end": 1380,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_supports_reasoning_controls",
+    "line_start": 1383,
+    "line_end": 1385,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_is_control_unsupported",
+    "line_start": 1388,
+    "line_end": 1392,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_is_schema_format_unsupported",
+    "line_start": 1395,
+    "line_end": 1410,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_provider_token_cap",
+    "line_start": 1413,
+    "line_end": 1435,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_is_terminal_api_error",
+    "line_start": 1438,
+    "line_end": 1446,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "_friendly_error",
+    "line_start": 1448,
+    "line_end": 1473,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/ai_service.py",
+    "kind": "function",
+    "parent": "AIService",
+    "name": "normalize",
+    "line_start": 1262,
+    "line_end": 1273,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/application.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_parser",
+    "line_start": 29,
+    "line_end": 34,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/application.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_open_browser",
+    "line_start": 37,
+    "line_end": 55,
+    "docstring": "Open the authenticated local URL without invoking a shell."
+  },
+  {
+    "file": "patent_braker/application.py",
+    "kind": "function",
+    "parent": "",
+    "name": "shutil_which",
+    "line_start": 58,
+    "line_end": 61,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/application.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_health_ready",
+    "line_start": 64,
+    "line_end": 73,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/application.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_open_existing",
+    "line_start": 76,
+    "line_end": 111,
+    "docstring": "Open a verified running instance; reject and remove stale runtime metadata."
+  },
+  {
+    "file": "patent_braker/application.py",
+    "kind": "function",
+    "parent": "",
+    "name": "run",
+    "line_start": 114,
+    "line_end": 196,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/application.py",
+    "kind": "function",
+    "parent": "",
+    "name": "request_stop",
+    "line_start": 151,
+    "line_end": 156,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/application.py",
+    "kind": "function",
+    "parent": "",
+    "name": "delayed_open",
+    "line_start": 162,
+    "line_end": 167,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "class",
+    "parent": "",
+    "name": "ConfigurationError",
+    "line_start": 16,
+    "line_end": 17,
+    "docstring": "Raised when required local configuration is missing or invalid."
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "function",
+    "parent": "",
+    "name": "project_root",
+    "line_start": 20,
+    "line_end": 27,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "function",
+    "parent": "",
+    "name": "key_file_path",
+    "line_start": 30,
+    "line_end": 31,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_xdg_base",
+    "line_start": 34,
+    "line_end": 36,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "function",
+    "parent": "",
+    "name": "settings_directory",
+    "line_start": 39,
+    "line_end": 41,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "function",
+    "parent": "",
+    "name": "data_directory",
+    "line_start": 44,
+    "line_end": 46,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "function",
+    "parent": "",
+    "name": "log_directory",
+    "line_start": 49,
+    "line_end": 50,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "function",
+    "parent": "",
+    "name": "sessions_directory",
+    "line_start": 53,
+    "line_end": 54,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "class",
+    "parent": "",
+    "name": "AppSettings",
+    "line_start": 58,
+    "line_end": 78,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_valid_model_name",
+    "line_start": 84,
+    "line_end": 86,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "function",
+    "parent": "",
+    "name": "validate_model_name",
+    "line_start": 89,
+    "line_end": 95,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "function",
+    "parent": "",
+    "name": "load_settings",
+    "line_start": 101,
+    "line_end": 112,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "function",
+    "parent": "",
+    "name": "save_settings",
+    "line_start": 115,
+    "line_end": 118,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "function",
+    "parent": "",
+    "name": "load_api_key",
+    "line_start": 121,
+    "line_end": 155,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "function",
+    "parent": "",
+    "name": "api_key_status",
+    "line_start": 158,
+    "line_end": 163,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/config.py",
+    "kind": "function",
+    "parent": "AppSettings",
+    "name": "from_mapping",
+    "line_start": 66,
+    "line_end": 78,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/html_render.py",
+    "kind": "function",
+    "parent": "",
+    "name": "candidate_claim_text",
+    "line_start": 9,
+    "line_end": 28,
+    "docstring": "Return a clean candidate claim and an alignment warning, if any.  The exact selected component is located with the same whitespace-tolerant alignment routine used for visual highlighting. This avoids replacing a similarly worded but different occurrence elsewhere in the claim."
+  },
+  {
+    "file": "patent_braker/jobs.py",
+    "kind": "class",
+    "parent": "",
+    "name": "JobCancelled",
+    "line_start": 17,
+    "line_end": 18,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/jobs.py",
+    "kind": "class",
+    "parent": "",
+    "name": "Job",
+    "line_start": 22,
+    "line_end": 102,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/jobs.py",
+    "kind": "class",
+    "parent": "",
+    "name": "JobManager",
+    "line_start": 110,
+    "line_end": 268,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/jobs.py",
+    "kind": "function",
+    "parent": "Job",
+    "name": "report",
+    "line_start": 45,
+    "line_end": 56,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/jobs.py",
+    "kind": "function",
+    "parent": "Job",
+    "name": "public",
+    "line_start": 58,
+    "line_end": 102,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/jobs.py",
+    "kind": "function",
+    "parent": "JobManager",
+    "name": "__init__",
+    "line_start": 111,
+    "line_end": 115,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/jobs.py",
+    "kind": "function",
+    "parent": "JobManager",
+    "name": "submit",
+    "line_start": 117,
+    "line_end": 149,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/jobs.py",
+    "kind": "function",
+    "parent": "JobManager",
+    "name": "_run",
+    "line_start": 151,
+    "line_end": 201,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/jobs.py",
+    "kind": "function",
+    "parent": "JobManager",
+    "name": "_expire",
+    "line_start": 203,
+    "line_end": 217,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/jobs.py",
+    "kind": "function",
+    "parent": "JobManager",
+    "name": "_notify_finish",
+    "line_start": 219,
+    "line_end": 230,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/jobs.py",
+    "kind": "function",
+    "parent": "JobManager",
+    "name": "get",
+    "line_start": 232,
+    "line_end": 234,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/jobs.py",
+    "kind": "function",
+    "parent": "JobManager",
+    "name": "cancel",
+    "line_start": 236,
+    "line_end": 255,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/jobs.py",
+    "kind": "function",
+    "parent": "JobManager",
+    "name": "_prune_locked",
+    "line_start": 257,
+    "line_end": 265,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/jobs.py",
+    "kind": "function",
+    "parent": "JobManager",
+    "name": "shutdown",
+    "line_start": 267,
+    "line_end": 268,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/logging_setup.py",
+    "kind": "function",
+    "parent": "",
+    "name": "configure_logging",
+    "line_start": 11,
+    "line_end": 26,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "kind": "class",
+    "parent": "",
+    "name": "ClearProjectsResult",
+    "line_start": 24,
+    "line_end": 41,
+    "docstring": "Summary of a recent-project cleanup operation."
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_data_home",
+    "line_start": 44,
+    "line_end": 48,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "kind": "function",
+    "parent": "",
+    "name": "project_data_directories",
+    "line_start": 51,
+    "line_end": 54,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "kind": "function",
+    "parent": "",
+    "name": "session_directories",
+    "line_start": 57,
+    "line_end": 58,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_instance_is_running",
+    "line_start": 61,
+    "line_end": 82,
+    "docstring": "Return True when the application's advisory instance lock is held."
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "kind": "function",
+    "parent": "",
+    "name": "ensure_application_stopped",
+    "line_start": 85,
+    "line_end": 91,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_iter_session_files",
+    "line_start": 94,
+    "line_end": 106,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "kind": "function",
+    "parent": "",
+    "name": "clear_recent_projects",
+    "line_start": 109,
+    "line_end": 155,
+    "docstring": "Remove only owner-local saved project JSON files.  Settings, API keys, logs, diagnostics, exports, runtime metadata, and every non-JSON entry are preserved. Symbolic links and non-regular entries are never followed or deleted."
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_parser",
+    "line_start": 158,
+    "line_end": 172,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_confirm",
+    "line_start": 175,
+    "line_end": 184,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "kind": "function",
+    "parent": "",
+    "name": "main",
+    "line_start": 187,
+    "line_end": 216,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "kind": "function",
+    "parent": "ClearProjectsResult",
+    "name": "removed_count",
+    "line_start": 32,
+    "line_end": 33,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/maintenance.py",
+    "kind": "function",
+    "parent": "ClearProjectsResult",
+    "name": "to_public",
+    "line_start": 35,
+    "line_end": 41,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "class",
+    "parent": "",
+    "name": "PatentSourceError",
+    "line_start": 59,
+    "line_end": 60,
+    "docstring": "User-facing patent retrieval or parsing failure."
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "class",
+    "parent": "",
+    "name": "PatentClaim",
+    "line_start": 64,
+    "line_end": 79,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "class",
+    "parent": "",
+    "name": "PatentDocument",
+    "line_start": 83,
+    "line_end": 101,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_report",
+    "line_start": 104,
+    "line_end": 106,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_check_cancel",
+    "line_start": 109,
+    "line_end": 111,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "fetch_patent_document",
+    "line_start": 114,
+    "line_end": 261,
+    "docstring": "Fetch one supported patent URL and reconstruct complete numbered claims.  Redirects are followed manually so every network hop must remain on the explicit Google Patents / Justia allowlist. This prevents an allowlisted page from silently redirecting the local reader to an unrelated host."
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "parse_patent_html",
+    "line_start": 263,
+    "line_end": 348,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_metadata",
+    "line_start": 351,
+    "line_end": 359,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_all_metadata",
+    "line_start": 362,
+    "line_end": 371,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_extract_abstract",
+    "line_start": 374,
+    "line_end": 392,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_extract_claims",
+    "line_start": 395,
+    "line_end": 452,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_candidate_claim_blocks",
+    "line_start": 455,
+    "line_end": 475,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_add_claim_candidate",
+    "line_start": 478,
+    "line_end": 485,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_claim_number",
+    "line_start": 488,
+    "line_end": 500,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_strip_claim_prefix",
+    "line_start": 503,
+    "line_end": 504,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_keep_longest",
+    "line_start": 507,
+    "line_end": 515,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_find_claims_section",
+    "line_start": 518,
+    "line_end": 544,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_section_block_text",
+    "line_start": 547,
+    "line_end": 560,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_split_numbered_claims",
+    "line_start": 563,
+    "line_end": 592,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_single_unnumbered_design_claim",
+    "line_start": 595,
+    "line_end": 604,
+    "docstring": "Recognize the one unnumbered claim used by many design patents."
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_dependent_claim_numbers",
+    "line_start": 607,
+    "line_end": 615,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "PatentClaim",
+    "name": "is_independent",
+    "line_start": 70,
+    "line_end": 71,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "PatentClaim",
+    "name": "to_dict",
+    "line_start": 73,
+    "line_end": 79,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "PatentDocument",
+    "name": "to_dict",
+    "line_start": 96,
+    "line_end": 101,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/patent_source.py",
+    "kind": "function",
+    "parent": "",
+    "name": "flush",
+    "line_start": 569,
+    "line_end": 577,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "class",
+    "parent": "",
+    "name": "ProjectLogicError",
+    "line_start": 30,
+    "line_end": 31,
+    "docstring": "Raised when a candidate or assembly cannot be safely reconstructed."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "utc_now",
+    "line_start": 34,
+    "line_end": 35,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "new_id",
+    "line_start": 38,
+    "line_end": 39,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "all_components",
+    "line_start": 42,
+    "line_end": 43,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "component_lookup",
+    "line_start": 46,
+    "line_end": 47,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "selected_components",
+    "line_start": 50,
+    "line_end": 67,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "class",
+    "parent": "",
+    "name": "AlignedEdit",
+    "line_start": 71,
+    "line_end": 74,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_component_span",
+    "line_start": 77,
+    "line_end": 84,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_containing_exact_span",
+    "line_start": 87,
+    "line_end": 120,
+    "docstring": "Return an exact source occurrence that contains the selected spans.  Model output is never trusted as an offset.  A proposed ``removed_text`` may nevertheless include adjacent claim language that must change for grammar, antecedent basis, or a downstream reference.  It is accepted only when the string occurs verbatim in the current claim and fully contains the minimal selected-lever region."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_aligned_source_span",
+    "line_start": 123,
+    "line_end": 136,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "normalize_multi_proposal",
+    "line_start": 139,
+    "line_end": 233,
+    "docstring": "Normalize untrusted model edits and reconstruct one clean candidate claim.  Component IDs remain the source of truth.  A valid exact ``removed_text`` may extend the minimal selected region when adjacent wording must change to preserve grammar, antecedent basis, or dependent references.  Paraphrased or non-containing source text is discarded and the minimal exact span is used instead."
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "candidate_similarity",
+    "line_start": 236,
+    "line_end": 246,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "make_candidate_record",
+    "line_start": 249,
+    "line_end": 276,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "class",
+    "parent": "",
+    "name": "CandidateSpanEdit",
+    "line_start": 280,
+    "line_end": 285,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_candidate_span_edits",
+    "line_start": 288,
+    "line_end": 320,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_connected_overlap_groups",
+    "line_start": 323,
+    "line_end": 339,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_apply_edits_to_region",
+    "line_start": 342,
+    "line_end": 353,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "build_claim_assembly",
+    "line_start": 356,
+    "line_end": 472,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/project_logic.py",
+    "kind": "function",
+    "parent": "",
+    "name": "resolve_assembly_conflict",
+    "line_start": 475,
+    "line_end": 520,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_data",
+    "line_start": 28,
+    "line_end": 31,
+    "docstring": "Serialize untrusted source material as one bounded JSON value."
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_atomic_target",
+    "line_start": 34,
+    "line_end": 38,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_component_rules",
+    "line_start": 41,
+    "line_end": 57,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "claim_analysis_prompt",
+    "line_start": 60,
+    "line_end": 89,
+    "docstring": "Compact one-request map for a short claim."
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "claim_overview_broad_prompt",
+    "line_start": 92,
+    "line_end": 113,
+    "docstring": "Small overview and broad-map request used for medium and long claims."
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "atomic_segment_prompt",
+    "line_start": 116,
+    "line_end": 144,
+    "docstring": "Atomic map for one contiguous segment while retaining whole-claim context."
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "atomic_segment_refinement_prompt",
+    "line_start": 147,
+    "line_end": 174,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "claim_analysis_refinement_prompt",
+    "line_start": 177,
+    "line_end": 197,
+    "docstring": "Compact full-map refinement retained for short claims only."
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "workaround_prompt",
+    "line_start": 200,
+    "line_end": 235,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "workaround_refinement_prompt",
+    "line_start": 238,
+    "line_end": 261,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "deep_explanation_prompt",
+    "line_start": 264,
+    "line_end": 287,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "multi_workaround_prompt",
+    "line_start": 291,
+    "line_end": 356,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "multi_explanation_prompt",
+    "line_start": 359,
+    "line_end": 377,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "strategic_intelligence_prompt",
+    "line_start": 380,
+    "line_end": 395,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "prior_art_prompt",
+    "line_start": 398,
+    "line_end": 426,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/prompts.py",
+    "kind": "function",
+    "parent": "",
+    "name": "filing_package_prompt",
+    "line_start": 429,
+    "line_end": 461,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/quality.py",
+    "kind": "class",
+    "parent": "",
+    "name": "AnalysisQuality",
+    "line_start": 16,
+    "line_end": 19,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/quality.py",
+    "kind": "function",
+    "parent": "",
+    "name": "word_count",
+    "line_start": 22,
+    "line_end": 23,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/quality.py",
+    "kind": "function",
+    "parent": "",
+    "name": "evaluate_analysis_quality",
+    "line_start": 26,
+    "line_end": 74,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/quality.py",
+    "kind": "function",
+    "parent": "",
+    "name": "proposal_similarity",
+    "line_start": 77,
+    "line_end": 92,
+    "docstring": "Return maximum token Jaccard similarity against prior replacement/mechanism text."
+  },
+  {
+    "file": "patent_braker/quality.py",
+    "kind": "function",
+    "parent": "",
+    "name": "tokens",
+    "line_start": 80,
+    "line_end": 81,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "ClaimComponent",
+    "line_start": 23,
+    "line_end": 39,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "GeneratedClaimComponent",
+    "line_start": 41,
+    "line_end": 82,
+    "docstring": "Concise provider-output shape used before data enters persistent sessions.  The intentionally small field bounds keep large claim maps from spending the entire response budget on repetitive prose. The full persistent :class:`ClaimComponent` remains backwards compatible with earlier sessions."
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "GeneratedAtomicMap",
+    "line_start": 85,
+    "line_end": 91,
+    "docstring": "Bounded atomic map for one claim or one contiguous claim segment."
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "GeneratedOverviewBroadMap",
+    "line_start": 94,
+    "line_end": 110,
+    "docstring": "Small overview and broad-map response, separated from the atomic map."
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "GeneratedClaimAnalysis",
+    "line_start": 113,
+    "line_end": 130,
+    "docstring": "Compact one-request shape used only for genuinely short claims."
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "ClaimAnalysis",
+    "line_start": 133,
+    "line_end": 165,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "Tradeoff",
+    "line_start": 168,
+    "line_end": 173,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "WorkaroundProposal",
+    "line_start": 176,
+    "line_end": 201,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "DeepExplanation",
+    "line_start": 204,
+    "line_end": 218,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "WorkaroundEdit",
+    "line_start": 230,
+    "line_end": 261,
+    "docstring": "One coordinated source-to-replacement edit in a multi-lever candidate.  ``component_ids`` may contain more than one ID when a single coordinated replacement intentionally addresses overlapping atomic and broad levers."
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "MultiWorkaroundProposal",
+    "line_start": 264,
+    "line_end": 310,
+    "docstring": "A coordinated design-around that must cover every selected lever."
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "CandidateRecord",
+    "line_start": 313,
+    "line_end": 331,
+    "docstring": "Immutable generated content plus mutable review metadata."
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "Workstream",
+    "line_start": 334,
+    "line_end": 358,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "ActivityEvent",
+    "line_start": 361,
+    "line_end": 372,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "AssemblyConflictOption",
+    "line_start": 375,
+    "line_end": 380,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "AssemblyConflict",
+    "line_start": 383,
+    "line_end": 394,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "ClaimAssembly",
+    "line_start": 397,
+    "line_end": 409,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "StrategicPatentAssessment",
+    "line_start": 412,
+    "line_end": 422,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "CrossPatentPattern",
+    "line_start": 425,
+    "line_end": 431,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "RecommendedWorkstream",
+    "line_start": 434,
+    "line_end": 442,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "StrategicIntelligenceReport",
+    "line_start": 445,
+    "line_end": 459,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "StrategicReportRecord",
+    "line_start": 462,
+    "line_end": 474,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "PriorArtReference",
+    "line_start": 477,
+    "line_end": 491,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "PriorArtReport",
+    "line_start": 494,
+    "line_end": 504,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "PriorArtReportRecord",
+    "line_start": 507,
+    "line_end": 516,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "FilingClaimDraft",
+    "line_start": 519,
+    "line_end": 525,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "SupportMatrixRow",
+    "line_start": 528,
+    "line_end": 534,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "FilingPackage",
+    "line_start": 537,
+    "line_end": 563,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "class",
+    "parent": "",
+    "name": "FilingPackageRecord",
+    "line_start": 566,
+    "line_end": 576,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "function",
+    "parent": "ClaimComponent",
+    "name": "strip_required_text",
+    "line_start": 38,
+    "line_end": 39,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "function",
+    "parent": "GeneratedClaimComponent",
+    "name": "strip_generated_text",
+    "line_start": 68,
+    "line_end": 69,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "function",
+    "parent": "GeneratedClaimComponent",
+    "name": "to_component",
+    "line_start": 71,
+    "line_end": 82,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "function",
+    "parent": "GeneratedOverviewBroadMap",
+    "name": "strip_overview_text",
+    "line_start": 109,
+    "line_end": 110,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "function",
+    "parent": "GeneratedClaimAnalysis",
+    "name": "strip_generated_overview_text",
+    "line_start": 129,
+    "line_end": 130,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "function",
+    "parent": "ClaimAnalysis",
+    "name": "normalize_component_ids",
+    "line_start": 149,
+    "line_end": 153,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "function",
+    "parent": "ClaimAnalysis",
+    "name": "normalize_all_ids",
+    "line_start": 155,
+    "line_end": 165,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "function",
+    "parent": "WorkaroundProposal",
+    "name": "strip_replacement_text",
+    "line_start": 200,
+    "line_end": 201,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "function",
+    "parent": "WorkaroundEdit",
+    "name": "normalize_component_ids",
+    "line_start": 248,
+    "line_end": 256,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "function",
+    "parent": "WorkaroundEdit",
+    "name": "strip_edit_text",
+    "line_start": 260,
+    "line_end": 261,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "function",
+    "parent": "MultiWorkaroundProposal",
+    "name": "normalize_target_ids",
+    "line_start": 291,
+    "line_end": 299,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "function",
+    "parent": "MultiWorkaroundProposal",
+    "name": "every_target_must_be_addressed",
+    "line_start": 302,
+    "line_end": 310,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/schemas.py",
+    "kind": "function",
+    "parent": "Workstream",
+    "name": "normalize_workstream_ids",
+    "line_start": 350,
+    "line_end": 358,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/secure_io.py",
+    "kind": "function",
+    "parent": "",
+    "name": "ensure_private_directory",
+    "line_start": 10,
+    "line_end": 16,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/secure_io.py",
+    "kind": "function",
+    "parent": "",
+    "name": "atomic_write_text",
+    "line_start": 19,
+    "line_end": 65,
+    "docstring": "Atomically replace ``path`` and flush file contents before the rename.  A newly created parent is owner-private. An existing user-selected export folder is deliberately left unchanged; saving a file must never alter permissions on Downloads, Desktop, a shared folder, or another pre-existing directory."
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_session_name",
+    "line_start": 27,
+    "line_end": 30,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "kind": "function",
+    "parent": "",
+    "name": "session_path",
+    "line_start": 33,
+    "line_end": 34,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_safe_source_url",
+    "line_start": 37,
+    "line_end": 50,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_read_raw",
+    "line_start": 53,
+    "line_end": 68,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "kind": "function",
+    "parent": "",
+    "name": "save_project_session",
+    "line_start": 71,
+    "line_end": 95,
+    "docstring": "Persist one already-validated project payload with an atomic owner-only write."
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "kind": "function",
+    "parent": "",
+    "name": "load_project_session",
+    "line_start": 98,
+    "line_end": 108,
+    "docstring": "Load a bounded JSON object without executing or importing untrusted content."
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_bounded_legacy_payload",
+    "line_start": 115,
+    "line_end": 145,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "kind": "function",
+    "parent": "",
+    "name": "save_session",
+    "line_start": 148,
+    "line_end": 156,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/session_store.py",
+    "kind": "function",
+    "parent": "",
+    "name": "load_session",
+    "line_start": 159,
+    "line_end": 193,
+    "docstring": "Load a v1/v2/v3 project and expose the legacy four-value view."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_now",
+    "line_start": 61,
+    "line_end": 62,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "class",
+    "parent": "",
+    "name": "CaseState",
+    "line_start": 66,
+    "line_end": 241,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "class",
+    "parent": "",
+    "name": "CaseStore",
+    "line_start": 244,
+    "line_end": 1267,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_claim_number_as_int",
+    "line_start": 1274,
+    "line_end": 1276,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_safe_int",
+    "line_start": 1279,
+    "line_end": 1286,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_safe_timestamp",
+    "line_start": 1289,
+    "line_end": 1290,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_validate_optional",
+    "line_start": 1293,
+    "line_end": 1299,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_model_mapping",
+    "line_start": 1302,
+    "line_end": 1314,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_keyed_model_mapping",
+    "line_start": 1317,
+    "line_end": 1336,
+    "docstring": "Load a model mapping whose values do not carry their storage key.  Explanation records are intentionally keyed by a stable composite identifier (for example ``candidate_id:segment``) rather than by a model-level ``id`` field.  Preserve and sanitize that persisted key instead of requiring the value model to manufacture one."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_model_list",
+    "line_start": 1339,
+    "line_end": 1350,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_load_legacy_proposals",
+    "line_start": 1353,
+    "line_end": 1373,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_patent_from_mapping",
+    "line_start": 1376,
+    "line_end": 1408,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_demo_component",
+    "line_start": 1415,
+    "line_end": 1426,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_demo_legacy_proposal",
+    "line_start": 1429,
+    "line_end": 1454,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_demo_multi_proposal_timing",
+    "line_start": 1457,
+    "line_end": 1489,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_demo_multi_proposal_acoustic",
+    "line_start": 1492,
+    "line_end": 1530,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_apply_demo_edits",
+    "line_start": 1533,
+    "line_end": 1539,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_demo_filing_package",
+    "line_start": 1542,
+    "line_end": 1570,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseState",
+    "name": "touch",
+    "line_start": 99,
+    "line_end": 100,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseState",
+    "name": "selected_component",
+    "line_start": 102,
+    "line_end": 105,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseState",
+    "name": "selected_components",
+    "line_start": 107,
+    "line_end": 110,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseState",
+    "name": "proposal",
+    "line_start": 112,
+    "line_end": 120,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseState",
+    "name": "workstream",
+    "line_start": 122,
+    "line_end": 126,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseState",
+    "name": "candidate",
+    "line_start": 128,
+    "line_end": 132,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseState",
+    "name": "assembly",
+    "line_start": 134,
+    "line_end": 138,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseState",
+    "name": "to_public",
+    "line_start": 140,
+    "line_end": 203,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseState",
+    "name": "to_persisted",
+    "line_start": 205,
+    "line_end": 241,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "__init__",
+    "line_start": 245,
+    "line_end": 249,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "create_from_patent",
+    "line_start": 254,
+    "line_end": 256,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "create_manual",
+    "line_start": 258,
+    "line_end": 270,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "create_from_session",
+    "line_start": 272,
+    "line_end": 310,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "create_demo",
+    "line_start": 312,
+    "line_end": 477,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "select_claim",
+    "line_start": 482,
+    "line_end": 510,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "get",
+    "line_start": 512,
+    "line_end": 514,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "require",
+    "line_start": 516,
+    "line_end": 521,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "snapshot",
+    "line_start": 523,
+    "line_end": 525,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "public",
+    "line_start": 527,
+    "line_end": 529,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "set_job_id",
+    "line_start": 531,
+    "line_end": 550,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "finish_job",
+    "line_start": 552,
+    "line_end": 560,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "update_analysis",
+    "line_start": 562,
+    "line_end": 580,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "add_proposal",
+    "line_start": 585,
+    "line_end": 602,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "save_explanation",
+    "line_start": 604,
+    "line_end": 616,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "create_workstream",
+    "line_start": 621,
+    "line_end": 642,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "_new_workstream",
+    "line_start": 644,
+    "line_end": 674,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "update_workstream",
+    "line_start": 676,
+    "line_end": 716,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "add_candidate",
+    "line_start": 718,
+    "line_end": 769,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "update_candidate_review",
+    "line_start": 771,
+    "line_end": 799,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "save_candidate_explanation",
+    "line_start": 801,
+    "line_end": 813,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "create_assembly",
+    "line_start": 818,
+    "line_end": 838,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "resolve_assembly",
+    "line_start": 840,
+    "line_end": 873,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "accept_assembly",
+    "line_start": 875,
+    "line_end": 893,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "add_strategic_report",
+    "line_start": 898,
+    "line_end": 937,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "create_workstream_from_strategy",
+    "line_start": 939,
+    "line_end": 960,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "add_prior_art_report",
+    "line_start": 962,
+    "line_end": 1001,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "add_manual_prior_art_reference",
+    "line_start": 1003,
+    "line_end": 1029,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "add_filing_package",
+    "line_start": 1031,
+    "line_end": 1077,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "_require_revision",
+    "line_start": 1083,
+    "line_end": 1088,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "recent_sessions",
+    "line_start": 1090,
+    "line_end": 1130,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "load_recent",
+    "line_start": 1132,
+    "line_end": 1143,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "clear_recent_sessions",
+    "line_start": 1145,
+    "line_end": 1155,
+    "docstring": "Delete only persisted recent-project JSON files.  The running in-memory project remains available. This method deliberately does not remove settings, API keys, logs, diagnostics, exports, or other files in the owner-private data directory."
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "_autosave",
+    "line_start": 1157,
+    "line_end": 1169,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "_put",
+    "line_start": 1171,
+    "line_end": 1177,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "_event",
+    "line_start": 1179,
+    "line_end": 1204,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "_migrate_legacy_proposals",
+    "line_start": 1206,
+    "line_end": 1263,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/state.py",
+    "kind": "function",
+    "parent": "CaseStore",
+    "name": "_new_id",
+    "line_start": 1266,
+    "line_end": 1267,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "kind": "class",
+    "parent": "",
+    "name": "ComponentSpan",
+    "line_start": 17,
+    "line_end": 20,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "kind": "function",
+    "parent": "",
+    "name": "clean_claim_text",
+    "line_start": 23,
+    "line_end": 25,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "kind": "function",
+    "parent": "",
+    "name": "validate_claim_text",
+    "line_start": 28,
+    "line_end": 39,
+    "docstring": "Normalize and validate one complete claim before an API request."
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_collapsed_with_mapping",
+    "line_start": 42,
+    "line_end": 56,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "kind": "function",
+    "parent": "",
+    "name": "find_component_spans",
+    "line_start": 59,
+    "line_end": 119,
+    "docstring": "Find non-overlapping component text in the original claim, tolerating whitespace changes."
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "kind": "function",
+    "parent": "",
+    "name": "order_components_by_claim",
+    "line_start": 122,
+    "line_end": 140,
+    "docstring": "Return components in textual claim order and rewrite their IDs sequentially.  Structured model output normally follows the requested order, but this local normalization guarantees that yellow badges always count from left to right even when the model drifts. Unmatched components remain at the end in their original relative order."
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "kind": "function",
+    "parent": "",
+    "name": "normalize_patent_url",
+    "line_start": 143,
+    "line_end": 181,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "kind": "function",
+    "parent": "",
+    "name": "claim_number_hint",
+    "line_start": 184,
+    "line_end": 186,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "kind": "function",
+    "parent": "",
+    "name": "claim_word_count",
+    "line_start": 192,
+    "line_end": 195,
+    "docstring": "Count whitespace-delimited claim words for request planning."
+  },
+  {
+    "file": "patent_braker/text_utils.py",
+    "kind": "function",
+    "parent": "",
+    "name": "split_claim_for_atomic_analysis",
+    "line_start": 198,
+    "line_end": 280,
+    "docstring": "Split one normalized claim into bounded, contiguous analysis segments.  Patent claims are normally punctuated with semicolons and clause-introducing words such as ``wherein``. The splitter prefers those boundaries, then commas, and only falls back to a whitespace boundary when a claim contains an unusually long unpunctuated clause. No text is dropped or rewritten."
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_duration",
+    "line_start": 83,
+    "line_end": 88,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_version",
+    "line_start": 91,
+    "line_end": 95,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_requirements",
+    "line_start": 98,
+    "line_end": 108,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_runtime_artifact_path",
+    "line_start": 122,
+    "line_end": 123,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_manifest_failures",
+    "line_start": 126,
+    "line_end": 170,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_private_mode",
+    "line_start": 173,
+    "line_end": 178,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_safe_command",
+    "line_start": 181,
+    "line_end": 193,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_write_diagnostics",
+    "line_start": 196,
+    "line_end": 223,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_check_release_tree",
+    "line_start": 226,
+    "line_end": 263,
+    "docstring": "Validate required release content without penalizing normal deployment files.  A target installation legitimately contains ``.venv`` and may contain Python caches. The customer-facing verifier therefore ignores those runtime artifacts. Release packaging uses ``strict_packaging=True`` after cleaning the source tree, which rejects them along with build and egg-info metadata."
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_parser_smoke",
+    "line_start": 266,
+    "line_end": 328,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_request_json",
+    "line_start": 331,
+    "line_end": 336,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_local_service_smoke",
+    "line_start": 339,
+    "line_end": 459,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_ui_contract",
+    "line_start": 462,
+    "line_end": 510,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "kind": "function",
+    "parent": "",
+    "name": "verify",
+    "line_start": 513,
+    "line_end": 663,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/verify.py",
+    "kind": "function",
+    "parent": "",
+    "name": "main",
+    "line_start": 666,
+    "line_end": 672,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_markdown_safe",
+    "line_start": 48,
+    "line_end": 61,
+    "docstring": "Neutralize Markdown/HTML control characters in exported untrusted text."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "class",
+    "parent": "",
+    "name": "LocalAppContext",
+    "line_start": 64,
+    "line_end": 91,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "class",
+    "parent": "",
+    "name": "PatentBrakerHTTPServer",
+    "line_start": 94,
+    "line_end": 101,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "make_handler",
+    "line_start": 104,
+    "line_end": 1332,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "create_server",
+    "line_start": 1335,
+    "line_end": 1340,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "LocalAppContext",
+    "name": "__init__",
+    "line_start": 65,
+    "line_end": 77,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "LocalAppContext",
+    "name": "public_status",
+    "line_start": 79,
+    "line_end": 91,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "PatentBrakerHTTPServer",
+    "name": "__init__",
+    "line_start": 98,
+    "line_end": 101,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "class",
+    "parent": "",
+    "name": "Handler",
+    "line_start": 105,
+    "line_end": 1330,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "log_message",
+    "line_start": 109,
+    "line_end": 111,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "do_GET",
+    "line_start": 113,
+    "line_end": 155,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "do_POST",
+    "line_start": 157,
+    "line_end": 212,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_start_patent_load",
+    "line_start": 214,
+    "line_end": 235,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_case_action",
+    "line_start": 237,
+    "line_end": 344,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_integer_list",
+    "line_start": 347,
+    "line_end": 360,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_string_list",
+    "line_start": 363,
+    "line_end": 377,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_case_job_hooks",
+    "line_start": 379,
+    "line_end": 395,
+    "docstring": "Register and reliably clear case/workstream job pointers.  Creation runs synchronously before a worker can start. Completion is idempotent and runs for success, failure, cancellation, and timeout."
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_submit_analysis",
+    "line_start": 397,
+    "line_end": 441,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_submit_workaround",
+    "line_start": 443,
+    "line_end": 476,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_submit_explanation",
+    "line_start": 478,
+    "line_end": 517,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_start_strategic_intelligence",
+    "line_start": 519,
+    "line_end": 604,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_submit_multi_workaround",
+    "line_start": 606,
+    "line_end": 675,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_submit_multi_explanation",
+    "line_start": 677,
+    "line_end": 707,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_submit_prior_art",
+    "line_start": 709,
+    "line_end": 766,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_submit_filing_package",
+    "line_start": 768,
+    "line_end": 846,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_start_connection_test",
+    "line_start": 848,
+    "line_end": 865,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_update_settings",
+    "line_start": 867,
+    "line_end": 894,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_export_json",
+    "line_start": 896,
+    "line_end": 909,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_export_markdown",
+    "line_start": 911,
+    "line_end": 1210,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_bootstrap",
+    "line_start": 1212,
+    "line_end": 1227,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_authenticated",
+    "line_start": 1229,
+    "line_end": 1237,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_valid_host",
+    "line_start": 1239,
+    "line_end": 1247,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_read_json",
+    "line_start": 1249,
+    "line_end": 1266,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_serve_index",
+    "line_start": 1268,
+    "line_end": 1276,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_serve_asset",
+    "line_start": 1278,
+    "line_end": 1289,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_json",
+    "line_start": 1291,
+    "line_end": 1293,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_error",
+    "line_start": 1295,
+    "line_end": 1296,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_bytes",
+    "line_start": 1298,
+    "line_end": 1317,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "_security_headers",
+    "line_start": 1319,
+    "line_end": 1330,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "task",
+    "line_start": 217,
+    "line_end": 226,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "on_created",
+    "line_start": 386,
+    "line_end": 387,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "on_finish",
+    "line_start": 389,
+    "line_end": 393,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "task",
+    "line_start": 406,
+    "line_end": 419,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "task",
+    "line_start": 454,
+    "line_end": 466,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "task",
+    "line_start": 495,
+    "line_end": 507,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "task",
+    "line_start": 538,
+    "line_end": 595,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "task",
+    "line_start": 689,
+    "line_end": 697,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "task",
+    "line_start": 730,
+    "line_end": 755,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "task",
+    "line_start": 814,
+    "line_end": 836,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "task",
+    "line_start": 851,
+    "line_end": 856,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "bounded_integer",
+    "line_start": 873,
+    "line_end": 877,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "ai_progress",
+    "line_start": 568,
+    "line_end": 569,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "task",
+    "line_start": 635,
+    "line_end": 665,
+    "docstring": ""
+  },
+  {
+    "file": "patent_braker/web_server.py",
+    "kind": "function",
+    "parent": "",
+    "name": "patent_progress",
+    "line_start": 547,
+    "line_end": 553,
+    "docstring": ""
+  }
+]

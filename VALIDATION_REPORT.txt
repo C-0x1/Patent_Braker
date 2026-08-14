@@ -1,0 +1,50 @@
+PATENT BRAKER 5.2.0 — APPLICATION RELEASE VALIDATION SUMMARY
+
+Purpose
+-------
+This compatibility file is retained because the 5.2.0 application release contract
+expects VALIDATION_REPORT.txt at the repository root. The detailed, current,
+GitHub-ready repository validation record is:
+
+  docs/REPOSITORY_VALIDATION_REPORT.md
+
+Validation scope
+----------------
+The repository release process checks:
+
+  * Python unit, integration, parser, state, API, security, and workflow tests;
+  * JavaScript and shell syntax;
+  * Python, JSON, CSV, TOML, SVG, and PNG structural integrity;
+  * documentation structure, links, screenshot coverage, and machine-readable data;
+  * secret patterns, development-provenance references, and sensitive metadata;
+  * the internal SHA-256 manifest;
+  * archive path safety, single-root layout, clean extraction, and post-extraction tests.
+
+Environmental boundaries
+------------------------
+Release validation cannot establish the validity, access scope, quota, billing,
+retention policy, or future availability of a deployment-specific OpenAI account.
+It also cannot guarantee future third-party patent-site markup, network policy,
+browser policy, Ubuntu mirror behavior, legal conclusions, patentability,
+non-infringement, or regulatory suitability.
+
+Deployment acceptance
+---------------------
+On the target Ubuntu computer, the operator should run:
+
+  ./verify_installation.sh --all
+
+Provider-connected acceptance additionally requires an operator-supplied key and:
+
+  ./verify_installation.sh --api
+
+The distributed OpenAI_API_Key file is intentionally empty. Never place a live key
+in version control, public issue content, screenshots, diagnostics, or release
+archives.
+
+Integrity authority
+-------------------
+SHA256SUMS.txt identifies regular files in the extracted application tree. The
+separately reported SHA-256 for Patent_Braker.zip identifies the compressed delivery
+artifact. Consult docs/REPOSITORY_VALIDATION_REPORT.md for the measured result counts,
+commands, exclusions, and post-packaging verification status for this build.

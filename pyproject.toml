@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=78,<84", "wheel>=0.45,<0.48"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patent-braker"
+version = "5.2.0"
+description = "Private localhost patent strategy, design-around, prior-art, and filing-readiness workbench for Ubuntu"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT License" }
+authors = [{ name = "Patent Braker" }]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Web Environment",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Legal Industry",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "openai==2.53.0",
+  "pydantic==2.13.4",
+  "pydantic-core==2.46.4",
+  "httpx==0.28.1",
+  "httpcore==1.0.9",
+  "beautifulsoup4==4.14.3",
+  "soupsieve==2.8.4",
+  "anyio==4.14.2",
+  "annotated-types==0.8.0",
+  "certifi==2026.7.22",
+  "distro==1.9.0",
+  "h11==0.16.0",
+  "idna==3.18",
+  "jiter==0.16.0",
+  "sniffio==1.3.1",
+  "tqdm==4.70.0",
+  "typing-extensions==4.16.0",
+  "typing-inspection==0.4.2",
+]
+
+[project.scripts]
+patent-braker = "patent_braker.application:run"
+patent-braker-verify = "patent_braker.verify:main"
+
+[tool.setuptools.packages.find]
+include = ["patent_braker*"]
+
+[tool.setuptools.package-data]
+patent_braker = ["web/*.html", "web/*.css", "web/*.js"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "visual: rendered-browser checks requiring Playwright and a local Chromium executable",
+  "network: tests that contact an external service",
+]

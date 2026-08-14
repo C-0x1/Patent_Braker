@@ -1,0 +1,5103 @@
+openapi: 3.1.0
+info:
+  title: Patent Braker Local API
+  version: 5.2.0
+  description: Version-locked same-computer loopback API. Bootstrap through the one-time
+    launcher URL. Not a public network service.
+servers:
+- url: http://127.0.0.1:{port}
+  variables:
+    port:
+      default: '49152'
+      description: Dynamic local port printed by launcher
+paths:
+  /health:
+    get:
+      operationId: op_01_get
+      summary: Health and version
+      description: 'Authentication: No. CSRF required: No. Success: 200 {ok, version}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+  /:
+    get:
+      operationId: op_03_get
+      summary: Application shell
+      description: 'Authentication: Cookie. CSRF required: No. Success: HTML.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+  /assets/{path}:
+    get:
+      operationId: op_04_get
+      summary: Packaged CSS/JS assets
+      description: 'Authentication: Cookie. CSRF required: No. Success: Static bytes.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: path
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+  /api/status:
+    get:
+      operationId: op_05_get
+      summary: Public application and API-key status
+      description: 'Authentication: Cookie. CSRF required: No. Success: Status object.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      security:
+      - cookieAuth: []
+  /api/settings:
+    get:
+      operationId: op_06_get
+      summary: Current owner-local settings
+      description: 'Authentication: Cookie. CSRF required: No. Success: AppSettings.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      security:
+      - cookieAuth: []
+    post:
+      operationId: op_19_post
+      summary: Validate and save owner-local settings
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: {ok,settings}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                model:
+                  type: string
+                timeout_seconds:
+                  type: integer
+                  minimum: 30
+                  maximum: 600
+                max_output_tokens:
+                  type: integer
+                  minimum: 1000
+                  maximum: 32000
+                patent_timeout_seconds:
+                  type: integer
+                  minimum: 20
+                  maximum: 180
+                autosave_sessions:
+                  type: boolean
+  /api/recent-sessions:
+    get:
+      operationId: op_07_get
+      summary: Bounded recent-project list
+      description: 'Authentication: Cookie. CSRF required: No. Success: {sessions:[...]}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      security:
+      - cookieAuth: []
+  /api/jobs/{job_id}:
+    get:
+      operationId: op_08_get
+      summary: Background job state/progress/result/error
+      description: 'Authentication: Cookie. CSRF required: No. Success: Job public
+        object.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+  /api/cases/{case_id}:
+    get:
+      operationId: op_09_get
+      summary: Complete public project state
+      description: 'Authentication: Cookie. CSRF required: No. Success: Case public
+        object.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+  /api/cases/{case_id}/export.json:
+    get:
+      operationId: op_10_get
+      summary: Download engineering record JSON
+      description: 'Authentication: Cookie. CSRF required: No. Success: Attachment.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+  /api/cases/{case_id}/export.md:
+    get:
+      operationId: op_11_get
+      summary: Download Markdown engineering record
+      description: 'Authentication: Cookie. CSRF required: No. Success: Attachment.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+  /api/patents/load:
+    post:
+      operationId: op_12_post
+      summary: Fetch and parse Google Patents/Justia document
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 202 {job_id}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - url
+              properties:
+                url:
+                  type: string
+                  format: uri
+                  maxLength: 4096
+  /api/strategic/start:
+    post:
+      operationId: op_13_post
+      summary: Start Strategic Patent Intelligence for 1–8 patents
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 202 {job_id}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - patent_urls
+              properties:
+                patent_urls:
+                  type: array
+                  minItems: 1
+                  maxItems: 8
+                  items:
+                    type: string
+                    format: uri
+                end_goal:
+                  type: string
+                concern:
+                  type: string
+                must_preserve:
+                  type: string
+                constraints:
+                  type: string
+                jurisdictions:
+                  type: string
+                timing:
+                  type: string
+                team_context:
+                  type: string
+  /api/cases/manual:
+    post:
+      operationId: op_14_post
+      summary: Create case from pasted claim text
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 201 {case_id}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - claim_text
+              properties:
+                claim_text:
+                  type: string
+                  maxLength: 60000
+                source_url:
+                  type: string
+                  maxLength: 4096
+  /api/cases/demo:
+    post:
+      operationId: op_15_post
+      summary: Create complete offline demonstration project
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 201 {case_id}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+  /api/cases/recent:
+    post:
+      operationId: op_16_post
+      summary: Load one saved recent project by safe filename
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 201 {case_id}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - filename
+              properties:
+                filename:
+                  type: string
+  /api/recent-sessions/clear:
+    post:
+      operationId: op_17_post
+      summary: Delete regular JSON project files from owner-local sessions
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: {ok,...}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+  /api/connection-test:
+    post:
+      operationId: op_18_post
+      summary: Start small live OpenAI connection test
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 202 {job_id}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+  /api/shutdown:
+    post:
+      operationId: op_20_post
+      summary: Stop local service
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: {ok,message}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+  /api/jobs/{job_id}/cancel:
+    post:
+      operationId: op_21_post
+      summary: Request cancellation
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: {ok}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+  /api/cases/{case_id}/select-claim:
+    post:
+      operationId: op_22_post
+      summary: Select complete reconstructed claim and start analysis
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 202 {case_id,job_id}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - claim_number
+              properties:
+                claim_number:
+                  type: integer
+                  minimum: 1
+  /api/cases/{case_id}/analyze:
+    post:
+      operationId: op_23_post
+      summary: Start/reuse claim mapping
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 202 {job_id}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+  /api/cases/{case_id}/workarounds:
+    post:
+      operationId: op_24_post
+      summary: Legacy single-lever candidate generation
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 202 {job_id}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - component_id
+              properties:
+                component_id:
+                  type: integer
+  /api/cases/{case_id}/explanations:
+    post:
+      operationId: op_25_post
+      summary: Legacy single-candidate deep explanation
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 202 job or
+        cached object.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - component_id
+              - proposal_index
+              properties:
+                component_id:
+                  type: integer
+                proposal_index:
+                  type: integer
+                subject:
+                  type: string
+  /api/cases/{case_id}/workstreams:
+    post:
+      operationId: op_26_post
+      summary: Create mixed atomic/broad design plan
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 201 {workstream}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - name
+              - component_ids
+              properties:
+                name:
+                  type: string
+                component_ids:
+                  type: array
+                  minItems: 1
+                  maxItems: 40
+                  items:
+                    type: integer
+                objective:
+                  type: string
+                constraints:
+                  type: string
+  /api/cases/{case_id}/workstreams/{workstream_id}/update:
+    post:
+      operationId: op_27_post
+      summary: Edit plan name/levers/objective/constraints/status
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: {workstream}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: workstream_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                component_ids:
+                  type: array
+                  minItems: 1
+                  maxItems: 40
+                  items:
+                    type: integer
+                objective:
+                  type: string
+                constraints:
+                  type: string
+                status:
+                  type: string
+  /api/cases/{case_id}/workstreams/{workstream_id}/generate:
+    post:
+      operationId: op_28_post
+      summary: Start/reuse coordinated candidate generation
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 202 {job_id,reused}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: workstream_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+  /api/cases/{case_id}/candidates/{candidate_id}/review:
+    post:
+      operationId: op_29_post
+      summary: Set review/accepted/rejected and notes
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: {candidate}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: candidate_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                notes:
+                  type: string
+  /api/cases/{case_id}/candidates/{candidate_id}/explain:
+    post:
+      operationId: op_30_post
+      summary: Start/cached coordinated deep explanation
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 202 job or
+        cached object.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: candidate_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                subject:
+                  type: string
+                  default: combined
+  /api/cases/{case_id}/assemblies:
+    post:
+      operationId: op_31_post
+      summary: Create claim assembly from candidates
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 201 {assembly}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - name
+              - candidate_ids
+              properties:
+                name:
+                  type: string
+                candidate_ids:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: string
+  /api/cases/{case_id}/assemblies/{assembly_id}/resolve:
+    post:
+      operationId: op_32_post
+      summary: Resolve overlap by candidate/custom/original
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: {assembly}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: assembly_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - conflict_id
+              - resolution
+              properties:
+                conflict_id:
+                  type: string
+                resolution:
+                  type: string
+                candidate_id:
+                  type: string
+                custom_text:
+                  type: string
+  /api/cases/{case_id}/assemblies/{assembly_id}/accept:
+    post:
+      operationId: op_33_post
+      summary: Accept conflict-free assembly
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: {assembly}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: assembly_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+  /api/cases/{case_id}/strategic/{report_id}/workstream:
+    post:
+      operationId: op_34_post
+      summary: Create design plan from strategy recommendation
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 201 {workstream}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: report_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - recommendation_index
+              - component_ids
+              properties:
+                recommendation_index:
+                  type: integer
+                  minimum: 0
+                component_ids:
+                  type: array
+                  minItems: 1
+                  maxItems: 40
+                  items:
+                    type: integer
+  /api/cases/{case_id}/prior-art/discover:
+    post:
+      operationId: op_35_post
+      summary: Start quick/standard/deep evidence search
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 202 {job_id}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                depth:
+                  type: string
+                  enum:
+                  - quick
+                  - standard
+                  - deep
+                query_focus:
+                  type: string
+                assembly_id:
+                  type: string
+                user_instructions:
+                  type: string
+  /api/cases/{case_id}/prior-art/{report_id}/references:
+    post:
+      operationId: op_36_post
+      summary: Add validated manual prior-art reference
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 201 {prior_art_report}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: report_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - reference
+              properties:
+                reference:
+                  $ref: '#/components/schemas/PriorArtReference'
+  /api/cases/{case_id}/filing/build:
+    post:
+      operationId: op_37_post
+      summary: Build filing-readiness package from accepted assembly
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 202 {job_id}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                assembly_id:
+                  type: string
+                title_hint:
+                  type: string
+                inventor_context:
+                  type: string
+                drafting_instructions:
+                  type: string
+  /api/cases/{case_id}/filing/{package_id}/revise:
+    post:
+      operationId: op_38_post
+      summary: Create immutable revised filing package
+      description: 'Authentication: Cookie. CSRF required: Yes. Success: 202 {job_id}.'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: package_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security:
+      - cookieAuth: []
+        csrfHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                revision_focus:
+                  type: string
+                user_feedback:
+                  type: string
+                additional_prior_art:
+                  type: string
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: pb_auth
+    csrfHeader:
+      type: apiKey
+      in: header
+      name: X-Patent-Braker-CSRF
+  responses:
+    Error:
+      description: User-safe JSON error
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+            - error
+            properties:
+              error:
+                type: string
+  schemas:
+    ActivityEvent:
+      properties:
+        assembly_id:
+          default: ''
+          maxLength: 128
+          title: Assembly Id
+          type: string
+        candidate_id:
+          default: ''
+          maxLength: 128
+          title: Candidate Id
+          type: string
+        created_at:
+          maxLength: 80
+          minLength: 1
+          title: Created At
+          type: string
+        detail:
+          default: ''
+          maxLength: 12000
+          title: Detail
+          type: string
+        event_type:
+          maxLength: 80
+          minLength: 1
+          title: Event Type
+          type: string
+        id:
+          maxLength: 128
+          minLength: 8
+          title: Id
+          type: string
+        report_id:
+          default: ''
+          maxLength: 128
+          title: Report Id
+          type: string
+        title:
+          maxLength: 240
+          minLength: 1
+          title: Title
+          type: string
+        workstream_id:
+          default: ''
+          maxLength: 128
+          title: Workstream Id
+          type: string
+      required:
+      - id
+      - event_type
+      - title
+      - created_at
+      title: ActivityEvent
+      type: object
+    AssemblyConflict:
+      $defs:
+        AssemblyConflictOption:
+          properties:
+            candidate_id:
+              maxLength: 128
+              minLength: 8
+              title: Candidate Id
+              type: string
+            label:
+              maxLength: 240
+              minLength: 1
+              title: Label
+              type: string
+            replacement_text:
+              maxLength: 24000
+              minLength: 1
+              title: Replacement Text
+              type: string
+          required:
+          - candidate_id
+          - label
+          - replacement_text
+          title: AssemblyConflictOption
+          type: object
+      properties:
+        candidate_ids:
+          items:
+            type: string
+          maxItems: 50
+          minItems: 2
+          title: Candidate Ids
+          type: array
+        id:
+          maxLength: 128
+          minLength: 8
+          title: Id
+          type: string
+        options:
+          items:
+            $ref: '#/$defs/AssemblyConflictOption'
+          maxItems: 50
+          minItems: 2
+          title: Options
+          type: array
+        original_end:
+          minimum: 0
+          title: Original End
+          type: integer
+        original_start:
+          minimum: 0
+          title: Original Start
+          type: integer
+        original_text:
+          maxLength: 24000
+          minLength: 1
+          title: Original Text
+          type: string
+        resolution:
+          default: unresolved
+          enum:
+          - unresolved
+          - candidate
+          - custom
+          - original
+          title: Resolution
+          type: string
+        resolved_text:
+          default: ''
+          maxLength: 24000
+          title: Resolved Text
+          type: string
+        selected_candidate_id:
+          default: ''
+          maxLength: 128
+          title: Selected Candidate Id
+          type: string
+      required:
+      - id
+      - original_start
+      - original_end
+      - original_text
+      - candidate_ids
+      - options
+      title: AssemblyConflict
+      type: object
+    AssemblyConflictOption:
+      properties:
+        candidate_id:
+          maxLength: 128
+          minLength: 8
+          title: Candidate Id
+          type: string
+        label:
+          maxLength: 240
+          minLength: 1
+          title: Label
+          type: string
+        replacement_text:
+          maxLength: 24000
+          minLength: 1
+          title: Replacement Text
+          type: string
+      required:
+      - candidate_id
+      - label
+      - replacement_text
+      title: AssemblyConflictOption
+      type: object
+    CandidateRecord:
+      $defs:
+        ClaimComponent:
+          properties:
+            category:
+              default: other
+              enum:
+              - structure
+              - material
+              - action
+              - relationship
+              - sequence
+              - constraint
+              - signal_or_data
+              - result
+              - other
+              title: Category
+              type: string
+            dependency_notes:
+              default: ''
+              maxLength: 4000
+              title: Dependency Notes
+              type: string
+            design_lever:
+              maxLength: 4000
+              minLength: 1
+              title: Design Lever
+              type: string
+            exact_text:
+              maxLength: 4000
+              minLength: 1
+              title: Exact Text
+              type: string
+            first_principles_function:
+              maxLength: 4000
+              minLength: 1
+              title: First Principles Function
+              type: string
+            granularity:
+              default: granular
+              enum:
+              - granular
+              - broad
+              title: Granularity
+              type: string
+            id:
+              minimum: 1
+              title: Id
+              type: integer
+            short_name:
+              maxLength: 120
+              minLength: 1
+              title: Short Name
+              type: string
+            why_it_limits_the_claim:
+              maxLength: 4000
+              minLength: 1
+              title: Why It Limits The Claim
+              type: string
+          required:
+          - id
+          - exact_text
+          - short_name
+          - first_principles_function
+          - why_it_limits_the_claim
+          - design_lever
+          title: ClaimComponent
+          type: object
+        MultiWorkaroundProposal:
+          additionalProperties: false
+          description: A coordinated design-around that must cover every selected
+            lever.
+          properties:
+            assumptions:
+              items:
+                type: string
+              maxItems: 30
+              title: Assumptions
+              type: array
+            benefits:
+              items:
+                type: string
+              maxItems: 40
+              title: Benefits
+              type: array
+            bottom_line:
+              maxLength: 16000
+              minLength: 1
+              title: Bottom Line
+              type: string
+            claim_distinction_analysis:
+              maxLength: 16000
+              minLength: 1
+              title: Claim Distinction Analysis
+              type: string
+            coverage_explanation:
+              items:
+                type: string
+              maxItems: 40
+              minItems: 1
+              title: Coverage Explanation
+              type: array
+            doctrine_of_equivalents_risk:
+              maxLength: 16000
+              minLength: 1
+              title: Doctrine Of Equivalents Risk
+              type: string
+            drawbacks:
+              items:
+                type: string
+              maxItems: 40
+              title: Drawbacks
+              type: array
+            edits:
+              items:
+                $ref: '#/$defs/WorkaroundEdit'
+              maxItems: 30
+              minItems: 1
+              title: Edits
+              type: array
+            failure_modes:
+              items:
+                type: string
+              maxItems: 40
+              title: Failure Modes
+              type: array
+            feasibility:
+              enum:
+              - high
+              - medium
+              - low
+              - uncertain
+              title: Feasibility
+              type: string
+            implementation_steps:
+              items:
+                type: string
+              maxItems: 40
+              minItems: 1
+              title: Implementation Steps
+              type: array
+            realism_score:
+              maximum: 100
+              minimum: 0
+              title: Realism Score
+              type: integer
+            related_claims_risk:
+              maxLength: 16000
+              minLength: 1
+              title: Related Claims Risk
+              type: string
+            result_equivalence:
+              maxLength: 16000
+              minLength: 1
+              title: Result Equivalence
+              type: string
+            targeted_component_ids:
+              items:
+                type: integer
+              maxItems: 40
+              minItems: 1
+              title: Targeted Component Ids
+              type: array
+            technical_mechanism:
+              maxLength: 16000
+              minLength: 1
+              title: Technical Mechanism
+              type: string
+            title:
+              maxLength: 220
+              minLength: 1
+              title: Title
+              type: string
+            tradeoffs:
+              items:
+                $ref: '#/$defs/Tradeoff'
+              maxItems: 30
+              title: Tradeoffs
+              type: array
+            verification_tests:
+              items:
+                type: string
+              maxItems: 40
+              minItems: 1
+              title: Verification Tests
+              type: array
+          required:
+          - title
+          - targeted_component_ids
+          - edits
+          - technical_mechanism
+          - result_equivalence
+          - coverage_explanation
+          - implementation_steps
+          - benefits
+          - drawbacks
+          - tradeoffs
+          - failure_modes
+          - verification_tests
+          - assumptions
+          - feasibility
+          - realism_score
+          - claim_distinction_analysis
+          - doctrine_of_equivalents_risk
+          - related_claims_risk
+          - bottom_line
+          title: MultiWorkaroundProposal
+          type: object
+        Tradeoff:
+          properties:
+            detail:
+              minLength: 1
+              title: Detail
+              type: string
+            dimension:
+              maxLength: 100
+              minLength: 1
+              title: Dimension
+              type: string
+            direction:
+              default: unknown
+              enum:
+              - better
+              - worse
+              - mixed
+              - neutral
+              - unknown
+              title: Direction
+              type: string
+          required:
+          - dimension
+          - detail
+          title: Tradeoff
+          type: object
+        WorkaroundEdit:
+          additionalProperties: false
+          description: 'One coordinated source-to-replacement edit in a multi-lever
+            candidate.
+
+
+            ``component_ids`` may contain more than one ID when a single coordinated
+
+            replacement intentionally addresses overlapping atomic and broad levers.'
+          properties:
+            component_ids:
+              items:
+                type: integer
+              maxItems: 40
+              minItems: 1
+              title: Component Ids
+              type: array
+            implementation_note:
+              maxLength: 8000
+              minLength: 1
+              title: Implementation Note
+              type: string
+            rationale:
+              maxLength: 8000
+              minLength: 1
+              title: Rationale
+              type: string
+            removed_text:
+              maxLength: 12000
+              minLength: 1
+              title: Removed Text
+              type: string
+            replacement_text:
+              maxLength: 16000
+              minLength: 1
+              title: Replacement Text
+              type: string
+            uses_consequential_context:
+              default: false
+              title: Uses Consequential Context
+              type: boolean
+          required:
+          - component_ids
+          - removed_text
+          - replacement_text
+          - rationale
+          - implementation_note
+          title: WorkaroundEdit
+          type: object
+      description: Immutable generated content plus mutable review metadata.
+      properties:
+        alignment_warnings:
+          items:
+            type: string
+          maxItems: 50
+          title: Alignment Warnings
+          type: array
+        candidate_claim:
+          maxLength: 120000
+          minLength: 1
+          title: Candidate Claim
+          type: string
+        component_snapshot:
+          items:
+            $ref: '#/$defs/ClaimComponent'
+          maxItems: 40
+          minItems: 1
+          title: Component Snapshot
+          type: array
+        constraints_snapshot:
+          default: ''
+          maxLength: 8000
+          title: Constraints Snapshot
+          type: string
+        created_at:
+          maxLength: 80
+          minLength: 1
+          title: Created At
+          type: string
+        generation_number:
+          maximum: 10000
+          minimum: 1
+          title: Generation Number
+          type: integer
+        id:
+          maxLength: 128
+          minLength: 8
+          title: Id
+          type: string
+        objective_snapshot:
+          default: ''
+          maxLength: 8000
+          title: Objective Snapshot
+          type: string
+        proposal:
+          $ref: '#/$defs/MultiWorkaroundProposal'
+        review_notes:
+          default: ''
+          maxLength: 20000
+          title: Review Notes
+          type: string
+        selected_component_ids:
+          items:
+            type: integer
+          maxItems: 40
+          minItems: 1
+          title: Selected Component Ids
+          type: array
+        status:
+          default: review
+          enum:
+          - review
+          - accepted
+          - rejected
+          title: Status
+          type: string
+        updated_at:
+          maxLength: 80
+          minLength: 1
+          title: Updated At
+          type: string
+        workstream_id:
+          maxLength: 128
+          minLength: 8
+          title: Workstream Id
+          type: string
+      required:
+      - id
+      - workstream_id
+      - generation_number
+      - selected_component_ids
+      - component_snapshot
+      - proposal
+      - candidate_claim
+      - created_at
+      - updated_at
+      title: CandidateRecord
+      type: object
+    ClaimAnalysis:
+      $defs:
+        ClaimComponent:
+          properties:
+            category:
+              default: other
+              enum:
+              - structure
+              - material
+              - action
+              - relationship
+              - sequence
+              - constraint
+              - signal_or_data
+              - result
+              - other
+              title: Category
+              type: string
+            dependency_notes:
+              default: ''
+              maxLength: 4000
+              title: Dependency Notes
+              type: string
+            design_lever:
+              maxLength: 4000
+              minLength: 1
+              title: Design Lever
+              type: string
+            exact_text:
+              maxLength: 4000
+              minLength: 1
+              title: Exact Text
+              type: string
+            first_principles_function:
+              maxLength: 4000
+              minLength: 1
+              title: First Principles Function
+              type: string
+            granularity:
+              default: granular
+              enum:
+              - granular
+              - broad
+              title: Granularity
+              type: string
+            id:
+              minimum: 1
+              title: Id
+              type: integer
+            short_name:
+              maxLength: 120
+              minLength: 1
+              title: Short Name
+              type: string
+            why_it_limits_the_claim:
+              maxLength: 4000
+              minLength: 1
+              title: Why It Limits The Claim
+              type: string
+          required:
+          - id
+          - exact_text
+          - short_name
+          - first_principles_function
+          - why_it_limits_the_claim
+          - design_lever
+          title: ClaimComponent
+          type: object
+      properties:
+        analysis_cautions:
+          items:
+            type: string
+          maxItems: 30
+          title: Analysis Cautions
+          type: array
+        broad_components:
+          items:
+            $ref: '#/$defs/ClaimComponent'
+          maxItems: 20
+          title: Broad Components
+          type: array
+        claim_type:
+          default: uncertain
+          enum:
+          - independent
+          - dependent
+          - uncertain
+          title: Claim Type
+          type: string
+        components:
+          items:
+            $ref: '#/$defs/ClaimComponent'
+          maxItems: 64
+          minItems: 1
+          title: Components
+          type: array
+        governing_principles:
+          items:
+            type: string
+          maxItems: 30
+          title: Governing Principles
+          type: array
+        inherited_limitations_warning:
+          default: ''
+          maxLength: 8000
+          title: Inherited Limitations Warning
+          type: string
+        intended_result:
+          maxLength: 8000
+          minLength: 1
+          title: Intended Result
+          type: string
+        plain_language_summary:
+          maxLength: 8000
+          minLength: 1
+          title: Plain Language Summary
+          type: string
+        quality_notes:
+          items:
+            type: string
+          maxItems: 30
+          title: Quality Notes
+          type: array
+        quality_score:
+          default: 0
+          maximum: 100
+          minimum: 0
+          title: Quality Score
+          type: integer
+      required:
+      - plain_language_summary
+      - intended_result
+      - components
+      title: ClaimAnalysis
+      type: object
+    ClaimAssembly:
+      $defs:
+        AssemblyConflict:
+          properties:
+            candidate_ids:
+              items:
+                type: string
+              maxItems: 50
+              minItems: 2
+              title: Candidate Ids
+              type: array
+            id:
+              maxLength: 128
+              minLength: 8
+              title: Id
+              type: string
+            options:
+              items:
+                $ref: '#/$defs/AssemblyConflictOption'
+              maxItems: 50
+              minItems: 2
+              title: Options
+              type: array
+            original_end:
+              minimum: 0
+              title: Original End
+              type: integer
+            original_start:
+              minimum: 0
+              title: Original Start
+              type: integer
+            original_text:
+              maxLength: 24000
+              minLength: 1
+              title: Original Text
+              type: string
+            resolution:
+              default: unresolved
+              enum:
+              - unresolved
+              - candidate
+              - custom
+              - original
+              title: Resolution
+              type: string
+            resolved_text:
+              default: ''
+              maxLength: 24000
+              title: Resolved Text
+              type: string
+            selected_candidate_id:
+              default: ''
+              maxLength: 128
+              title: Selected Candidate Id
+              type: string
+          required:
+          - id
+          - original_start
+          - original_end
+          - original_text
+          - candidate_ids
+          - options
+          title: AssemblyConflict
+          type: object
+        AssemblyConflictOption:
+          properties:
+            candidate_id:
+              maxLength: 128
+              minLength: 8
+              title: Candidate Id
+              type: string
+            label:
+              maxLength: 240
+              minLength: 1
+              title: Label
+              type: string
+            replacement_text:
+              maxLength: 24000
+              minLength: 1
+              title: Replacement Text
+              type: string
+          required:
+          - candidate_id
+          - label
+          - replacement_text
+          title: AssemblyConflictOption
+          type: object
+      properties:
+        accepted:
+          default: false
+          title: Accepted
+          type: boolean
+        assembled_claim:
+          maxLength: 120000
+          minLength: 1
+          title: Assembled Claim
+          type: string
+        candidate_ids:
+          items:
+            type: string
+          maxItems: 100
+          minItems: 1
+          title: Candidate Ids
+          type: array
+        conflicts:
+          items:
+            $ref: '#/$defs/AssemblyConflict'
+          maxItems: 100
+          title: Conflicts
+          type: array
+        created_at:
+          maxLength: 80
+          minLength: 1
+          title: Created At
+          type: string
+        id:
+          maxLength: 128
+          minLength: 8
+          title: Id
+          type: string
+        name:
+          maxLength: 220
+          minLength: 1
+          title: Name
+          type: string
+        status:
+          default: draft
+          enum:
+          - draft
+          - needs_resolution
+          - ready
+          - accepted
+          title: Status
+          type: string
+        updated_at:
+          maxLength: 80
+          minLength: 1
+          title: Updated At
+          type: string
+        warnings:
+          items:
+            type: string
+          maxItems: 100
+          title: Warnings
+          type: array
+      required:
+      - id
+      - name
+      - candidate_ids
+      - assembled_claim
+      - created_at
+      - updated_at
+      title: ClaimAssembly
+      type: object
+    ClaimComponent:
+      properties:
+        category:
+          default: other
+          enum:
+          - structure
+          - material
+          - action
+          - relationship
+          - sequence
+          - constraint
+          - signal_or_data
+          - result
+          - other
+          title: Category
+          type: string
+        dependency_notes:
+          default: ''
+          maxLength: 4000
+          title: Dependency Notes
+          type: string
+        design_lever:
+          maxLength: 4000
+          minLength: 1
+          title: Design Lever
+          type: string
+        exact_text:
+          maxLength: 4000
+          minLength: 1
+          title: Exact Text
+          type: string
+        first_principles_function:
+          maxLength: 4000
+          minLength: 1
+          title: First Principles Function
+          type: string
+        granularity:
+          default: granular
+          enum:
+          - granular
+          - broad
+          title: Granularity
+          type: string
+        id:
+          minimum: 1
+          title: Id
+          type: integer
+        short_name:
+          maxLength: 120
+          minLength: 1
+          title: Short Name
+          type: string
+        why_it_limits_the_claim:
+          maxLength: 4000
+          minLength: 1
+          title: Why It Limits The Claim
+          type: string
+      required:
+      - id
+      - exact_text
+      - short_name
+      - first_principles_function
+      - why_it_limits_the_claim
+      - design_lever
+      title: ClaimComponent
+      type: object
+    CrossPatentPattern:
+      additionalProperties: false
+      properties:
+        engineering_implication:
+          maxLength: 6000
+          minLength: 1
+          title: Engineering Implication
+          type: string
+        legal_significance:
+          maxLength: 6000
+          minLength: 1
+          title: Legal Significance
+          type: string
+        patents_involved:
+          items:
+            type: string
+          maxItems: 20
+          minItems: 1
+          title: Patents Involved
+          type: array
+        pattern:
+          maxLength: 6000
+          minLength: 1
+          title: Pattern
+          type: string
+      required:
+      - pattern
+      - patents_involved
+      - legal_significance
+      - engineering_implication
+      title: CrossPatentPattern
+      type: object
+    DeepExplanation:
+      properties:
+        bottom_line:
+          maxLength: 12000
+          minLength: 1
+          title: Bottom Line
+          type: string
+        concise_comparison:
+          minLength: 1
+          title: Concise Comparison
+          type: string
+        cost_and_manufacturability:
+          minLength: 1
+          title: Cost And Manufacturability
+          type: string
+        first_principles_reasoning:
+          minLength: 1
+          title: First Principles Reasoning
+          type: string
+        implementation_detail:
+          minLength: 1
+          title: Implementation Detail
+          type: string
+        performance_impact:
+          minLength: 1
+          title: Performance Impact
+          type: string
+        reasons_it_may_be_better:
+          items:
+            type: string
+          title: Reasons It May Be Better
+          type: array
+        reasons_it_may_be_worse:
+          items:
+            type: string
+          title: Reasons It May Be Worse
+          type: array
+        reliability_and_failure_modes:
+          minLength: 1
+          title: Reliability And Failure Modes
+          type: string
+        subject:
+          default: combined
+          enum:
+          - removed
+          - inserted
+          - combined
+          title: Subject
+          type: string
+        uncertainty_and_legal_caution:
+          minLength: 1
+          title: Uncertainty And Legal Caution
+          type: string
+        validation_plan:
+          items:
+            type: string
+          title: Validation Plan
+          type: array
+      required:
+      - concise_comparison
+      - first_principles_reasoning
+      - implementation_detail
+      - performance_impact
+      - cost_and_manufacturability
+      - reliability_and_failure_modes
+      - uncertainty_and_legal_caution
+      - bottom_line
+      title: DeepExplanation
+      type: object
+    FilingClaimDraft:
+      additionalProperties: false
+      properties:
+        claim_text:
+          maxLength: 40000
+          minLength: 1
+          title: Claim Text
+          type: string
+        label:
+          maxLength: 180
+          minLength: 1
+          title: Label
+          type: string
+        strategic_purpose:
+          maxLength: 8000
+          minLength: 1
+          title: Strategic Purpose
+          type: string
+        support_notes:
+          maxLength: 8000
+          minLength: 1
+          title: Support Notes
+          type: string
+      required:
+      - label
+      - claim_text
+      - strategic_purpose
+      - support_notes
+      title: FilingClaimDraft
+      type: object
+    FilingPackage:
+      $defs:
+        FilingClaimDraft:
+          additionalProperties: false
+          properties:
+            claim_text:
+              maxLength: 40000
+              minLength: 1
+              title: Claim Text
+              type: string
+            label:
+              maxLength: 180
+              minLength: 1
+              title: Label
+              type: string
+            strategic_purpose:
+              maxLength: 8000
+              minLength: 1
+              title: Strategic Purpose
+              type: string
+            support_notes:
+              maxLength: 8000
+              minLength: 1
+              title: Support Notes
+              type: string
+          required:
+          - label
+          - claim_text
+          - strategic_purpose
+          - support_notes
+          title: FilingClaimDraft
+          type: object
+        SupportMatrixRow:
+          additionalProperties: false
+          properties:
+            claim_element:
+              maxLength: 6000
+              minLength: 1
+              title: Claim Element
+              type: string
+            figure_support:
+              maxLength: 4000
+              minLength: 1
+              title: Figure Support
+              type: string
+            gap_or_action:
+              maxLength: 6000
+              minLength: 1
+              title: Gap Or Action
+              type: string
+            specification_support:
+              maxLength: 8000
+              minLength: 1
+              title: Specification Support
+              type: string
+          required:
+          - claim_element
+          - specification_support
+          - figure_support
+          - gap_or_action
+          title: SupportMatrixRow
+          type: object
+        Tradeoff:
+          properties:
+            detail:
+              minLength: 1
+              title: Detail
+              type: string
+            dimension:
+              maxLength: 100
+              minLength: 1
+              title: Dimension
+              type: string
+            direction:
+              default: unknown
+              enum:
+              - better
+              - worse
+              - mixed
+              - neutral
+              - unknown
+              title: Direction
+              type: string
+          required:
+          - dimension
+          - detail
+          title: Tradeoff
+          type: object
+      additionalProperties: false
+      properties:
+        abstract:
+          maxLength: 4000
+          minLength: 1
+          title: Abstract
+          type: string
+        alternative_implementations:
+          items:
+            type: string
+          maxItems: 80
+          title: Alternative Implementations
+          type: array
+        attorney_questions:
+          items:
+            type: string
+          maxItems: 60
+          title: Attorney Questions
+          type: array
+        background:
+          maxLength: 16000
+          minLength: 1
+          title: Background
+          type: string
+        dependent_claims:
+          items:
+            $ref: '#/$defs/FilingClaimDraft'
+          maxItems: 80
+          minItems: 1
+          title: Dependent Claims
+          type: array
+        detailed_description_outline:
+          items:
+            type: string
+          maxItems: 80
+          minItems: 1
+          title: Detailed Description Outline
+          type: array
+        drawing_recommendations:
+          items:
+            type: string
+          maxItems: 60
+          minItems: 1
+          title: Drawing Recommendations
+          type: array
+        embodiments:
+          items:
+            type: string
+          maxItems: 80
+          minItems: 1
+          title: Embodiments
+          type: array
+        enablement_review:
+          items:
+            type: string
+          maxItems: 60
+          title: Enablement Review
+          type: array
+        field:
+          maxLength: 8000
+          minLength: 1
+          title: Field
+          type: string
+        independent_claims:
+          items:
+            $ref: '#/$defs/FilingClaimDraft'
+          maxItems: 10
+          minItems: 1
+          title: Independent Claims
+          type: array
+        invention_strategy:
+          maxLength: 12000
+          minLength: 1
+          title: Invention Strategy
+          type: string
+        invention_title:
+          maxLength: 400
+          minLength: 1
+          title: Invention Title
+          type: string
+        inventor_questions:
+          items:
+            type: string
+          maxItems: 60
+          title: Inventor Questions
+          type: array
+        legal_caution:
+          maxLength: 8000
+          minLength: 1
+          title: Legal Caution
+          type: string
+        nonobviousness_positions:
+          items:
+            type: string
+          maxItems: 60
+          minItems: 1
+          title: Nonobviousness Positions
+          type: array
+        novelty_positions:
+          items:
+            type: string
+          maxItems: 60
+          minItems: 1
+          title: Novelty Positions
+          type: array
+        prior_art_dossier:
+          items:
+            type: string
+          maxItems: 100
+          title: Prior Art Dossier
+          type: array
+        readiness_dimensions:
+          items:
+            $ref: '#/$defs/Tradeoff'
+          maxItems: 30
+          minItems: 1
+          title: Readiness Dimensions
+          type: array
+        summary:
+          maxLength: 16000
+          minLength: 1
+          title: Summary
+          type: string
+        support_matrix:
+          items:
+            $ref: '#/$defs/SupportMatrixRow'
+          maxItems: 120
+          minItems: 1
+          title: Support Matrix
+          type: array
+        technical_differentiators:
+          items:
+            type: string
+          maxItems: 40
+          minItems: 1
+          title: Technical Differentiators
+          type: array
+        unresolved_blockers:
+          items:
+            type: string
+          maxItems: 60
+          title: Unresolved Blockers
+          type: array
+        written_description_review:
+          items:
+            type: string
+          maxItems: 60
+          title: Written Description Review
+          type: array
+      required:
+      - invention_title
+      - invention_strategy
+      - technical_differentiators
+      - independent_claims
+      - dependent_claims
+      - abstract
+      - field
+      - background
+      - summary
+      - detailed_description_outline
+      - embodiments
+      - alternative_implementations
+      - drawing_recommendations
+      - support_matrix
+      - prior_art_dossier
+      - novelty_positions
+      - nonobviousness_positions
+      - enablement_review
+      - written_description_review
+      - unresolved_blockers
+      - inventor_questions
+      - attorney_questions
+      - readiness_dimensions
+      - legal_caution
+      title: FilingPackage
+      type: object
+    FilingPackageRecord:
+      $defs:
+        FilingClaimDraft:
+          additionalProperties: false
+          properties:
+            claim_text:
+              maxLength: 40000
+              minLength: 1
+              title: Claim Text
+              type: string
+            label:
+              maxLength: 180
+              minLength: 1
+              title: Label
+              type: string
+            strategic_purpose:
+              maxLength: 8000
+              minLength: 1
+              title: Strategic Purpose
+              type: string
+            support_notes:
+              maxLength: 8000
+              minLength: 1
+              title: Support Notes
+              type: string
+          required:
+          - label
+          - claim_text
+          - strategic_purpose
+          - support_notes
+          title: FilingClaimDraft
+          type: object
+        FilingPackage:
+          additionalProperties: false
+          properties:
+            abstract:
+              maxLength: 4000
+              minLength: 1
+              title: Abstract
+              type: string
+            alternative_implementations:
+              items:
+                type: string
+              maxItems: 80
+              title: Alternative Implementations
+              type: array
+            attorney_questions:
+              items:
+                type: string
+              maxItems: 60
+              title: Attorney Questions
+              type: array
+            background:
+              maxLength: 16000
+              minLength: 1
+              title: Background
+              type: string
+            dependent_claims:
+              items:
+                $ref: '#/$defs/FilingClaimDraft'
+              maxItems: 80
+              minItems: 1
+              title: Dependent Claims
+              type: array
+            detailed_description_outline:
+              items:
+                type: string
+              maxItems: 80
+              minItems: 1
+              title: Detailed Description Outline
+              type: array
+            drawing_recommendations:
+              items:
+                type: string
+              maxItems: 60
+              minItems: 1
+              title: Drawing Recommendations
+              type: array
+            embodiments:
+              items:
+                type: string
+              maxItems: 80
+              minItems: 1
+              title: Embodiments
+              type: array
+            enablement_review:
+              items:
+                type: string
+              maxItems: 60
+              title: Enablement Review
+              type: array
+            field:
+              maxLength: 8000
+              minLength: 1
+              title: Field
+              type: string
+            independent_claims:
+              items:
+                $ref: '#/$defs/FilingClaimDraft'
+              maxItems: 10
+              minItems: 1
+              title: Independent Claims
+              type: array
+            invention_strategy:
+              maxLength: 12000
+              minLength: 1
+              title: Invention Strategy
+              type: string
+            invention_title:
+              maxLength: 400
+              minLength: 1
+              title: Invention Title
+              type: string
+            inventor_questions:
+              items:
+                type: string
+              maxItems: 60
+              title: Inventor Questions
+              type: array
+            legal_caution:
+              maxLength: 8000
+              minLength: 1
+              title: Legal Caution
+              type: string
+            nonobviousness_positions:
+              items:
+                type: string
+              maxItems: 60
+              minItems: 1
+              title: Nonobviousness Positions
+              type: array
+            novelty_positions:
+              items:
+                type: string
+              maxItems: 60
+              minItems: 1
+              title: Novelty Positions
+              type: array
+            prior_art_dossier:
+              items:
+                type: string
+              maxItems: 100
+              title: Prior Art Dossier
+              type: array
+            readiness_dimensions:
+              items:
+                $ref: '#/$defs/Tradeoff'
+              maxItems: 30
+              minItems: 1
+              title: Readiness Dimensions
+              type: array
+            summary:
+              maxLength: 16000
+              minLength: 1
+              title: Summary
+              type: string
+            support_matrix:
+              items:
+                $ref: '#/$defs/SupportMatrixRow'
+              maxItems: 120
+              minItems: 1
+              title: Support Matrix
+              type: array
+            technical_differentiators:
+              items:
+                type: string
+              maxItems: 40
+              minItems: 1
+              title: Technical Differentiators
+              type: array
+            unresolved_blockers:
+              items:
+                type: string
+              maxItems: 60
+              title: Unresolved Blockers
+              type: array
+            written_description_review:
+              items:
+                type: string
+              maxItems: 60
+              title: Written Description Review
+              type: array
+          required:
+          - invention_title
+          - invention_strategy
+          - technical_differentiators
+          - independent_claims
+          - dependent_claims
+          - abstract
+          - field
+          - background
+          - summary
+          - detailed_description_outline
+          - embodiments
+          - alternative_implementations
+          - drawing_recommendations
+          - support_matrix
+          - prior_art_dossier
+          - novelty_positions
+          - nonobviousness_positions
+          - enablement_review
+          - written_description_review
+          - unresolved_blockers
+          - inventor_questions
+          - attorney_questions
+          - readiness_dimensions
+          - legal_caution
+          title: FilingPackage
+          type: object
+        SupportMatrixRow:
+          additionalProperties: false
+          properties:
+            claim_element:
+              maxLength: 6000
+              minLength: 1
+              title: Claim Element
+              type: string
+            figure_support:
+              maxLength: 4000
+              minLength: 1
+              title: Figure Support
+              type: string
+            gap_or_action:
+              maxLength: 6000
+              minLength: 1
+              title: Gap Or Action
+              type: string
+            specification_support:
+              maxLength: 8000
+              minLength: 1
+              title: Specification Support
+              type: string
+          required:
+          - claim_element
+          - specification_support
+          - figure_support
+          - gap_or_action
+          title: SupportMatrixRow
+          type: object
+        Tradeoff:
+          properties:
+            detail:
+              minLength: 1
+              title: Detail
+              type: string
+            dimension:
+              maxLength: 100
+              minLength: 1
+              title: Dimension
+              type: string
+            direction:
+              default: unknown
+              enum:
+              - better
+              - worse
+              - mixed
+              - neutral
+              - unknown
+              title: Direction
+              type: string
+          required:
+          - dimension
+          - detail
+          title: Tradeoff
+          type: object
+      properties:
+        assembly_id:
+          default: ''
+          maxLength: 128
+          title: Assembly Id
+          type: string
+        created_at:
+          maxLength: 80
+          minLength: 1
+          title: Created At
+          type: string
+        id:
+          maxLength: 128
+          minLength: 8
+          title: Id
+          type: string
+        package:
+          $ref: '#/$defs/FilingPackage'
+        parent_id:
+          default: ''
+          maxLength: 128
+          title: Parent Id
+          type: string
+        prior_art_report_ids:
+          items:
+            type: string
+          maxItems: 100
+          title: Prior Art Report Ids
+          type: array
+        revision_request:
+          default: ''
+          maxLength: 20000
+          title: Revision Request
+          type: string
+        version:
+          maximum: 1000
+          minimum: 1
+          title: Version
+          type: integer
+      required:
+      - id
+      - version
+      - package
+      - created_at
+      title: FilingPackageRecord
+      type: object
+    GeneratedAtomicMap:
+      $defs:
+        GeneratedClaimComponent:
+          additionalProperties: false
+          description: 'Concise provider-output shape used before data enters persistent
+            sessions.
+
+
+            The intentionally small field bounds keep large claim maps from spending
+            the
+
+            entire response budget on repetitive prose. The full persistent
+
+            :class:`ClaimComponent` remains backwards compatible with earlier sessions.'
+          properties:
+            category:
+              enum:
+              - structure
+              - material
+              - action
+              - relationship
+              - sequence
+              - constraint
+              - signal_or_data
+              - result
+              - other
+              title: Category
+              type: string
+            dependency_notes:
+              maxLength: 500
+              minLength: 1
+              title: Dependency Notes
+              type: string
+            design_lever:
+              maxLength: 700
+              minLength: 1
+              title: Design Lever
+              type: string
+            exact_text:
+              maxLength: 1200
+              minLength: 1
+              title: Exact Text
+              type: string
+            first_principles_function:
+              maxLength: 700
+              minLength: 1
+              title: First Principles Function
+              type: string
+            short_name:
+              maxLength: 100
+              minLength: 1
+              title: Short Name
+              type: string
+            why_it_limits_the_claim:
+              maxLength: 700
+              minLength: 1
+              title: Why It Limits The Claim
+              type: string
+          required:
+          - exact_text
+          - short_name
+          - category
+          - first_principles_function
+          - why_it_limits_the_claim
+          - design_lever
+          - dependency_notes
+          title: GeneratedClaimComponent
+          type: object
+      additionalProperties: false
+      description: Bounded atomic map for one claim or one contiguous claim segment.
+      properties:
+        cautions:
+          items:
+            type: string
+          maxItems: 12
+          title: Cautions
+          type: array
+        components:
+          items:
+            $ref: '#/$defs/GeneratedClaimComponent'
+          maxItems: 64
+          minItems: 1
+          title: Components
+          type: array
+      required:
+      - components
+      - cautions
+      title: GeneratedAtomicMap
+      type: object
+    GeneratedClaimAnalysis:
+      $defs:
+        GeneratedClaimComponent:
+          additionalProperties: false
+          description: 'Concise provider-output shape used before data enters persistent
+            sessions.
+
+
+            The intentionally small field bounds keep large claim maps from spending
+            the
+
+            entire response budget on repetitive prose. The full persistent
+
+            :class:`ClaimComponent` remains backwards compatible with earlier sessions.'
+          properties:
+            category:
+              enum:
+              - structure
+              - material
+              - action
+              - relationship
+              - sequence
+              - constraint
+              - signal_or_data
+              - result
+              - other
+              title: Category
+              type: string
+            dependency_notes:
+              maxLength: 500
+              minLength: 1
+              title: Dependency Notes
+              type: string
+            design_lever:
+              maxLength: 700
+              minLength: 1
+              title: Design Lever
+              type: string
+            exact_text:
+              maxLength: 1200
+              minLength: 1
+              title: Exact Text
+              type: string
+            first_principles_function:
+              maxLength: 700
+              minLength: 1
+              title: First Principles Function
+              type: string
+            short_name:
+              maxLength: 100
+              minLength: 1
+              title: Short Name
+              type: string
+            why_it_limits_the_claim:
+              maxLength: 700
+              minLength: 1
+              title: Why It Limits The Claim
+              type: string
+          required:
+          - exact_text
+          - short_name
+          - category
+          - first_principles_function
+          - why_it_limits_the_claim
+          - design_lever
+          - dependency_notes
+          title: GeneratedClaimComponent
+          type: object
+      additionalProperties: false
+      description: Compact one-request shape used only for genuinely short claims.
+      properties:
+        analysis_cautions:
+          items:
+            type: string
+          maxItems: 16
+          title: Analysis Cautions
+          type: array
+        broad_components:
+          items:
+            $ref: '#/$defs/GeneratedClaimComponent'
+          maxItems: 20
+          minItems: 1
+          title: Broad Components
+          type: array
+        claim_type:
+          enum:
+          - independent
+          - dependent
+          - uncertain
+          title: Claim Type
+          type: string
+        components:
+          items:
+            $ref: '#/$defs/GeneratedClaimComponent'
+          maxItems: 64
+          minItems: 1
+          title: Components
+          type: array
+        governing_principles:
+          items:
+            type: string
+          maxItems: 16
+          title: Governing Principles
+          type: array
+        inherited_limitations_warning:
+          maxLength: 1800
+          title: Inherited Limitations Warning
+          type: string
+        intended_result:
+          maxLength: 1800
+          minLength: 1
+          title: Intended Result
+          type: string
+        plain_language_summary:
+          maxLength: 2400
+          minLength: 1
+          title: Plain Language Summary
+          type: string
+      required:
+      - claim_type
+      - plain_language_summary
+      - intended_result
+      - governing_principles
+      - components
+      - broad_components
+      - inherited_limitations_warning
+      - analysis_cautions
+      title: GeneratedClaimAnalysis
+      type: object
+    GeneratedClaimComponent:
+      additionalProperties: false
+      description: 'Concise provider-output shape used before data enters persistent
+        sessions.
+
+
+        The intentionally small field bounds keep large claim maps from spending the
+
+        entire response budget on repetitive prose. The full persistent
+
+        :class:`ClaimComponent` remains backwards compatible with earlier sessions.'
+      properties:
+        category:
+          enum:
+          - structure
+          - material
+          - action
+          - relationship
+          - sequence
+          - constraint
+          - signal_or_data
+          - result
+          - other
+          title: Category
+          type: string
+        dependency_notes:
+          maxLength: 500
+          minLength: 1
+          title: Dependency Notes
+          type: string
+        design_lever:
+          maxLength: 700
+          minLength: 1
+          title: Design Lever
+          type: string
+        exact_text:
+          maxLength: 1200
+          minLength: 1
+          title: Exact Text
+          type: string
+        first_principles_function:
+          maxLength: 700
+          minLength: 1
+          title: First Principles Function
+          type: string
+        short_name:
+          maxLength: 100
+          minLength: 1
+          title: Short Name
+          type: string
+        why_it_limits_the_claim:
+          maxLength: 700
+          minLength: 1
+          title: Why It Limits The Claim
+          type: string
+      required:
+      - exact_text
+      - short_name
+      - category
+      - first_principles_function
+      - why_it_limits_the_claim
+      - design_lever
+      - dependency_notes
+      title: GeneratedClaimComponent
+      type: object
+    GeneratedOverviewBroadMap:
+      $defs:
+        GeneratedClaimComponent:
+          additionalProperties: false
+          description: 'Concise provider-output shape used before data enters persistent
+            sessions.
+
+
+            The intentionally small field bounds keep large claim maps from spending
+            the
+
+            entire response budget on repetitive prose. The full persistent
+
+            :class:`ClaimComponent` remains backwards compatible with earlier sessions.'
+          properties:
+            category:
+              enum:
+              - structure
+              - material
+              - action
+              - relationship
+              - sequence
+              - constraint
+              - signal_or_data
+              - result
+              - other
+              title: Category
+              type: string
+            dependency_notes:
+              maxLength: 500
+              minLength: 1
+              title: Dependency Notes
+              type: string
+            design_lever:
+              maxLength: 700
+              minLength: 1
+              title: Design Lever
+              type: string
+            exact_text:
+              maxLength: 1200
+              minLength: 1
+              title: Exact Text
+              type: string
+            first_principles_function:
+              maxLength: 700
+              minLength: 1
+              title: First Principles Function
+              type: string
+            short_name:
+              maxLength: 100
+              minLength: 1
+              title: Short Name
+              type: string
+            why_it_limits_the_claim:
+              maxLength: 700
+              minLength: 1
+              title: Why It Limits The Claim
+              type: string
+          required:
+          - exact_text
+          - short_name
+          - category
+          - first_principles_function
+          - why_it_limits_the_claim
+          - design_lever
+          - dependency_notes
+          title: GeneratedClaimComponent
+          type: object
+      additionalProperties: false
+      description: Small overview and broad-map response, separated from the atomic
+        map.
+      properties:
+        analysis_cautions:
+          items:
+            type: string
+          maxItems: 16
+          title: Analysis Cautions
+          type: array
+        broad_components:
+          items:
+            $ref: '#/$defs/GeneratedClaimComponent'
+          maxItems: 20
+          minItems: 1
+          title: Broad Components
+          type: array
+        claim_type:
+          enum:
+          - independent
+          - dependent
+          - uncertain
+          title: Claim Type
+          type: string
+        governing_principles:
+          items:
+            type: string
+          maxItems: 16
+          title: Governing Principles
+          type: array
+        inherited_limitations_warning:
+          maxLength: 1800
+          title: Inherited Limitations Warning
+          type: string
+        intended_result:
+          maxLength: 1800
+          minLength: 1
+          title: Intended Result
+          type: string
+        plain_language_summary:
+          maxLength: 2400
+          minLength: 1
+          title: Plain Language Summary
+          type: string
+      required:
+      - claim_type
+      - plain_language_summary
+      - intended_result
+      - governing_principles
+      - broad_components
+      - inherited_limitations_warning
+      - analysis_cautions
+      title: GeneratedOverviewBroadMap
+      type: object
+    MultiWorkaroundProposal:
+      $defs:
+        Tradeoff:
+          properties:
+            detail:
+              minLength: 1
+              title: Detail
+              type: string
+            dimension:
+              maxLength: 100
+              minLength: 1
+              title: Dimension
+              type: string
+            direction:
+              default: unknown
+              enum:
+              - better
+              - worse
+              - mixed
+              - neutral
+              - unknown
+              title: Direction
+              type: string
+          required:
+          - dimension
+          - detail
+          title: Tradeoff
+          type: object
+        WorkaroundEdit:
+          additionalProperties: false
+          description: 'One coordinated source-to-replacement edit in a multi-lever
+            candidate.
+
+
+            ``component_ids`` may contain more than one ID when a single coordinated
+
+            replacement intentionally addresses overlapping atomic and broad levers.'
+          properties:
+            component_ids:
+              items:
+                type: integer
+              maxItems: 40
+              minItems: 1
+              title: Component Ids
+              type: array
+            implementation_note:
+              maxLength: 8000
+              minLength: 1
+              title: Implementation Note
+              type: string
+            rationale:
+              maxLength: 8000
+              minLength: 1
+              title: Rationale
+              type: string
+            removed_text:
+              maxLength: 12000
+              minLength: 1
+              title: Removed Text
+              type: string
+            replacement_text:
+              maxLength: 16000
+              minLength: 1
+              title: Replacement Text
+              type: string
+            uses_consequential_context:
+              default: false
+              title: Uses Consequential Context
+              type: boolean
+          required:
+          - component_ids
+          - removed_text
+          - replacement_text
+          - rationale
+          - implementation_note
+          title: WorkaroundEdit
+          type: object
+      additionalProperties: false
+      description: A coordinated design-around that must cover every selected lever.
+      properties:
+        assumptions:
+          items:
+            type: string
+          maxItems: 30
+          title: Assumptions
+          type: array
+        benefits:
+          items:
+            type: string
+          maxItems: 40
+          title: Benefits
+          type: array
+        bottom_line:
+          maxLength: 16000
+          minLength: 1
+          title: Bottom Line
+          type: string
+        claim_distinction_analysis:
+          maxLength: 16000
+          minLength: 1
+          title: Claim Distinction Analysis
+          type: string
+        coverage_explanation:
+          items:
+            type: string
+          maxItems: 40
+          minItems: 1
+          title: Coverage Explanation
+          type: array
+        doctrine_of_equivalents_risk:
+          maxLength: 16000
+          minLength: 1
+          title: Doctrine Of Equivalents Risk
+          type: string
+        drawbacks:
+          items:
+            type: string
+          maxItems: 40
+          title: Drawbacks
+          type: array
+        edits:
+          items:
+            $ref: '#/$defs/WorkaroundEdit'
+          maxItems: 30
+          minItems: 1
+          title: Edits
+          type: array
+        failure_modes:
+          items:
+            type: string
+          maxItems: 40
+          title: Failure Modes
+          type: array
+        feasibility:
+          enum:
+          - high
+          - medium
+          - low
+          - uncertain
+          title: Feasibility
+          type: string
+        implementation_steps:
+          items:
+            type: string
+          maxItems: 40
+          minItems: 1
+          title: Implementation Steps
+          type: array
+        realism_score:
+          maximum: 100
+          minimum: 0
+          title: Realism Score
+          type: integer
+        related_claims_risk:
+          maxLength: 16000
+          minLength: 1
+          title: Related Claims Risk
+          type: string
+        result_equivalence:
+          maxLength: 16000
+          minLength: 1
+          title: Result Equivalence
+          type: string
+        targeted_component_ids:
+          items:
+            type: integer
+          maxItems: 40
+          minItems: 1
+          title: Targeted Component Ids
+          type: array
+        technical_mechanism:
+          maxLength: 16000
+          minLength: 1
+          title: Technical Mechanism
+          type: string
+        title:
+          maxLength: 220
+          minLength: 1
+          title: Title
+          type: string
+        tradeoffs:
+          items:
+            $ref: '#/$defs/Tradeoff'
+          maxItems: 30
+          title: Tradeoffs
+          type: array
+        verification_tests:
+          items:
+            type: string
+          maxItems: 40
+          minItems: 1
+          title: Verification Tests
+          type: array
+      required:
+      - title
+      - targeted_component_ids
+      - edits
+      - technical_mechanism
+      - result_equivalence
+      - coverage_explanation
+      - implementation_steps
+      - benefits
+      - drawbacks
+      - tradeoffs
+      - failure_modes
+      - verification_tests
+      - assumptions
+      - feasibility
+      - realism_score
+      - claim_distinction_analysis
+      - doctrine_of_equivalents_risk
+      - related_claims_risk
+      - bottom_line
+      title: MultiWorkaroundProposal
+      type: object
+    PriorArtReference:
+      additionalProperties: false
+      properties:
+        applicant_or_author:
+          default: ''
+          maxLength: 500
+          title: Applicant Or Author
+          type: string
+        identifier:
+          default: ''
+          maxLength: 300
+          title: Identifier
+          type: string
+        mapped_features:
+          items:
+            type: string
+          maxItems: 40
+          title: Mapped Features
+          type: array
+        novelty_concern:
+          maxLength: 8000
+          minLength: 1
+          title: Novelty Concern
+          type: string
+        priority_date:
+          default: ''
+          maxLength: 80
+          title: Priority Date
+          type: string
+        publication_date:
+          default: ''
+          maxLength: 80
+          title: Publication Date
+          type: string
+        relevance:
+          enum:
+          - high
+          - medium
+          - low
+          - uncertain
+          title: Relevance
+          type: string
+        source_type:
+          enum:
+          - patent
+          - patent_application
+          - paper
+          - standard
+          - product
+          - web
+          - other
+          title: Source Type
+          type: string
+        summary:
+          maxLength: 8000
+          minLength: 1
+          title: Summary
+          type: string
+        title:
+          maxLength: 1000
+          minLength: 1
+          title: Title
+          type: string
+        url:
+          maxLength: 4096
+          minLength: 1
+          title: Url
+          type: string
+        verification_notes:
+          maxLength: 6000
+          minLength: 1
+          title: Verification Notes
+          type: string
+      required:
+      - title
+      - source_type
+      - url
+      - summary
+      - mapped_features
+      - relevance
+      - novelty_concern
+      - verification_notes
+      title: PriorArtReference
+      type: object
+    PriorArtReport:
+      $defs:
+        PriorArtReference:
+          additionalProperties: false
+          properties:
+            applicant_or_author:
+              default: ''
+              maxLength: 500
+              title: Applicant Or Author
+              type: string
+            identifier:
+              default: ''
+              maxLength: 300
+              title: Identifier
+              type: string
+            mapped_features:
+              items:
+                type: string
+              maxItems: 40
+              title: Mapped Features
+              type: array
+            novelty_concern:
+              maxLength: 8000
+              minLength: 1
+              title: Novelty Concern
+              type: string
+            priority_date:
+              default: ''
+              maxLength: 80
+              title: Priority Date
+              type: string
+            publication_date:
+              default: ''
+              maxLength: 80
+              title: Publication Date
+              type: string
+            relevance:
+              enum:
+              - high
+              - medium
+              - low
+              - uncertain
+              title: Relevance
+              type: string
+            source_type:
+              enum:
+              - patent
+              - patent_application
+              - paper
+              - standard
+              - product
+              - web
+              - other
+              title: Source Type
+              type: string
+            summary:
+              maxLength: 8000
+              minLength: 1
+              title: Summary
+              type: string
+            title:
+              maxLength: 1000
+              minLength: 1
+              title: Title
+              type: string
+            url:
+              maxLength: 4096
+              minLength: 1
+              title: Url
+              type: string
+            verification_notes:
+              maxLength: 6000
+              minLength: 1
+              title: Verification Notes
+              type: string
+          required:
+          - title
+          - source_type
+          - url
+          - summary
+          - mapped_features
+          - relevance
+          - novelty_concern
+          - verification_notes
+          title: PriorArtReference
+          type: object
+      additionalProperties: false
+      properties:
+        feature_to_reference_analysis:
+          items:
+            type: string
+          maxItems: 80
+          title: Feature To Reference Analysis
+          type: array
+        follow_up_searches:
+          items:
+            type: string
+          maxItems: 50
+          title: Follow Up Searches
+          type: array
+        missing_evidence:
+          items:
+            type: string
+          maxItems: 50
+          title: Missing Evidence
+          type: array
+        possible_reference_combinations:
+          items:
+            type: string
+          maxItems: 50
+          title: Possible Reference Combinations
+          type: array
+        queries_run:
+          items:
+            type: string
+          maxItems: 80
+          minItems: 1
+          title: Queries Run
+          type: array
+        references:
+          items:
+            $ref: '#/$defs/PriorArtReference'
+          maxItems: 100
+          title: References
+          type: array
+        search_limitations:
+          maxLength: 8000
+          minLength: 1
+          title: Search Limitations
+          type: string
+        search_scope:
+          maxLength: 8000
+          minLength: 1
+          title: Search Scope
+          type: string
+      required:
+      - search_scope
+      - queries_run
+      - references
+      - feature_to_reference_analysis
+      - possible_reference_combinations
+      - missing_evidence
+      - follow_up_searches
+      - search_limitations
+      title: PriorArtReport
+      type: object
+    PriorArtReportRecord:
+      $defs:
+        PriorArtReference:
+          additionalProperties: false
+          properties:
+            applicant_or_author:
+              default: ''
+              maxLength: 500
+              title: Applicant Or Author
+              type: string
+            identifier:
+              default: ''
+              maxLength: 300
+              title: Identifier
+              type: string
+            mapped_features:
+              items:
+                type: string
+              maxItems: 40
+              title: Mapped Features
+              type: array
+            novelty_concern:
+              maxLength: 8000
+              minLength: 1
+              title: Novelty Concern
+              type: string
+            priority_date:
+              default: ''
+              maxLength: 80
+              title: Priority Date
+              type: string
+            publication_date:
+              default: ''
+              maxLength: 80
+              title: Publication Date
+              type: string
+            relevance:
+              enum:
+              - high
+              - medium
+              - low
+              - uncertain
+              title: Relevance
+              type: string
+            source_type:
+              enum:
+              - patent
+              - patent_application
+              - paper
+              - standard
+              - product
+              - web
+              - other
+              title: Source Type
+              type: string
+            summary:
+              maxLength: 8000
+              minLength: 1
+              title: Summary
+              type: string
+            title:
+              maxLength: 1000
+              minLength: 1
+              title: Title
+              type: string
+            url:
+              maxLength: 4096
+              minLength: 1
+              title: Url
+              type: string
+            verification_notes:
+              maxLength: 6000
+              minLength: 1
+              title: Verification Notes
+              type: string
+          required:
+          - title
+          - source_type
+          - url
+          - summary
+          - mapped_features
+          - relevance
+          - novelty_concern
+          - verification_notes
+          title: PriorArtReference
+          type: object
+        PriorArtReport:
+          additionalProperties: false
+          properties:
+            feature_to_reference_analysis:
+              items:
+                type: string
+              maxItems: 80
+              title: Feature To Reference Analysis
+              type: array
+            follow_up_searches:
+              items:
+                type: string
+              maxItems: 50
+              title: Follow Up Searches
+              type: array
+            missing_evidence:
+              items:
+                type: string
+              maxItems: 50
+              title: Missing Evidence
+              type: array
+            possible_reference_combinations:
+              items:
+                type: string
+              maxItems: 50
+              title: Possible Reference Combinations
+              type: array
+            queries_run:
+              items:
+                type: string
+              maxItems: 80
+              minItems: 1
+              title: Queries Run
+              type: array
+            references:
+              items:
+                $ref: '#/$defs/PriorArtReference'
+              maxItems: 100
+              title: References
+              type: array
+            search_limitations:
+              maxLength: 8000
+              minLength: 1
+              title: Search Limitations
+              type: string
+            search_scope:
+              maxLength: 8000
+              minLength: 1
+              title: Search Scope
+              type: string
+          required:
+          - search_scope
+          - queries_run
+          - references
+          - feature_to_reference_analysis
+          - possible_reference_combinations
+          - missing_evidence
+          - follow_up_searches
+          - search_limitations
+          title: PriorArtReport
+          type: object
+      properties:
+        assembly_id:
+          default: ''
+          maxLength: 128
+          title: Assembly Id
+          type: string
+        basis:
+          enum:
+          - original_claim
+          - assembly
+          - custom
+          title: Basis
+          type: string
+        created_at:
+          maxLength: 80
+          minLength: 1
+          title: Created At
+          type: string
+        custom_focus:
+          default: ''
+          maxLength: 12000
+          title: Custom Focus
+          type: string
+        depth:
+          default: standard
+          enum:
+          - quick
+          - standard
+          - deep
+          title: Depth
+          type: string
+        id:
+          maxLength: 128
+          minLength: 8
+          title: Id
+          type: string
+        report:
+          $ref: '#/$defs/PriorArtReport'
+      required:
+      - id
+      - basis
+      - report
+      - created_at
+      title: PriorArtReportRecord
+      type: object
+    RecommendedWorkstream:
+      additionalProperties: false
+      properties:
+        attorney_review_questions:
+          items:
+            type: string
+          maxItems: 30
+          title: Attorney Review Questions
+          type: array
+        name:
+          maxLength: 220
+          minLength: 1
+          title: Name
+          type: string
+        objective:
+          maxLength: 6000
+          minLength: 1
+          title: Objective
+          type: string
+        target_language_or_functions:
+          items:
+            type: string
+          maxItems: 30
+          minItems: 1
+          title: Target Language Or Functions
+          type: array
+        technical_direction:
+          maxLength: 6000
+          minLength: 1
+          title: Technical Direction
+          type: string
+        validation_plan:
+          items:
+            type: string
+          maxItems: 30
+          minItems: 1
+          title: Validation Plan
+          type: array
+      required:
+      - name
+      - objective
+      - target_language_or_functions
+      - technical_direction
+      - validation_plan
+      - attorney_review_questions
+      title: RecommendedWorkstream
+      type: object
+    StrategicIntelligenceReport:
+      $defs:
+        CrossPatentPattern:
+          additionalProperties: false
+          properties:
+            engineering_implication:
+              maxLength: 6000
+              minLength: 1
+              title: Engineering Implication
+              type: string
+            legal_significance:
+              maxLength: 6000
+              minLength: 1
+              title: Legal Significance
+              type: string
+            patents_involved:
+              items:
+                type: string
+              maxItems: 20
+              minItems: 1
+              title: Patents Involved
+              type: array
+            pattern:
+              maxLength: 6000
+              minLength: 1
+              title: Pattern
+              type: string
+          required:
+          - pattern
+          - patents_involved
+          - legal_significance
+          - engineering_implication
+          title: CrossPatentPattern
+          type: object
+        RecommendedWorkstream:
+          additionalProperties: false
+          properties:
+            attorney_review_questions:
+              items:
+                type: string
+              maxItems: 30
+              title: Attorney Review Questions
+              type: array
+            name:
+              maxLength: 220
+              minLength: 1
+              title: Name
+              type: string
+            objective:
+              maxLength: 6000
+              minLength: 1
+              title: Objective
+              type: string
+            target_language_or_functions:
+              items:
+                type: string
+              maxItems: 30
+              minItems: 1
+              title: Target Language Or Functions
+              type: array
+            technical_direction:
+              maxLength: 6000
+              minLength: 1
+              title: Technical Direction
+              type: string
+            validation_plan:
+              items:
+                type: string
+              maxItems: 30
+              minItems: 1
+              title: Validation Plan
+              type: array
+          required:
+          - name
+          - objective
+          - target_language_or_functions
+          - technical_direction
+          - validation_plan
+          - attorney_review_questions
+          title: RecommendedWorkstream
+          type: object
+        StrategicPatentAssessment:
+          additionalProperties: false
+          properties:
+            claim_focus:
+              maxLength: 6000
+              minLength: 1
+              title: Claim Focus
+              type: string
+            concern_alignment:
+              maxLength: 6000
+              minLength: 1
+              title: Concern Alignment
+              type: string
+            design_space_openings:
+              items:
+                type: string
+              maxItems: 30
+              title: Design Space Openings
+              type: array
+            evidence_gaps:
+              items:
+                type: string
+              maxItems: 30
+              title: Evidence Gaps
+              type: array
+            high_attention_limitations:
+              items:
+                type: string
+              maxItems: 30
+              title: High Attention Limitations
+              type: array
+            publication_number:
+              maxLength: 180
+              minLength: 1
+              title: Publication Number
+              type: string
+            source_url:
+              maxLength: 4096
+              minLength: 1
+              title: Source Url
+              type: string
+            title:
+              maxLength: 800
+              minLength: 1
+              title: Title
+              type: string
+          required:
+          - source_url
+          - publication_number
+          - title
+          - claim_focus
+          - concern_alignment
+          - high_attention_limitations
+          - design_space_openings
+          - evidence_gaps
+          title: StrategicPatentAssessment
+          type: object
+      additionalProperties: false
+      properties:
+        attorney_questions:
+          items:
+            type: string
+          maxItems: 40
+          title: Attorney Questions
+          type: array
+        cross_patent_patterns:
+          items:
+            $ref: '#/$defs/CrossPatentPattern'
+          maxItems: 30
+          title: Cross Patent Patterns
+          type: array
+        evidence_gaps:
+          items:
+            type: string
+          maxItems: 40
+          title: Evidence Gaps
+          type: array
+        executive_summary:
+          maxLength: 12000
+          minLength: 1
+          title: Executive Summary
+          type: string
+        inventor_questions:
+          items:
+            type: string
+          maxItems: 40
+          title: Inventor Questions
+          type: array
+        legal_caution:
+          maxLength: 8000
+          minLength: 1
+          title: Legal Caution
+          type: string
+        next_actions:
+          items:
+            type: string
+          maxItems: 40
+          minItems: 1
+          title: Next Actions
+          type: array
+        patent_assessments:
+          items:
+            $ref: '#/$defs/StrategicPatentAssessment'
+          maxItems: 12
+          minItems: 1
+          title: Patent Assessments
+          type: array
+        prior_art_search_directions:
+          items:
+            type: string
+          maxItems: 40
+          title: Prior Art Search Directions
+          type: array
+        product_goal_interpretation:
+          maxLength: 8000
+          minLength: 1
+          title: Product Goal Interpretation
+          type: string
+        r_and_d_experiments:
+          items:
+            type: string
+          maxItems: 40
+          title: R And D Experiments
+          type: array
+        recommended_workstreams:
+          items:
+            $ref: '#/$defs/RecommendedWorkstream'
+          maxItems: 20
+          minItems: 1
+          title: Recommended Workstreams
+          type: array
+      required:
+      - executive_summary
+      - product_goal_interpretation
+      - patent_assessments
+      - cross_patent_patterns
+      - recommended_workstreams
+      - r_and_d_experiments
+      - prior_art_search_directions
+      - inventor_questions
+      - attorney_questions
+      - evidence_gaps
+      - next_actions
+      - legal_caution
+      title: StrategicIntelligenceReport
+      type: object
+    StrategicPatentAssessment:
+      additionalProperties: false
+      properties:
+        claim_focus:
+          maxLength: 6000
+          minLength: 1
+          title: Claim Focus
+          type: string
+        concern_alignment:
+          maxLength: 6000
+          minLength: 1
+          title: Concern Alignment
+          type: string
+        design_space_openings:
+          items:
+            type: string
+          maxItems: 30
+          title: Design Space Openings
+          type: array
+        evidence_gaps:
+          items:
+            type: string
+          maxItems: 30
+          title: Evidence Gaps
+          type: array
+        high_attention_limitations:
+          items:
+            type: string
+          maxItems: 30
+          title: High Attention Limitations
+          type: array
+        publication_number:
+          maxLength: 180
+          minLength: 1
+          title: Publication Number
+          type: string
+        source_url:
+          maxLength: 4096
+          minLength: 1
+          title: Source Url
+          type: string
+        title:
+          maxLength: 800
+          minLength: 1
+          title: Title
+          type: string
+      required:
+      - source_url
+      - publication_number
+      - title
+      - claim_focus
+      - concern_alignment
+      - high_attention_limitations
+      - design_space_openings
+      - evidence_gaps
+      title: StrategicPatentAssessment
+      type: object
+    StrategicReportRecord:
+      $defs:
+        CrossPatentPattern:
+          additionalProperties: false
+          properties:
+            engineering_implication:
+              maxLength: 6000
+              minLength: 1
+              title: Engineering Implication
+              type: string
+            legal_significance:
+              maxLength: 6000
+              minLength: 1
+              title: Legal Significance
+              type: string
+            patents_involved:
+              items:
+                type: string
+              maxItems: 20
+              minItems: 1
+              title: Patents Involved
+              type: array
+            pattern:
+              maxLength: 6000
+              minLength: 1
+              title: Pattern
+              type: string
+          required:
+          - pattern
+          - patents_involved
+          - legal_significance
+          - engineering_implication
+          title: CrossPatentPattern
+          type: object
+        RecommendedWorkstream:
+          additionalProperties: false
+          properties:
+            attorney_review_questions:
+              items:
+                type: string
+              maxItems: 30
+              title: Attorney Review Questions
+              type: array
+            name:
+              maxLength: 220
+              minLength: 1
+              title: Name
+              type: string
+            objective:
+              maxLength: 6000
+              minLength: 1
+              title: Objective
+              type: string
+            target_language_or_functions:
+              items:
+                type: string
+              maxItems: 30
+              minItems: 1
+              title: Target Language Or Functions
+              type: array
+            technical_direction:
+              maxLength: 6000
+              minLength: 1
+              title: Technical Direction
+              type: string
+            validation_plan:
+              items:
+                type: string
+              maxItems: 30
+              minItems: 1
+              title: Validation Plan
+              type: array
+          required:
+          - name
+          - objective
+          - target_language_or_functions
+          - technical_direction
+          - validation_plan
+          - attorney_review_questions
+          title: RecommendedWorkstream
+          type: object
+        StrategicIntelligenceReport:
+          additionalProperties: false
+          properties:
+            attorney_questions:
+              items:
+                type: string
+              maxItems: 40
+              title: Attorney Questions
+              type: array
+            cross_patent_patterns:
+              items:
+                $ref: '#/$defs/CrossPatentPattern'
+              maxItems: 30
+              title: Cross Patent Patterns
+              type: array
+            evidence_gaps:
+              items:
+                type: string
+              maxItems: 40
+              title: Evidence Gaps
+              type: array
+            executive_summary:
+              maxLength: 12000
+              minLength: 1
+              title: Executive Summary
+              type: string
+            inventor_questions:
+              items:
+                type: string
+              maxItems: 40
+              title: Inventor Questions
+              type: array
+            legal_caution:
+              maxLength: 8000
+              minLength: 1
+              title: Legal Caution
+              type: string
+            next_actions:
+              items:
+                type: string
+              maxItems: 40
+              minItems: 1
+              title: Next Actions
+              type: array
+            patent_assessments:
+              items:
+                $ref: '#/$defs/StrategicPatentAssessment'
+              maxItems: 12
+              minItems: 1
+              title: Patent Assessments
+              type: array
+            prior_art_search_directions:
+              items:
+                type: string
+              maxItems: 40
+              title: Prior Art Search Directions
+              type: array
+            product_goal_interpretation:
+              maxLength: 8000
+              minLength: 1
+              title: Product Goal Interpretation
+              type: string
+            r_and_d_experiments:
+              items:
+                type: string
+              maxItems: 40
+              title: R And D Experiments
+              type: array
+            recommended_workstreams:
+              items:
+                $ref: '#/$defs/RecommendedWorkstream'
+              maxItems: 20
+              minItems: 1
+              title: Recommended Workstreams
+              type: array
+          required:
+          - executive_summary
+          - product_goal_interpretation
+          - patent_assessments
+          - cross_patent_patterns
+          - recommended_workstreams
+          - r_and_d_experiments
+          - prior_art_search_directions
+          - inventor_questions
+          - attorney_questions
+          - evidence_gaps
+          - next_actions
+          - legal_caution
+          title: StrategicIntelligenceReport
+          type: object
+        StrategicPatentAssessment:
+          additionalProperties: false
+          properties:
+            claim_focus:
+              maxLength: 6000
+              minLength: 1
+              title: Claim Focus
+              type: string
+            concern_alignment:
+              maxLength: 6000
+              minLength: 1
+              title: Concern Alignment
+              type: string
+            design_space_openings:
+              items:
+                type: string
+              maxItems: 30
+              title: Design Space Openings
+              type: array
+            evidence_gaps:
+              items:
+                type: string
+              maxItems: 30
+              title: Evidence Gaps
+              type: array
+            high_attention_limitations:
+              items:
+                type: string
+              maxItems: 30
+              title: High Attention Limitations
+              type: array
+            publication_number:
+              maxLength: 180
+              minLength: 1
+              title: Publication Number
+              type: string
+            source_url:
+              maxLength: 4096
+              minLength: 1
+              title: Source Url
+              type: string
+            title:
+              maxLength: 800
+              minLength: 1
+              title: Title
+              type: string
+          required:
+          - source_url
+          - publication_number
+          - title
+          - claim_focus
+          - concern_alignment
+          - high_attention_limitations
+          - design_space_openings
+          - evidence_gaps
+          title: StrategicPatentAssessment
+          type: object
+      properties:
+        constraints:
+          default: ''
+          maxLength: 12000
+          title: Constraints
+          type: string
+        created_at:
+          maxLength: 80
+          minLength: 1
+          title: Created At
+          type: string
+        end_goal:
+          maxLength: 20000
+          minLength: 1
+          title: End Goal
+          type: string
+        id:
+          maxLength: 128
+          minLength: 8
+          title: Id
+          type: string
+        infringement_concern:
+          maxLength: 20000
+          minLength: 1
+          title: Infringement Concern
+          type: string
+        jurisdictions:
+          default: ''
+          maxLength: 2000
+          title: Jurisdictions
+          type: string
+        must_preserve:
+          default: ''
+          maxLength: 12000
+          title: Must Preserve
+          type: string
+        patent_urls:
+          items:
+            type: string
+          maxItems: 8
+          minItems: 1
+          title: Patent Urls
+          type: array
+        report:
+          $ref: '#/$defs/StrategicIntelligenceReport'
+        timing:
+          default: ''
+          maxLength: 2000
+          title: Timing
+          type: string
+      required:
+      - id
+      - patent_urls
+      - end_goal
+      - infringement_concern
+      - report
+      - created_at
+      title: StrategicReportRecord
+      type: object
+    SupportMatrixRow:
+      additionalProperties: false
+      properties:
+        claim_element:
+          maxLength: 6000
+          minLength: 1
+          title: Claim Element
+          type: string
+        figure_support:
+          maxLength: 4000
+          minLength: 1
+          title: Figure Support
+          type: string
+        gap_or_action:
+          maxLength: 6000
+          minLength: 1
+          title: Gap Or Action
+          type: string
+        specification_support:
+          maxLength: 8000
+          minLength: 1
+          title: Specification Support
+          type: string
+      required:
+      - claim_element
+      - specification_support
+      - figure_support
+      - gap_or_action
+      title: SupportMatrixRow
+      type: object
+    Tradeoff:
+      properties:
+        detail:
+          minLength: 1
+          title: Detail
+          type: string
+        dimension:
+          maxLength: 100
+          minLength: 1
+          title: Dimension
+          type: string
+        direction:
+          default: unknown
+          enum:
+          - better
+          - worse
+          - mixed
+          - neutral
+          - unknown
+          title: Direction
+          type: string
+      required:
+      - dimension
+      - detail
+      title: Tradeoff
+      type: object
+    WorkaroundEdit:
+      additionalProperties: false
+      description: 'One coordinated source-to-replacement edit in a multi-lever candidate.
+
+
+        ``component_ids`` may contain more than one ID when a single coordinated
+
+        replacement intentionally addresses overlapping atomic and broad levers.'
+      properties:
+        component_ids:
+          items:
+            type: integer
+          maxItems: 40
+          minItems: 1
+          title: Component Ids
+          type: array
+        implementation_note:
+          maxLength: 8000
+          minLength: 1
+          title: Implementation Note
+          type: string
+        rationale:
+          maxLength: 8000
+          minLength: 1
+          title: Rationale
+          type: string
+        removed_text:
+          maxLength: 12000
+          minLength: 1
+          title: Removed Text
+          type: string
+        replacement_text:
+          maxLength: 16000
+          minLength: 1
+          title: Replacement Text
+          type: string
+        uses_consequential_context:
+          default: false
+          title: Uses Consequential Context
+          type: boolean
+      required:
+      - component_ids
+      - removed_text
+      - replacement_text
+      - rationale
+      - implementation_note
+      title: WorkaroundEdit
+      type: object
+    WorkaroundProposal:
+      $defs:
+        Tradeoff:
+          properties:
+            detail:
+              minLength: 1
+              title: Detail
+              type: string
+            dimension:
+              maxLength: 100
+              minLength: 1
+              title: Dimension
+              type: string
+            direction:
+              default: unknown
+              enum:
+              - better
+              - worse
+              - mixed
+              - neutral
+              - unknown
+              title: Direction
+              type: string
+          required:
+          - dimension
+          - detail
+          title: Tradeoff
+          type: object
+      properties:
+        benefits:
+          items:
+            type: string
+          maxItems: 30
+          title: Benefits
+          type: array
+        bottom_line:
+          maxLength: 12000
+          minLength: 1
+          title: Bottom Line
+          type: string
+        claim_distinction_analysis:
+          maxLength: 12000
+          minLength: 1
+          title: Claim Distinction Analysis
+          type: string
+        doctrine_of_equivalents_risk:
+          maxLength: 12000
+          minLength: 1
+          title: Doctrine Of Equivalents Risk
+          type: string
+        drawbacks:
+          items:
+            type: string
+          maxItems: 30
+          title: Drawbacks
+          type: array
+        failure_modes:
+          items:
+            type: string
+          maxItems: 30
+          title: Failure Modes
+          type: array
+        feasibility:
+          default: uncertain
+          enum:
+          - high
+          - medium
+          - low
+          - uncertain
+          title: Feasibility
+          type: string
+        implementation_steps:
+          items:
+            type: string
+          maxItems: 30
+          title: Implementation Steps
+          type: array
+        realism_score:
+          default: 50
+          maximum: 100
+          minimum: 0
+          title: Realism Score
+          type: integer
+        related_claims_risk:
+          maxLength: 12000
+          minLength: 1
+          title: Related Claims Risk
+          type: string
+        removed_text:
+          maxLength: 4000
+          minLength: 1
+          title: Removed Text
+          type: string
+        replacement_text:
+          maxLength: 8000
+          minLength: 1
+          title: Replacement Text
+          type: string
+        result_equivalence:
+          maxLength: 12000
+          minLength: 1
+          title: Result Equivalence
+          type: string
+        targeted_component_id:
+          minimum: 1
+          title: Targeted Component Id
+          type: integer
+        technical_mechanism:
+          maxLength: 12000
+          minLength: 1
+          title: Technical Mechanism
+          type: string
+        title:
+          maxLength: 180
+          minLength: 1
+          title: Title
+          type: string
+        tradeoffs:
+          items:
+            $ref: '#/$defs/Tradeoff'
+          maxItems: 30
+          title: Tradeoffs
+          type: array
+        verification_tests:
+          items:
+            type: string
+          maxItems: 30
+          title: Verification Tests
+          type: array
+      required:
+      - title
+      - targeted_component_id
+      - removed_text
+      - replacement_text
+      - technical_mechanism
+      - result_equivalence
+      - claim_distinction_analysis
+      - doctrine_of_equivalents_risk
+      - related_claims_risk
+      - bottom_line
+      title: WorkaroundProposal
+      type: object
+    Workstream:
+      properties:
+        active_job_ids:
+          items:
+            type: string
+          maxItems: 100
+          title: Active Job Ids
+          type: array
+        candidate_ids:
+          items:
+            type: string
+          maxItems: 1000
+          title: Candidate Ids
+          type: array
+        constraints:
+          default: ''
+          maxLength: 8000
+          title: Constraints
+          type: string
+        created_at:
+          maxLength: 80
+          minLength: 1
+          title: Created At
+          type: string
+        id:
+          maxLength: 128
+          minLength: 8
+          title: Id
+          type: string
+        name:
+          maxLength: 180
+          minLength: 1
+          title: Name
+          type: string
+        objective:
+          default: ''
+          maxLength: 8000
+          title: Objective
+          type: string
+        selected_component_ids:
+          items:
+            type: integer
+          maxItems: 40
+          minItems: 1
+          title: Selected Component Ids
+          type: array
+        status:
+          default: active
+          enum:
+          - active
+          - paused
+          - complete
+          - archived
+          title: Status
+          type: string
+        updated_at:
+          maxLength: 80
+          minLength: 1
+          title: Updated At
+          type: string
+      required:
+      - id
+      - name
+      - selected_component_ids
+      - created_at
+      - updated_at
+      title: Workstream
+      type: object

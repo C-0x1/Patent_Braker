@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "attorney_review_questions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Attorney Review Questions",
+      "type": "array"
+    },
+    "name": {
+      "maxLength": 220,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "objective": {
+      "maxLength": 6000,
+      "minLength": 1,
+      "title": "Objective",
+      "type": "string"
+    },
+    "target_language_or_functions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "title": "Target Language Or Functions",
+      "type": "array"
+    },
+    "technical_direction": {
+      "maxLength": 6000,
+      "minLength": 1,
+      "title": "Technical Direction",
+      "type": "string"
+    },
+    "validation_plan": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "title": "Validation Plan",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "objective",
+    "target_language_or_functions",
+    "technical_direction",
+    "validation_plan",
+    "attorney_review_questions"
+  ],
+  "title": "RecommendedWorkstream",
+  "type": "object"
+}

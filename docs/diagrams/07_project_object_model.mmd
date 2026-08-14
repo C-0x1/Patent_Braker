@@ -1,0 +1,17 @@
+flowchart TD
+  Case --> Patent
+  Patent --> Claims
+  Case --> SelectedClaim
+  Case --> Analysis
+  Analysis --> AtomicComponents
+  Analysis --> BroadComponents
+  Case --> Workstreams
+  Workstreams --> Candidates
+  Case --> Assemblies
+  Assemblies --> AssemblyConflicts
+  Case --> StrategicReports
+  Case --> PriorArtReports
+  PriorArtReports --> PriorArtReferences
+  Case --> FilingPackages
+  FilingPackages --> FilingRevisions
+  Case --> ActivityEvents

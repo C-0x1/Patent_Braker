@@ -1,0 +1,142 @@
+{
+  "tokens": [
+    {
+      "token": "--bg",
+      "value": "#f7f7f5"
+    },
+    {
+      "token": "--surface",
+      "value": "rgba(255, 255, 255, 0.94)"
+    },
+    {
+      "token": "--surface-solid",
+      "value": "#ffffff"
+    },
+    {
+      "token": "--surface-soft",
+      "value": "#f2f3f6"
+    },
+    {
+      "token": "--text",
+      "value": "#17181d"
+    },
+    {
+      "token": "--muted",
+      "value": "#666a76"
+    },
+    {
+      "token": "--faint",
+      "value": "#8c909a"
+    },
+    {
+      "token": "--line",
+      "value": "#e5e6ea"
+    },
+    {
+      "token": "--line-strong",
+      "value": "#d8d9df"
+    },
+    {
+      "token": "--primary",
+      "value": "#5b4df7"
+    },
+    {
+      "token": "--primary-strong",
+      "value": "#493be3"
+    },
+    {
+      "token": "--primary-soft",
+      "value": "#eeecff"
+    },
+    {
+      "token": "--atomic",
+      "value": "#123d6a"
+    },
+    {
+      "token": "--atomic-soft",
+      "value": "#e7f0fb"
+    },
+    {
+      "token": "--broad",
+      "value": "#0b6f96"
+    },
+    {
+      "token": "--broad-accent",
+      "value": "#70dcf2"
+    },
+    {
+      "token": "--broad-soft",
+      "value": "#e2faff"
+    },
+    {
+      "token": "--yellow",
+      "value": "#ffd45b"
+    },
+    {
+      "token": "--green",
+      "value": "#197243"
+    },
+    {
+      "token": "--green-soft",
+      "value": "#e8f6ee"
+    },
+    {
+      "token": "--inserted",
+      "value": "#1768c4"
+    },
+    {
+      "token": "--red",
+      "value": "#ad3543"
+    },
+    {
+      "token": "--red-soft",
+      "value": "#fff0f1"
+    },
+    {
+      "token": "--orange",
+      "value": "#9b5a12"
+    },
+    {
+      "token": "--orange-soft",
+      "value": "#fff6e7"
+    },
+    {
+      "token": "--shadow-sm",
+      "value": "0 1px 2px rgba(24, 24, 30, 0.04), 0 8px 28px rgba(35, 36, 50, 0.05)"
+    },
+    {
+      "token": "--shadow-md",
+      "value": "0 18px 55px rgba(34, 35, 48, 0.12)"
+    },
+    {
+      "token": "--radius-sm",
+      "value": "10px"
+    },
+    {
+      "token": "--radius",
+      "value": "16px"
+    },
+    {
+      "token": "--radius-lg",
+      "value": "24px"
+    },
+    {
+      "token": "--max",
+      "value": "1240px"
+    },
+    {
+      "token": "--font",
+      "value": "Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    }
+  ],
+  "media_queries": [
+    "max-width: 1050px",
+    "max-width: 760px",
+    "max-width: 430px",
+    "max-width: 320px",
+    "max-width: 280px",
+    "prefers-reduced-motion: reduce",
+    "max-width: 700px",
+    "max-width: 520px"
+  ]
+}

@@ -1,0 +1,12 @@
+flowchart LR
+  U[User] --> B[Normal web browser]
+  B <-->|Loopback HTTP\nCookie + CSRF| S[Patent Braker Python service\n127.0.0.1 only]
+  S --> C[Configuration\nXDG config]
+  S --> D[Project sessions\nXDG data]
+  S --> L[Private logs/diagnostics]
+  S --> P[Patent source parser]
+  P -->|HTTPS allowlisted hosts| W[Google Patents / Justia]
+  S --> J[Bounded job manager]
+  J --> A[AI service\nstructured validation]
+  A -->|HTTPS, store=false| O[OpenAI Responses API]
+  S --> E[JSON / Markdown exports]

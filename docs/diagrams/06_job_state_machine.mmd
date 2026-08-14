@@ -1,0 +1,13 @@
+stateDiagram-v2
+  [*] --> queued
+  queued --> running
+  queued --> canceled
+  running --> complete
+  running --> failed
+  running --> canceled
+  running --> timed_out
+  complete --> expired
+  failed --> expired
+  canceled --> expired
+  timed_out --> expired
+  expired --> [*]

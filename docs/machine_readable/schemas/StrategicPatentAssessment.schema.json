@@ -1,0 +1,71 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "claim_focus": {
+      "maxLength": 6000,
+      "minLength": 1,
+      "title": "Claim Focus",
+      "type": "string"
+    },
+    "concern_alignment": {
+      "maxLength": 6000,
+      "minLength": 1,
+      "title": "Concern Alignment",
+      "type": "string"
+    },
+    "design_space_openings": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Design Space Openings",
+      "type": "array"
+    },
+    "evidence_gaps": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Evidence Gaps",
+      "type": "array"
+    },
+    "high_attention_limitations": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "High Attention Limitations",
+      "type": "array"
+    },
+    "publication_number": {
+      "maxLength": 180,
+      "minLength": 1,
+      "title": "Publication Number",
+      "type": "string"
+    },
+    "source_url": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Source Url",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 800,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_url",
+    "publication_number",
+    "title",
+    "claim_focus",
+    "concern_alignment",
+    "high_attention_limitations",
+    "design_space_openings",
+    "evidence_gaps"
+  ],
+  "title": "StrategicPatentAssessment",
+  "type": "object"
+}

@@ -1,0 +1,66 @@
+{
+  "properties": {
+    "assembly_id": {
+      "default": "",
+      "maxLength": 128,
+      "title": "Assembly Id",
+      "type": "string"
+    },
+    "candidate_id": {
+      "default": "",
+      "maxLength": 128,
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "created_at": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Created At",
+      "type": "string"
+    },
+    "detail": {
+      "default": "",
+      "maxLength": 12000,
+      "title": "Detail",
+      "type": "string"
+    },
+    "event_type": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Event Type",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 8,
+      "title": "Id",
+      "type": "string"
+    },
+    "report_id": {
+      "default": "",
+      "maxLength": 128,
+      "title": "Report Id",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 240,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "workstream_id": {
+      "default": "",
+      "maxLength": 128,
+      "title": "Workstream Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "event_type",
+    "title",
+    "created_at"
+  ],
+  "title": "ActivityEvent",
+  "type": "object"
+}

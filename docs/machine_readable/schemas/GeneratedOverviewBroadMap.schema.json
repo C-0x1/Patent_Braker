@@ -1,0 +1,138 @@
+{
+  "$defs": {
+    "GeneratedClaimComponent": {
+      "additionalProperties": false,
+      "description": "Concise provider-output shape used before data enters persistent sessions.\n\nThe intentionally small field bounds keep large claim maps from spending the\nentire response budget on repetitive prose. The full persistent\n:class:`ClaimComponent` remains backwards compatible with earlier sessions.",
+      "properties": {
+        "category": {
+          "enum": [
+            "structure",
+            "material",
+            "action",
+            "relationship",
+            "sequence",
+            "constraint",
+            "signal_or_data",
+            "result",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "dependency_notes": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Dependency Notes",
+          "type": "string"
+        },
+        "design_lever": {
+          "maxLength": 700,
+          "minLength": 1,
+          "title": "Design Lever",
+          "type": "string"
+        },
+        "exact_text": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "title": "Exact Text",
+          "type": "string"
+        },
+        "first_principles_function": {
+          "maxLength": 700,
+          "minLength": 1,
+          "title": "First Principles Function",
+          "type": "string"
+        },
+        "short_name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Short Name",
+          "type": "string"
+        },
+        "why_it_limits_the_claim": {
+          "maxLength": 700,
+          "minLength": 1,
+          "title": "Why It Limits The Claim",
+          "type": "string"
+        }
+      },
+      "required": [
+        "exact_text",
+        "short_name",
+        "category",
+        "first_principles_function",
+        "why_it_limits_the_claim",
+        "design_lever",
+        "dependency_notes"
+      ],
+      "title": "GeneratedClaimComponent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Small overview and broad-map response, separated from the atomic map.",
+  "properties": {
+    "analysis_cautions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Analysis Cautions",
+      "type": "array"
+    },
+    "broad_components": {
+      "items": {
+        "$ref": "#/$defs/GeneratedClaimComponent"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Broad Components",
+      "type": "array"
+    },
+    "claim_type": {
+      "enum": [
+        "independent",
+        "dependent",
+        "uncertain"
+      ],
+      "title": "Claim Type",
+      "type": "string"
+    },
+    "governing_principles": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Governing Principles",
+      "type": "array"
+    },
+    "inherited_limitations_warning": {
+      "maxLength": 1800,
+      "title": "Inherited Limitations Warning",
+      "type": "string"
+    },
+    "intended_result": {
+      "maxLength": 1800,
+      "minLength": 1,
+      "title": "Intended Result",
+      "type": "string"
+    },
+    "plain_language_summary": {
+      "maxLength": 2400,
+      "minLength": 1,
+      "title": "Plain Language Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "claim_type",
+    "plain_language_summary",
+    "intended_result",
+    "governing_principles",
+    "broad_components",
+    "inherited_limitations_warning",
+    "analysis_cautions"
+  ],
+  "title": "GeneratedOverviewBroadMap",
+  "type": "object"
+}

@@ -1,0 +1,306 @@
+[
+  {
+    "method": "GET",
+    "path": "/health",
+    "authentication": "No",
+    "csrf_required": "No",
+    "purpose": "Health and version",
+    "success": "200 {ok, version}"
+  },
+  {
+    "method": "GET",
+    "path": "/?token={bootstrap_token}",
+    "authentication": "Bootstrap token",
+    "csrf_required": "No",
+    "purpose": "Exchange one-time launch URL for HttpOnly pb_auth cookie",
+    "success": "303 to /"
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "authentication": "Cookie",
+    "csrf_required": "No",
+    "purpose": "Application shell",
+    "success": "HTML"
+  },
+  {
+    "method": "GET",
+    "path": "/assets/{path}",
+    "authentication": "Cookie",
+    "csrf_required": "No",
+    "purpose": "Packaged CSS/JS assets",
+    "success": "Static bytes"
+  },
+  {
+    "method": "GET",
+    "path": "/api/status",
+    "authentication": "Cookie",
+    "csrf_required": "No",
+    "purpose": "Public application and API-key status",
+    "success": "Status object"
+  },
+  {
+    "method": "GET",
+    "path": "/api/settings",
+    "authentication": "Cookie",
+    "csrf_required": "No",
+    "purpose": "Current owner-local settings",
+    "success": "AppSettings"
+  },
+  {
+    "method": "GET",
+    "path": "/api/recent-sessions",
+    "authentication": "Cookie",
+    "csrf_required": "No",
+    "purpose": "Bounded recent-project list",
+    "success": "{sessions:[...]}"
+  },
+  {
+    "method": "GET",
+    "path": "/api/jobs/{job_id}",
+    "authentication": "Cookie",
+    "csrf_required": "No",
+    "purpose": "Background job state/progress/result/error",
+    "success": "Job public object"
+  },
+  {
+    "method": "GET",
+    "path": "/api/cases/{case_id}",
+    "authentication": "Cookie",
+    "csrf_required": "No",
+    "purpose": "Complete public project state",
+    "success": "Case public object"
+  },
+  {
+    "method": "GET",
+    "path": "/api/cases/{case_id}/export.json",
+    "authentication": "Cookie",
+    "csrf_required": "No",
+    "purpose": "Download engineering record JSON",
+    "success": "Attachment"
+  },
+  {
+    "method": "GET",
+    "path": "/api/cases/{case_id}/export.md",
+    "authentication": "Cookie",
+    "csrf_required": "No",
+    "purpose": "Download Markdown engineering record",
+    "success": "Attachment"
+  },
+  {
+    "method": "POST",
+    "path": "/api/patents/load",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Fetch and parse Google Patents/Justia document",
+    "success": "202 {job_id}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/strategic/start",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Start Strategic Patent Intelligence for 1\u20138 patents",
+    "success": "202 {job_id}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/manual",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Create case from pasted claim text",
+    "success": "201 {case_id}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/demo",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Create complete offline demonstration project",
+    "success": "201 {case_id}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/recent",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Load one saved recent project by safe filename",
+    "success": "201 {case_id}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/recent-sessions/clear",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Delete regular JSON project files from owner-local sessions",
+    "success": "{ok,...}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/connection-test",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Start small live OpenAI connection test",
+    "success": "202 {job_id}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/settings",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Validate and save owner-local settings",
+    "success": "{ok,settings}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/shutdown",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Stop local service",
+    "success": "{ok,message}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/jobs/{job_id}/cancel",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Request cancellation",
+    "success": "{ok}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/select-claim",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Select complete reconstructed claim and start analysis",
+    "success": "202 {case_id,job_id}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/analyze",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Start/reuse claim mapping",
+    "success": "202 {job_id}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/workarounds",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Legacy single-lever candidate generation",
+    "success": "202 {job_id}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/explanations",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Legacy single-candidate deep explanation",
+    "success": "202 job or cached object"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/workstreams",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Create mixed atomic/broad design plan",
+    "success": "201 {workstream}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/workstreams/{workstream_id}/update",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Edit plan name/levers/objective/constraints/status",
+    "success": "{workstream}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/workstreams/{workstream_id}/generate",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Start/reuse coordinated candidate generation",
+    "success": "202 {job_id,reused}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/candidates/{candidate_id}/review",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Set review/accepted/rejected and notes",
+    "success": "{candidate}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/candidates/{candidate_id}/explain",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Start/cached coordinated deep explanation",
+    "success": "202 job or cached object"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/assemblies",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Create claim assembly from candidates",
+    "success": "201 {assembly}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/assemblies/{assembly_id}/resolve",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Resolve overlap by candidate/custom/original",
+    "success": "{assembly}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/assemblies/{assembly_id}/accept",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Accept conflict-free assembly",
+    "success": "{assembly}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/strategic/{report_id}/workstream",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Create design plan from strategy recommendation",
+    "success": "201 {workstream}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/prior-art/discover",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Start quick/standard/deep evidence search",
+    "success": "202 {job_id}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/prior-art/{report_id}/references",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Add validated manual prior-art reference",
+    "success": "201 {prior_art_report}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/filing/build",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Build filing-readiness package from accepted assembly",
+    "success": "202 {job_id}"
+  },
+  {
+    "method": "POST",
+    "path": "/api/cases/{case_id}/filing/{package_id}/revise",
+    "authentication": "Cookie",
+    "csrf_required": "Yes",
+    "purpose": "Create immutable revised filing package",
+    "success": "202 {job_id}"
+  }
+]

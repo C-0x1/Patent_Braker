@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor User
+  participant Launcher
+  participant Server
+  participant Browser
+  User->>Launcher: ./run_patent_braker.sh
+  Launcher->>Launcher: prerequisite / venv / preflight stages
+  Launcher->>Server: start on 127.0.0.1 available port
+  Server-->>Launcher: bootstrap URL with one-time token
+  Launcher->>Browser: open URL
+  Browser->>Server: GET /?token=...
+  Server->>Server: validate and consume token
+  Server-->>Browser: Set HttpOnly SameSite cookie; 303 /
+  Browser->>Server: authenticated GET /
+  Server-->>Browser: SPA with CSRF meta token
+  Browser->>Server: state-changing POST + CSRF header

@@ -1,0 +1,193 @@
+{
+  "$defs": {
+    "AssemblyConflict": {
+      "properties": {
+        "candidate_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 2,
+          "title": "Candidate Ids",
+          "type": "array"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 8,
+          "title": "Id",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/AssemblyConflictOption"
+          },
+          "maxItems": 50,
+          "minItems": 2,
+          "title": "Options",
+          "type": "array"
+        },
+        "original_end": {
+          "minimum": 0,
+          "title": "Original End",
+          "type": "integer"
+        },
+        "original_start": {
+          "minimum": 0,
+          "title": "Original Start",
+          "type": "integer"
+        },
+        "original_text": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Original Text",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "unresolved",
+          "enum": [
+            "unresolved",
+            "candidate",
+            "custom",
+            "original"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "resolved_text": {
+          "default": "",
+          "maxLength": 24000,
+          "title": "Resolved Text",
+          "type": "string"
+        },
+        "selected_candidate_id": {
+          "default": "",
+          "maxLength": 128,
+          "title": "Selected Candidate Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "original_start",
+        "original_end",
+        "original_text",
+        "candidate_ids",
+        "options"
+      ],
+      "title": "AssemblyConflict",
+      "type": "object"
+    },
+    "AssemblyConflictOption": {
+      "properties": {
+        "candidate_id": {
+          "maxLength": 128,
+          "minLength": 8,
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "replacement_text": {
+          "maxLength": 24000,
+          "minLength": 1,
+          "title": "Replacement Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "label",
+        "replacement_text"
+      ],
+      "title": "AssemblyConflictOption",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "accepted": {
+      "default": false,
+      "title": "Accepted",
+      "type": "boolean"
+    },
+    "assembled_claim": {
+      "maxLength": 120000,
+      "minLength": 1,
+      "title": "Assembled Claim",
+      "type": "string"
+    },
+    "candidate_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Candidate Ids",
+      "type": "array"
+    },
+    "conflicts": {
+      "items": {
+        "$ref": "#/$defs/AssemblyConflict"
+      },
+      "maxItems": 100,
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "created_at": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Created At",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 8,
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 220,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "status": {
+      "default": "draft",
+      "enum": [
+        "draft",
+        "needs_resolution",
+        "ready",
+        "accepted"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "updated_at": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Updated At",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "candidate_ids",
+    "assembled_claim",
+    "created_at",
+    "updated_at"
+  ],
+  "title": "ClaimAssembly",
+  "type": "object"
+}

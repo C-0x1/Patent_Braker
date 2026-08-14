@@ -1,0 +1,37 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "claim_text": {
+      "maxLength": 40000,
+      "minLength": 1,
+      "title": "Claim Text",
+      "type": "string"
+    },
+    "label": {
+      "maxLength": 180,
+      "minLength": 1,
+      "title": "Label",
+      "type": "string"
+    },
+    "strategic_purpose": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Strategic Purpose",
+      "type": "string"
+    },
+    "support_notes": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Support Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "label",
+    "claim_text",
+    "strategic_purpose",
+    "support_notes"
+  ],
+  "title": "FilingClaimDraft",
+  "type": "object"
+}

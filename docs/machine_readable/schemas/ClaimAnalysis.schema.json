@@ -1,0 +1,169 @@
+{
+  "$defs": {
+    "ClaimComponent": {
+      "properties": {
+        "category": {
+          "default": "other",
+          "enum": [
+            "structure",
+            "material",
+            "action",
+            "relationship",
+            "sequence",
+            "constraint",
+            "signal_or_data",
+            "result",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "dependency_notes": {
+          "default": "",
+          "maxLength": 4000,
+          "title": "Dependency Notes",
+          "type": "string"
+        },
+        "design_lever": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Design Lever",
+          "type": "string"
+        },
+        "exact_text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Exact Text",
+          "type": "string"
+        },
+        "first_principles_function": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "First Principles Function",
+          "type": "string"
+        },
+        "granularity": {
+          "default": "granular",
+          "enum": [
+            "granular",
+            "broad"
+          ],
+          "title": "Granularity",
+          "type": "string"
+        },
+        "id": {
+          "minimum": 1,
+          "title": "Id",
+          "type": "integer"
+        },
+        "short_name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Short Name",
+          "type": "string"
+        },
+        "why_it_limits_the_claim": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Why It Limits The Claim",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "exact_text",
+        "short_name",
+        "first_principles_function",
+        "why_it_limits_the_claim",
+        "design_lever"
+      ],
+      "title": "ClaimComponent",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "analysis_cautions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Analysis Cautions",
+      "type": "array"
+    },
+    "broad_components": {
+      "items": {
+        "$ref": "#/$defs/ClaimComponent"
+      },
+      "maxItems": 20,
+      "title": "Broad Components",
+      "type": "array"
+    },
+    "claim_type": {
+      "default": "uncertain",
+      "enum": [
+        "independent",
+        "dependent",
+        "uncertain"
+      ],
+      "title": "Claim Type",
+      "type": "string"
+    },
+    "components": {
+      "items": {
+        "$ref": "#/$defs/ClaimComponent"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Components",
+      "type": "array"
+    },
+    "governing_principles": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Governing Principles",
+      "type": "array"
+    },
+    "inherited_limitations_warning": {
+      "default": "",
+      "maxLength": 8000,
+      "title": "Inherited Limitations Warning",
+      "type": "string"
+    },
+    "intended_result": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Intended Result",
+      "type": "string"
+    },
+    "plain_language_summary": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Plain Language Summary",
+      "type": "string"
+    },
+    "quality_notes": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Quality Notes",
+      "type": "array"
+    },
+    "quality_score": {
+      "default": 0,
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Quality Score",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "plain_language_summary",
+    "intended_result",
+    "components"
+  ],
+  "title": "ClaimAnalysis",
+  "type": "object"
+}

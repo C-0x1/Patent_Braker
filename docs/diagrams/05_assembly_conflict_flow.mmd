@@ -1,0 +1,14 @@
+flowchart TD
+  A[Accepted candidates] --> E[Align exact source edits]
+  E --> O{Overlapping connected regions?}
+  O -- No --> D[Apply compatible edits deterministically]
+  O -- Yes --> C[Create explicit conflict + provenance options]
+  C --> R{Resolution}
+  R -->|Candidate option| X[Apply chosen candidate edit\npreserve surrounding source]
+  R -->|Original| Y[Keep original region]
+  R -->|Custom| Z[Apply user-reviewed custom text]
+  X --> U{All conflicts resolved?}
+  Y --> U
+  Z --> U
+  U -- No --> C
+  U -- Yes --> AC[Accept assembled claim]

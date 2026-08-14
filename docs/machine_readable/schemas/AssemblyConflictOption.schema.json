@@ -1,0 +1,29 @@
+{
+  "properties": {
+    "candidate_id": {
+      "maxLength": 128,
+      "minLength": 8,
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "label": {
+      "maxLength": 240,
+      "minLength": 1,
+      "title": "Label",
+      "type": "string"
+    },
+    "replacement_text": {
+      "maxLength": 24000,
+      "minLength": 1,
+      "title": "Replacement Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "label",
+    "replacement_text"
+  ],
+  "title": "AssemblyConflictOption",
+  "type": "object"
+}

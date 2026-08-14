@@ -1,0 +1,8 @@
+flowchart LR
+  Browser[Browser\nno API key] <-->|authenticated loopback| Service[Local Python service]
+  Key[OpenAI_API_Key\n0600] --> Service
+  Settings[XDG config] <--> Service
+  Projects[XDG sessions] <--> Service
+  Service -->|selected operation context\nHTTPS store=false| OpenAI[OpenAI]
+  Service -->|allowlisted HTTPS URL| PatentSites[Patent sites]
+  Service --> Exports[User-selected JSON/Markdown exports]

@@ -1,0 +1,178 @@
+{
+  "$defs": {
+    "Tradeoff": {
+      "properties": {
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "dimension": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Dimension",
+          "type": "string"
+        },
+        "direction": {
+          "default": "unknown",
+          "enum": [
+            "better",
+            "worse",
+            "mixed",
+            "neutral",
+            "unknown"
+          ],
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimension",
+        "detail"
+      ],
+      "title": "Tradeoff",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "benefits": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Benefits",
+      "type": "array"
+    },
+    "bottom_line": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "title": "Bottom Line",
+      "type": "string"
+    },
+    "claim_distinction_analysis": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "title": "Claim Distinction Analysis",
+      "type": "string"
+    },
+    "doctrine_of_equivalents_risk": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "title": "Doctrine Of Equivalents Risk",
+      "type": "string"
+    },
+    "drawbacks": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Drawbacks",
+      "type": "array"
+    },
+    "failure_modes": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Failure Modes",
+      "type": "array"
+    },
+    "feasibility": {
+      "default": "uncertain",
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "uncertain"
+      ],
+      "title": "Feasibility",
+      "type": "string"
+    },
+    "implementation_steps": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Implementation Steps",
+      "type": "array"
+    },
+    "realism_score": {
+      "default": 50,
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Realism Score",
+      "type": "integer"
+    },
+    "related_claims_risk": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "title": "Related Claims Risk",
+      "type": "string"
+    },
+    "removed_text": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Removed Text",
+      "type": "string"
+    },
+    "replacement_text": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Replacement Text",
+      "type": "string"
+    },
+    "result_equivalence": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "title": "Result Equivalence",
+      "type": "string"
+    },
+    "targeted_component_id": {
+      "minimum": 1,
+      "title": "Targeted Component Id",
+      "type": "integer"
+    },
+    "technical_mechanism": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "title": "Technical Mechanism",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 180,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "tradeoffs": {
+      "items": {
+        "$ref": "#/$defs/Tradeoff"
+      },
+      "maxItems": 30,
+      "title": "Tradeoffs",
+      "type": "array"
+    },
+    "verification_tests": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Verification Tests",
+      "type": "array"
+    }
+  },
+  "required": [
+    "title",
+    "targeted_component_id",
+    "removed_text",
+    "replacement_text",
+    "technical_mechanism",
+    "result_equivalence",
+    "claim_distinction_analysis",
+    "doctrine_of_equivalents_risk",
+    "related_claims_risk",
+    "bottom_line"
+  ],
+  "title": "WorkaroundProposal",
+  "type": "object"
+}

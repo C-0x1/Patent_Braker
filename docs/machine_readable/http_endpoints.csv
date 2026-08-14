@@ -1,0 +1,39 @@
+method,path,authentication,csrf_required,purpose,success
+GET,/health,No,No,Health and version,"200 {ok, version}"
+GET,/?token={bootstrap_token},Bootstrap token,No,Exchange one-time launch URL for HttpOnly pb_auth cookie,303 to /
+GET,/,Cookie,No,Application shell,HTML
+GET,/assets/{path},Cookie,No,Packaged CSS/JS assets,Static bytes
+GET,/api/status,Cookie,No,Public application and API-key status,Status object
+GET,/api/settings,Cookie,No,Current owner-local settings,AppSettings
+GET,/api/recent-sessions,Cookie,No,Bounded recent-project list,{sessions:[...]}
+GET,/api/jobs/{job_id},Cookie,No,Background job state/progress/result/error,Job public object
+GET,/api/cases/{case_id},Cookie,No,Complete public project state,Case public object
+GET,/api/cases/{case_id}/export.json,Cookie,No,Download engineering record JSON,Attachment
+GET,/api/cases/{case_id}/export.md,Cookie,No,Download Markdown engineering record,Attachment
+POST,/api/patents/load,Cookie,Yes,Fetch and parse Google Patents/Justia document,202 {job_id}
+POST,/api/strategic/start,Cookie,Yes,Start Strategic Patent Intelligence for 1–8 patents,202 {job_id}
+POST,/api/cases/manual,Cookie,Yes,Create case from pasted claim text,201 {case_id}
+POST,/api/cases/demo,Cookie,Yes,Create complete offline demonstration project,201 {case_id}
+POST,/api/cases/recent,Cookie,Yes,Load one saved recent project by safe filename,201 {case_id}
+POST,/api/recent-sessions/clear,Cookie,Yes,Delete regular JSON project files from owner-local sessions,"{ok,...}"
+POST,/api/connection-test,Cookie,Yes,Start small live OpenAI connection test,202 {job_id}
+POST,/api/settings,Cookie,Yes,Validate and save owner-local settings,"{ok,settings}"
+POST,/api/shutdown,Cookie,Yes,Stop local service,"{ok,message}"
+POST,/api/jobs/{job_id}/cancel,Cookie,Yes,Request cancellation,{ok}
+POST,/api/cases/{case_id}/select-claim,Cookie,Yes,Select complete reconstructed claim and start analysis,"202 {case_id,job_id}"
+POST,/api/cases/{case_id}/analyze,Cookie,Yes,Start/reuse claim mapping,202 {job_id}
+POST,/api/cases/{case_id}/workarounds,Cookie,Yes,Legacy single-lever candidate generation,202 {job_id}
+POST,/api/cases/{case_id}/explanations,Cookie,Yes,Legacy single-candidate deep explanation,202 job or cached object
+POST,/api/cases/{case_id}/workstreams,Cookie,Yes,Create mixed atomic/broad design plan,201 {workstream}
+POST,/api/cases/{case_id}/workstreams/{workstream_id}/update,Cookie,Yes,Edit plan name/levers/objective/constraints/status,{workstream}
+POST,/api/cases/{case_id}/workstreams/{workstream_id}/generate,Cookie,Yes,Start/reuse coordinated candidate generation,"202 {job_id,reused}"
+POST,/api/cases/{case_id}/candidates/{candidate_id}/review,Cookie,Yes,Set review/accepted/rejected and notes,{candidate}
+POST,/api/cases/{case_id}/candidates/{candidate_id}/explain,Cookie,Yes,Start/cached coordinated deep explanation,202 job or cached object
+POST,/api/cases/{case_id}/assemblies,Cookie,Yes,Create claim assembly from candidates,201 {assembly}
+POST,/api/cases/{case_id}/assemblies/{assembly_id}/resolve,Cookie,Yes,Resolve overlap by candidate/custom/original,{assembly}
+POST,/api/cases/{case_id}/assemblies/{assembly_id}/accept,Cookie,Yes,Accept conflict-free assembly,{assembly}
+POST,/api/cases/{case_id}/strategic/{report_id}/workstream,Cookie,Yes,Create design plan from strategy recommendation,201 {workstream}
+POST,/api/cases/{case_id}/prior-art/discover,Cookie,Yes,Start quick/standard/deep evidence search,202 {job_id}
+POST,/api/cases/{case_id}/prior-art/{report_id}/references,Cookie,Yes,Add validated manual prior-art reference,201 {prior_art_report}
+POST,/api/cases/{case_id}/filing/build,Cookie,Yes,Build filing-readiness package from accepted assembly,202 {job_id}
+POST,/api/cases/{case_id}/filing/{package_id}/revise,Cookie,Yes,Create immutable revised filing package,202 {job_id}

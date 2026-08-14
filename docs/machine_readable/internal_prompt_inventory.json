@@ -1,0 +1,80 @@
+[
+  {
+    "name": "claim_analysis_prompt",
+    "line_start": 60,
+    "line_end": 89,
+    "docstring": "Compact one-request map for a short claim."
+  },
+  {
+    "name": "claim_overview_broad_prompt",
+    "line_start": 92,
+    "line_end": 113,
+    "docstring": "Small overview and broad-map request used for medium and long claims."
+  },
+  {
+    "name": "atomic_segment_prompt",
+    "line_start": 116,
+    "line_end": 144,
+    "docstring": "Atomic map for one contiguous segment while retaining whole-claim context."
+  },
+  {
+    "name": "atomic_segment_refinement_prompt",
+    "line_start": 147,
+    "line_end": 174,
+    "docstring": ""
+  },
+  {
+    "name": "claim_analysis_refinement_prompt",
+    "line_start": 177,
+    "line_end": 197,
+    "docstring": "Compact full-map refinement retained for short claims only."
+  },
+  {
+    "name": "workaround_prompt",
+    "line_start": 200,
+    "line_end": 235,
+    "docstring": ""
+  },
+  {
+    "name": "workaround_refinement_prompt",
+    "line_start": 238,
+    "line_end": 261,
+    "docstring": ""
+  },
+  {
+    "name": "deep_explanation_prompt",
+    "line_start": 264,
+    "line_end": 287,
+    "docstring": ""
+  },
+  {
+    "name": "multi_workaround_prompt",
+    "line_start": 291,
+    "line_end": 356,
+    "docstring": ""
+  },
+  {
+    "name": "multi_explanation_prompt",
+    "line_start": 359,
+    "line_end": 377,
+    "docstring": ""
+  },
+  {
+    "name": "strategic_intelligence_prompt",
+    "line_start": 380,
+    "line_end": 395,
+    "docstring": ""
+  },
+  {
+    "name": "prior_art_prompt",
+    "line_start": 398,
+    "line_end": 426,
+    "docstring": ""
+  },
+  {
+    "name": "filing_package_prompt",
+    "line_start": 429,
+    "line_end": 461,
+    "docstring": ""
+  }
+]

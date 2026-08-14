@@ -1,0 +1,88 @@
+{
+  "properties": {
+    "bottom_line": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "title": "Bottom Line",
+      "type": "string"
+    },
+    "concise_comparison": {
+      "minLength": 1,
+      "title": "Concise Comparison",
+      "type": "string"
+    },
+    "cost_and_manufacturability": {
+      "minLength": 1,
+      "title": "Cost And Manufacturability",
+      "type": "string"
+    },
+    "first_principles_reasoning": {
+      "minLength": 1,
+      "title": "First Principles Reasoning",
+      "type": "string"
+    },
+    "implementation_detail": {
+      "minLength": 1,
+      "title": "Implementation Detail",
+      "type": "string"
+    },
+    "performance_impact": {
+      "minLength": 1,
+      "title": "Performance Impact",
+      "type": "string"
+    },
+    "reasons_it_may_be_better": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reasons It May Be Better",
+      "type": "array"
+    },
+    "reasons_it_may_be_worse": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reasons It May Be Worse",
+      "type": "array"
+    },
+    "reliability_and_failure_modes": {
+      "minLength": 1,
+      "title": "Reliability And Failure Modes",
+      "type": "string"
+    },
+    "subject": {
+      "default": "combined",
+      "enum": [
+        "removed",
+        "inserted",
+        "combined"
+      ],
+      "title": "Subject",
+      "type": "string"
+    },
+    "uncertainty_and_legal_caution": {
+      "minLength": 1,
+      "title": "Uncertainty And Legal Caution",
+      "type": "string"
+    },
+    "validation_plan": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Validation Plan",
+      "type": "array"
+    }
+  },
+  "required": [
+    "concise_comparison",
+    "first_principles_reasoning",
+    "implementation_detail",
+    "performance_impact",
+    "cost_and_manufacturability",
+    "reliability_and_failure_modes",
+    "uncertainty_and_legal_caution",
+    "bottom_line"
+  ],
+  "title": "DeepExplanation",
+  "type": "object"
+}

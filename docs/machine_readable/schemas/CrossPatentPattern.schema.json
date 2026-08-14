@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "engineering_implication": {
+      "maxLength": 6000,
+      "minLength": 1,
+      "title": "Engineering Implication",
+      "type": "string"
+    },
+    "legal_significance": {
+      "maxLength": 6000,
+      "minLength": 1,
+      "title": "Legal Significance",
+      "type": "string"
+    },
+    "patents_involved": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Patents Involved",
+      "type": "array"
+    },
+    "pattern": {
+      "maxLength": 6000,
+      "minLength": 1,
+      "title": "Pattern",
+      "type": "string"
+    }
+  },
+  "required": [
+    "pattern",
+    "patents_involved",
+    "legal_significance",
+    "engineering_implication"
+  ],
+  "title": "CrossPatentPattern",
+  "type": "object"
+}

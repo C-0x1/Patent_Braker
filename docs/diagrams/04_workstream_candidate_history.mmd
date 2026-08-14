@@ -1,0 +1,14 @@
+flowchart TD
+  M[Claim map] --> S[Select any atomic + broad levers]
+  S --> P[Create design plan modal\ncarried-forward IDs]
+  P --> W[Persist Workstream\nreceive real ID]
+  W --> G[Generate candidate job]
+  G --> Q{All selected targets addressed\nand distinct?}
+  Q -- No --> R[One corrective regeneration]
+  R --> Q2{Valid and distinct?}
+  Q2 -- No --> F[Fail safely; history unchanged]
+  Q2 -- Yes --> C[Append immutable CandidateRecord]
+  Q -- Yes --> C
+  C --> H[History: review / accepted / rejected + notes]
+  H --> G2[Generate another]
+  G2 --> C2[Append new generation; never replace]

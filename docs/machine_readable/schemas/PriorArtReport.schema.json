@@ -1,0 +1,182 @@
+{
+  "$defs": {
+    "PriorArtReference": {
+      "additionalProperties": false,
+      "properties": {
+        "applicant_or_author": {
+          "default": "",
+          "maxLength": 500,
+          "title": "Applicant Or Author",
+          "type": "string"
+        },
+        "identifier": {
+          "default": "",
+          "maxLength": 300,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "mapped_features": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Mapped Features",
+          "type": "array"
+        },
+        "novelty_concern": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Novelty Concern",
+          "type": "string"
+        },
+        "priority_date": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Priority Date",
+          "type": "string"
+        },
+        "publication_date": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Publication Date",
+          "type": "string"
+        },
+        "relevance": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "uncertain"
+          ],
+          "title": "Relevance",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "patent",
+            "patent_application",
+            "paper",
+            "standard",
+            "product",
+            "web",
+            "other"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        },
+        "verification_notes": {
+          "maxLength": 6000,
+          "minLength": 1,
+          "title": "Verification Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "source_type",
+        "url",
+        "summary",
+        "mapped_features",
+        "relevance",
+        "novelty_concern",
+        "verification_notes"
+      ],
+      "title": "PriorArtReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "feature_to_reference_analysis": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 80,
+      "title": "Feature To Reference Analysis",
+      "type": "array"
+    },
+    "follow_up_searches": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Follow Up Searches",
+      "type": "array"
+    },
+    "missing_evidence": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Missing Evidence",
+      "type": "array"
+    },
+    "possible_reference_combinations": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Possible Reference Combinations",
+      "type": "array"
+    },
+    "queries_run": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 80,
+      "minItems": 1,
+      "title": "Queries Run",
+      "type": "array"
+    },
+    "references": {
+      "items": {
+        "$ref": "#/$defs/PriorArtReference"
+      },
+      "maxItems": 100,
+      "title": "References",
+      "type": "array"
+    },
+    "search_limitations": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Search Limitations",
+      "type": "string"
+    },
+    "search_scope": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Search Scope",
+      "type": "string"
+    }
+  },
+  "required": [
+    "search_scope",
+    "queries_run",
+    "references",
+    "feature_to_reference_analysis",
+    "possible_reference_combinations",
+    "missing_evidence",
+    "follow_up_searches",
+    "search_limitations"
+  ],
+  "title": "PriorArtReport",
+  "type": "object"
+}

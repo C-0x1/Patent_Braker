@@ -1,0 +1,915 @@
+{
+  "id": "93Xvkj4RiejvDioX11RK",
+  "source_url": "",
+  "patent": {
+    "source_url": "",
+    "title": "Synthetic distance-sensing system — offline interface demonstration",
+    "publication_number": "DEMO-0001",
+    "abstract": "A synthetic patent record included solely to exercise complete-claim selection, mixed design levers, workstreams, history, assembly, prior-art evidence, and filing-readiness views without a network or OpenAI request.",
+    "claims": [
+      {
+        "number": 1,
+        "text": "1. A sensing system comprising: an optical emitter configured to transmit a coded pulse toward a target; a detector array configured to receive reflected optical energy; a timing circuit configured to determine a round-trip interval; and a processor configured to calculate a target distance from the round-trip interval and output a distance estimate to a control interface.",
+        "dependent_on": [],
+        "is_independent": true
+      },
+      {
+        "number": 2,
+        "text": "2. The sensing system of claim 1, wherein the coded pulse includes a pseudorandom binary sequence.",
+        "dependent_on": [
+          1
+        ],
+        "is_independent": false
+      },
+      {
+        "number": 3,
+        "text": "3. The sensing system of claim 1, wherein the control interface modifies vehicle speed in response to the distance estimate.",
+        "dependent_on": [
+          1
+        ],
+        "is_independent": false
+      }
+    ],
+    "inventors": [
+      "Offline demonstration"
+    ],
+    "assignee": "Patent Braker",
+    "filing_date": "",
+    "publication_date": "",
+    "fetched_at": "2026-08-08T16:51:19.994067+00:00",
+    "parser_notes": [
+      "Synthetic offline record; not a real patent."
+    ]
+  },
+  "claim_text": "1. A sensing system comprising: an optical emitter configured to transmit a coded pulse toward a target; a detector array configured to receive reflected optical energy; a timing circuit configured to determine a round-trip interval; and a processor configured to calculate a target distance from the round-trip interval and output a distance estimate to a control interface.",
+  "claim_number": 1,
+  "analysis": {
+    "claim_type": "independent",
+    "plain_language_summary": "The system emits coded light, detects the reflection, measures travel time, and converts that timing into a distance output.",
+    "intended_result": "Produce a usable estimate of distance to a target.",
+    "governing_principles": [
+      "Propagation time",
+      "Signal detection",
+      "Timing measurement",
+      "Distance estimation"
+    ],
+    "components": [
+      {
+        "id": 1,
+        "exact_text": "an optical emitter",
+        "short_name": "optical emitter",
+        "category": "structure",
+        "first_principles_function": "Provides the optical emitter function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'an optical emitter', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the optical emitter while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "granular"
+      },
+      {
+        "id": 2,
+        "exact_text": "configured to transmit",
+        "short_name": "transmit operation",
+        "category": "action",
+        "first_principles_function": "Provides the transmit operation function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'configured to transmit', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the transmit operation while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "granular"
+      },
+      {
+        "id": 3,
+        "exact_text": "a coded pulse",
+        "short_name": "coded pulse",
+        "category": "signal_or_data",
+        "first_principles_function": "Provides the coded pulse function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'a coded pulse', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the coded pulse while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "granular"
+      },
+      {
+        "id": 4,
+        "exact_text": "toward a target",
+        "short_name": "target direction",
+        "category": "relationship",
+        "first_principles_function": "Provides the target direction function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'toward a target', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the target direction while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "granular"
+      },
+      {
+        "id": 5,
+        "exact_text": "a detector array",
+        "short_name": "detector array",
+        "category": "structure",
+        "first_principles_function": "Provides the detector array function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'a detector array', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the detector array while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "granular"
+      },
+      {
+        "id": 6,
+        "exact_text": "reflected optical energy",
+        "short_name": "reflected light",
+        "category": "signal_or_data",
+        "first_principles_function": "Provides the reflected light function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'reflected optical energy', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the reflected light while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "granular"
+      },
+      {
+        "id": 7,
+        "exact_text": "a timing circuit",
+        "short_name": "timing circuit",
+        "category": "structure",
+        "first_principles_function": "Provides the timing circuit function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'a timing circuit', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the timing circuit while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "granular"
+      },
+      {
+        "id": 8,
+        "exact_text": "a round-trip interval",
+        "short_name": "round-trip interval",
+        "category": "constraint",
+        "first_principles_function": "Provides the round-trip interval function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'a round-trip interval', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the round-trip interval while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "granular"
+      },
+      {
+        "id": 9,
+        "exact_text": "a processor",
+        "short_name": "processor",
+        "category": "structure",
+        "first_principles_function": "Provides the processor function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'a processor', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the processor while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "granular"
+      },
+      {
+        "id": 10,
+        "exact_text": "calculate a target distance",
+        "short_name": "distance calculation",
+        "category": "action",
+        "first_principles_function": "Provides the distance calculation function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'calculate a target distance', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the distance calculation while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "granular"
+      },
+      {
+        "id": 11,
+        "exact_text": "output a distance estimate",
+        "short_name": "distance output",
+        "category": "result",
+        "first_principles_function": "Provides the distance output function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'output a distance estimate', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the distance output while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "granular"
+      },
+      {
+        "id": 12,
+        "exact_text": "to a control interface",
+        "short_name": "control-interface coupling",
+        "category": "relationship",
+        "first_principles_function": "Provides the control-interface coupling function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'to a control interface', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the control-interface coupling while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "granular"
+      }
+    ],
+    "broad_components": [
+      {
+        "id": 13,
+        "exact_text": "an optical emitter configured to transmit a coded pulse toward a target",
+        "short_name": "active optical illumination chain",
+        "category": "structure",
+        "first_principles_function": "Provides the active optical illumination chain function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'an optical emitter configured to transmit a coded pulse toward a target', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the active optical illumination chain while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "broad"
+      },
+      {
+        "id": 14,
+        "exact_text": "a detector array configured to receive reflected optical energy",
+        "short_name": "reflected-energy sensing chain",
+        "category": "structure",
+        "first_principles_function": "Provides the reflected-energy sensing chain function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'a detector array configured to receive reflected optical energy', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the reflected-energy sensing chain while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "broad"
+      },
+      {
+        "id": 15,
+        "exact_text": "determine a round-trip interval",
+        "short_name": "time-of-flight measurement architecture",
+        "category": "action",
+        "first_principles_function": "Provides the time-of-flight measurement architecture function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'determine a round-trip interval', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the time-of-flight measurement architecture while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "broad"
+      },
+      {
+        "id": 16,
+        "exact_text": "calculate a target distance from the round-trip interval",
+        "short_name": "time-to-distance conversion",
+        "category": "action",
+        "first_principles_function": "Provides the time-to-distance conversion function needed by the claimed sensing chain.",
+        "why_it_limits_the_claim": "The claim expressly requires 'calculate a target distance from the round-trip interval', so changing this language can alter literal coverage.",
+        "design_lever": "Replace or reorganize the time-to-distance conversion while preserving the intended distance-estimation result.",
+        "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+        "granularity": "broad"
+      }
+    ],
+    "inherited_limitations_warning": "",
+    "analysis_cautions": [
+      "This synthetic claim exists only to demonstrate the interface."
+    ],
+    "quality_score": 96,
+    "quality_notes": [
+      "Offline demo data; no OpenAI request was made."
+    ]
+  },
+  "component_spans": {
+    "granular": [
+      {
+        "component_id": 1,
+        "start": 32,
+        "end": 50
+      },
+      {
+        "component_id": 2,
+        "start": 51,
+        "end": 73
+      },
+      {
+        "component_id": 3,
+        "start": 74,
+        "end": 87
+      },
+      {
+        "component_id": 4,
+        "start": 88,
+        "end": 103
+      },
+      {
+        "component_id": 5,
+        "start": 105,
+        "end": 121
+      },
+      {
+        "component_id": 6,
+        "start": 144,
+        "end": 168
+      },
+      {
+        "component_id": 7,
+        "start": 170,
+        "end": 186
+      },
+      {
+        "component_id": 8,
+        "start": 211,
+        "end": 232
+      },
+      {
+        "component_id": 9,
+        "start": 238,
+        "end": 249
+      },
+      {
+        "component_id": 10,
+        "start": 264,
+        "end": 291
+      },
+      {
+        "component_id": 11,
+        "start": 325,
+        "end": 351
+      },
+      {
+        "component_id": 12,
+        "start": 352,
+        "end": 374
+      }
+    ],
+    "broad": [
+      {
+        "component_id": 13,
+        "start": 32,
+        "end": 103
+      },
+      {
+        "component_id": 14,
+        "start": 105,
+        "end": 168
+      },
+      {
+        "component_id": 15,
+        "start": 201,
+        "end": 232
+      },
+      {
+        "component_id": 16,
+        "start": 264,
+        "end": 320
+      }
+    ]
+  },
+  "proposals_by_component": {
+    "8": [
+      {
+        "title": "Passive stereo depth estimation",
+        "targeted_component_id": 8,
+        "removed_text": "a round-trip interval",
+        "replacement_text": "a disparity value derived from synchronized images captured at spatially separated viewpoints",
+        "technical_mechanism": "Two calibrated cameras observe the same target. Corresponding image features are matched, disparity is measured, and triangulation produces depth without measuring emitted-pulse travel time.",
+        "result_equivalence": "Both approaches generate a target-distance estimate for the downstream control interface, but the replacement obtains depth from geometry rather than optical round-trip timing.",
+        "implementation_steps": [
+          "Mount and calibrate two cameras.",
+          "Synchronize image capture.",
+          "Match features and estimate disparity.",
+          "Triangulate depth and publish the distance estimate."
+        ],
+        "benefits": [
+          "No active emitter is required.",
+          "Avoids direct round-trip timing hardware."
+        ],
+        "drawbacks": [
+          "Performance depends on visible texture and calibration.",
+          "Low-light and occlusion cases require additional handling."
+        ],
+        "tradeoffs": [
+          {
+            "dimension": "Latency",
+            "direction": "mixed",
+            "detail": "Image matching may add processing time but removes pulse timing acquisition."
+          },
+          {
+            "dimension": "Energy",
+            "direction": "better",
+            "detail": "Passive cameras can avoid emitter power."
+          }
+        ],
+        "failure_modes": [
+          "Feature-poor surfaces",
+          "Camera miscalibration",
+          "Occlusion"
+        ],
+        "verification_tests": [
+          "Compare depth error across range.",
+          "Test low-texture targets.",
+          "Measure latency and calibration drift."
+        ],
+        "feasibility": "medium",
+        "realism_score": 79,
+        "claim_distinction_analysis": "The selected timing variable is replaced with geometric disparity rather than a measured pulse round trip.",
+        "doctrine_of_equivalents_risk": "Legal equivalence remains uncertain because both mechanisms estimate distance, despite materially different sensing physics.",
+        "related_claims_risk": "Other claims may independently cover camera-based depth or broader distance-estimation functions.",
+        "bottom_line": "Technically plausible where lighting and visual texture are adequate; validation should focus on accuracy, calibration, and adverse scenes."
+      }
+    ]
+  },
+  "explanations": {},
+  "candidate_explanations": {},
+  "workstreams": {
+    "ws_aSVM_0kl2GUDnmPz": {
+      "id": "ws_aSVM_0kl2GUDnmPz",
+      "name": "Replace time-of-flight architecture",
+      "selected_component_ids": [
+        8,
+        15
+      ],
+      "objective": "Retain a usable distance estimate without measuring optical round-trip time.",
+      "constraints": "Prefer passive sensing and a prototype that can run on commodity processors.",
+      "status": "active",
+      "candidate_ids": [
+        "cand_ThNX7lS9DWpqIiwH"
+      ],
+      "active_job_ids": [],
+      "created_at": "2026-08-08T16:51:19.994172+00:00",
+      "updated_at": "2026-08-08T16:51:19.994172+00:00"
+    },
+    "ws_KRF7OAvtIzbaOr24": {
+      "id": "ws_KRF7OAvtIzbaOr24",
+      "name": "Change illumination and receiving chain",
+      "selected_component_ids": [
+        1,
+        5,
+        13,
+        14
+      ],
+      "objective": "Use a non-optical sensing path while preserving target-distance output.",
+      "constraints": "The candidate must tolerate darkness and airborne dust.",
+      "status": "active",
+      "candidate_ids": [
+        "cand_fqwhrVQ6ipgI3MZm"
+      ],
+      "active_job_ids": [],
+      "created_at": "2026-08-08T16:51:19.994342+00:00",
+      "updated_at": "2026-08-08T16:51:19.994342+00:00"
+    }
+  },
+  "candidates": {
+    "cand_ThNX7lS9DWpqIiwH": {
+      "id": "cand_ThNX7lS9DWpqIiwH",
+      "workstream_id": "ws_aSVM_0kl2GUDnmPz",
+      "generation_number": 1,
+      "selected_component_ids": [
+        8,
+        15
+      ],
+      "component_snapshot": [
+        {
+          "id": 8,
+          "exact_text": "a round-trip interval",
+          "short_name": "round-trip interval",
+          "category": "constraint",
+          "first_principles_function": "Provides the round-trip interval function needed by the claimed sensing chain.",
+          "why_it_limits_the_claim": "The claim expressly requires 'a round-trip interval', so changing this language can alter literal coverage.",
+          "design_lever": "Replace or reorganize the round-trip interval while preserving the intended distance-estimation result.",
+          "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+          "granularity": "granular"
+        },
+        {
+          "id": 15,
+          "exact_text": "determine a round-trip interval",
+          "short_name": "time-of-flight measurement architecture",
+          "category": "action",
+          "first_principles_function": "Provides the time-of-flight measurement architecture function needed by the claimed sensing chain.",
+          "why_it_limits_the_claim": "The claim expressly requires 'determine a round-trip interval', so changing this language can alter literal coverage.",
+          "design_lever": "Replace or reorganize the time-of-flight measurement architecture while preserving the intended distance-estimation result.",
+          "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+          "granularity": "broad"
+        }
+      ],
+      "objective_snapshot": "Retain a usable distance estimate without measuring optical round-trip time.",
+      "constraints_snapshot": "Prefer passive sensing and a prototype that can run on commodity processors.",
+      "proposal": {
+        "title": "Correlation-derived range proxy instead of explicit round-trip timing",
+        "targeted_component_ids": [
+          8,
+          15
+        ],
+        "edits": [
+          {
+            "component_ids": [
+              8,
+              15
+            ],
+            "uses_consequential_context": true,
+            "removed_text": "a timing circuit configured to determine a round-trip interval; and a processor configured to calculate a target distance from the round-trip interval",
+            "replacement_text": "a correlation circuit configured to derive a range proxy from synchronized samples of received return energy; and a processor configured to calculate a target distance from the range proxy",
+            "rationale": "Correlation structure in the received return is converted into a range proxy without reciting an explicit round-trip interval.",
+            "implementation_note": "Sample the receive-chain output, correlate it against the transmitted code, and calibrate the correlation peak or feature vector to distance."
+          }
+        ],
+        "technical_mechanism": "A correlation front end compares synchronized samples of received return energy with the transmitted code and produces a calibrated range proxy. The downstream processor converts that proxy into the distance output.",
+        "result_equivalence": "The control interface still receives a distance estimate, but the claim no longer requires an expressly determined round-trip interval as the intermediate representation.",
+        "coverage_explanation": [
+          "Atomic lever 8 changes the explicit round-trip interval into a calibrated correlation-derived range proxy.",
+          "Broad lever 15 changes direct interval determination into receive-signal correlation and proxy extraction."
+        ],
+        "implementation_steps": [
+          "Digitize synchronized receive-chain samples.",
+          "Correlate samples against the transmitted code.",
+          "Calibrate proxy features against distance.",
+          "Validate range error, latency, and multipath behavior."
+        ],
+        "benefits": [
+          "Avoids reciting an explicit round-trip interval as the intermediate value.",
+          "Can reuse coded-return processing across optical or acoustic carriers."
+        ],
+        "drawbacks": [
+          "Correlation peaks can broaden or split under noise and multipath.",
+          "Calibration must remain stable across environment and hardware variation."
+        ],
+        "tradeoffs": [
+          {
+            "dimension": "Signal processing",
+            "direction": "mixed",
+            "detail": "Correlation can improve noise rejection but adds computation and calibration."
+          }
+        ],
+        "failure_modes": [
+          "Multipath peak ambiguity",
+          "Low signal-to-noise ratio",
+          "Calibration drift"
+        ],
+        "verification_tests": [
+          "Range error across signal-to-noise ratios.",
+          "Multipath and interference testing.",
+          "Thermal calibration drift.",
+          "End-to-end latency."
+        ],
+        "assumptions": [
+          "The receive chain exposes sufficiently sampled return-energy data and the transmitted code is known."
+        ],
+        "feasibility": "medium",
+        "realism_score": 82,
+        "claim_distinction_analysis": "The selected language no longer expressly determines a round-trip interval; it derives a calibrated proxy from correlated receive-signal samples.",
+        "doctrine_of_equivalents_risk": "Both systems estimate distance, so counsel must assess function-way-result and prosecution history.",
+        "related_claims_risk": "Related claims may cover distance estimation more broadly.",
+        "bottom_line": "A realistic signal-processing alternative when coded return samples are available and calibration can be validated."
+      },
+      "candidate_claim": "1. A sensing system comprising: an optical emitter configured to transmit a coded pulse toward a target; a detector array configured to receive reflected optical energy; a correlation circuit configured to derive a range proxy from synchronized samples of received return energy; and a processor configured to calculate a target distance from the range proxy and output a distance estimate to a control interface.",
+      "alignment_warnings": [],
+      "status": "accepted",
+      "review_notes": "",
+      "created_at": "2026-08-08T16:51:19.994247+00:00",
+      "updated_at": "2026-08-08T16:51:19.994247+00:00"
+    },
+    "cand_fqwhrVQ6ipgI3MZm": {
+      "id": "cand_fqwhrVQ6ipgI3MZm",
+      "workstream_id": "ws_KRF7OAvtIzbaOr24",
+      "generation_number": 1,
+      "selected_component_ids": [
+        1,
+        5,
+        13,
+        14
+      ],
+      "component_snapshot": [
+        {
+          "id": 1,
+          "exact_text": "an optical emitter",
+          "short_name": "optical emitter",
+          "category": "structure",
+          "first_principles_function": "Provides the optical emitter function needed by the claimed sensing chain.",
+          "why_it_limits_the_claim": "The claim expressly requires 'an optical emitter', so changing this language can alter literal coverage.",
+          "design_lever": "Replace or reorganize the optical emitter while preserving the intended distance-estimation result.",
+          "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+          "granularity": "granular"
+        },
+        {
+          "id": 5,
+          "exact_text": "a detector array",
+          "short_name": "detector array",
+          "category": "structure",
+          "first_principles_function": "Provides the detector array function needed by the claimed sensing chain.",
+          "why_it_limits_the_claim": "The claim expressly requires 'a detector array', so changing this language can alter literal coverage.",
+          "design_lever": "Replace or reorganize the detector array while preserving the intended distance-estimation result.",
+          "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+          "granularity": "granular"
+        },
+        {
+          "id": 13,
+          "exact_text": "an optical emitter configured to transmit a coded pulse toward a target",
+          "short_name": "active optical illumination chain",
+          "category": "structure",
+          "first_principles_function": "Provides the active optical illumination chain function needed by the claimed sensing chain.",
+          "why_it_limits_the_claim": "The claim expressly requires 'an optical emitter configured to transmit a coded pulse toward a target', so changing this language can alter literal coverage.",
+          "design_lever": "Replace or reorganize the active optical illumination chain while preserving the intended distance-estimation result.",
+          "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+          "granularity": "broad"
+        },
+        {
+          "id": 14,
+          "exact_text": "a detector array configured to receive reflected optical energy",
+          "short_name": "reflected-energy sensing chain",
+          "category": "structure",
+          "first_principles_function": "Provides the reflected-energy sensing chain function needed by the claimed sensing chain.",
+          "why_it_limits_the_claim": "The claim expressly requires 'a detector array configured to receive reflected optical energy', so changing this language can alter literal coverage.",
+          "design_lever": "Replace or reorganize the reflected-energy sensing chain while preserving the intended distance-estimation result.",
+          "dependency_notes": "Coordinate changes with connected sensing, processing, and output stages.",
+          "granularity": "broad"
+        }
+      ],
+      "objective_snapshot": "Use a non-optical sensing path while preserving target-distance output.",
+      "constraints_snapshot": "The candidate must tolerate darkness and airborne dust.",
+      "proposal": {
+        "title": "Ultrasonic transmit-and-receive front end",
+        "targeted_component_ids": [
+          1,
+          5,
+          13,
+          14
+        ],
+        "edits": [
+          {
+            "component_ids": [
+              1,
+              13
+            ],
+            "uses_consequential_context": false,
+            "removed_text": "an optical emitter configured to transmit a coded pulse toward a target",
+            "replacement_text": "an ultrasonic transducer configured to transmit a coded acoustic burst toward a target",
+            "rationale": "Acoustic pressure waves replace emitted optical energy.",
+            "implementation_note": "Use a piezoelectric or MEMS ultrasonic transmitter with coded excitation."
+          },
+          {
+            "component_ids": [
+              5,
+              14
+            ],
+            "uses_consequential_context": false,
+            "removed_text": "a detector array configured to receive reflected optical energy",
+            "replacement_text": "an acoustic receiver configured to detect echoes of the coded acoustic burst",
+            "rationale": "Echo pressure is detected instead of reflected optical energy.",
+            "implementation_note": "Use matched filtering and time gating on the acoustic receiver output."
+          }
+        ],
+        "technical_mechanism": "An ultrasonic front end emits a coded acoustic burst and detects its echo. Downstream processing extracts a range-related signal while retaining a distance output.",
+        "result_equivalence": "The system continues to sense a target and provide distance information, but the physical carrier and receive chain are acoustic.",
+        "coverage_explanation": [
+          "Atomic lever 1 becomes an ultrasonic transducer.",
+          "Atomic lever 5 becomes an acoustic receiver.",
+          "Broad lever 13 changes the illumination chain to acoustic emission.",
+          "Broad lever 14 changes reflected-light sensing to echo detection."
+        ],
+        "implementation_steps": [
+          "Select acoustic frequency and transducers.",
+          "Design coded excitation.",
+          "Implement echo filtering.",
+          "Test range and environmental robustness."
+        ],
+        "benefits": [
+          "Operates without visible light.",
+          "Can tolerate some optical contamination."
+        ],
+        "drawbacks": [
+          "Slower propagation can increase update latency.",
+          "Airflow and temperature influence accuracy."
+        ],
+        "tradeoffs": [
+          {
+            "dimension": "Update rate",
+            "direction": "worse",
+            "detail": "Acoustic propagation limits rapid long-range updates."
+          }
+        ],
+        "failure_modes": [
+          "Multipath echoes",
+          "Acoustic cross-talk",
+          "Temperature drift"
+        ],
+        "verification_tests": [
+          "Echo range error versus temperature.",
+          "Multipath scene testing.",
+          "Cross-talk testing."
+        ],
+        "assumptions": [
+          "Required range is compatible with air-coupled ultrasound."
+        ],
+        "feasibility": "medium",
+        "realism_score": 76,
+        "claim_distinction_analysis": "The selected optical emission and reflected-energy receiving language is replaced by an acoustic carrier and echo receiver.",
+        "doctrine_of_equivalents_risk": "The carrier physics differs, but both arrangements transmit energy and detect a reflection; legal equivalence remains fact dependent.",
+        "related_claims_risk": "Other claims may recite generic transmitted energy or ranging sensors.",
+        "bottom_line": "Plausible for moderate ranges where acoustic latency and multipath can be managed."
+      },
+      "candidate_claim": "1. A sensing system comprising: an ultrasonic transducer configured to transmit a coded acoustic burst toward a target; an acoustic receiver configured to detect echoes of the coded acoustic burst; a timing circuit configured to determine a round-trip interval; and a processor configured to calculate a target distance from the round-trip interval and output a distance estimate to a control interface.",
+      "alignment_warnings": [],
+      "status": "accepted",
+      "review_notes": "",
+      "created_at": "2026-08-08T16:51:19.994381+00:00",
+      "updated_at": "2026-08-08T16:51:19.994381+00:00"
+    }
+  },
+  "assemblies": {
+    "assembly_Fhn9dgcjH83F0DFm": {
+      "id": "assembly_Fhn9dgcjH83F0DFm",
+      "name": "Acoustic carrier + correlation-derived range concept",
+      "candidate_ids": [
+        "cand_ThNX7lS9DWpqIiwH",
+        "cand_fqwhrVQ6ipgI3MZm"
+      ],
+      "assembled_claim": "1. A sensing system comprising: an ultrasonic transducer configured to transmit a coded acoustic burst toward a target; an acoustic receiver configured to detect echoes of the coded acoustic burst; a correlation circuit configured to derive a range proxy from synchronized samples of received return energy; and a processor configured to calculate a target distance from the range proxy and output a distance estimate to a control interface.",
+      "conflicts": [],
+      "warnings": [
+        "This claim combines independently generated alternatives. Review cross-candidate technical interaction, antecedent basis, claim grammar, enablement, and specification support before acceptance."
+      ],
+      "status": "accepted",
+      "accepted": true,
+      "created_at": "2026-08-08T16:51:19.994701+00:00",
+      "updated_at": "2026-08-08T16:51:19.994701+00:00"
+    }
+  },
+  "strategic_reports": {},
+  "prior_art_reports": {
+    "prior_fKVVyej5vIGv_pgj": {
+      "id": "prior_fKVVyej5vIGv_pgj",
+      "basis": "assembly",
+      "assembly_id": "assembly_Fhn9dgcjH83F0DFm",
+      "custom_focus": "Offline interface demonstration",
+      "depth": "quick",
+      "report": {
+        "search_scope": "Synthetic offline example showing how evidence is organized; no web search was performed.",
+        "queries_run": [
+          "stereo disparity distance measurement",
+          "acoustic transducer target ranging"
+        ],
+        "references": [
+          {
+            "title": "Synthetic reference for interface demonstration",
+            "source_type": "other",
+            "url": "https://example.invalid/synthetic-reference",
+            "identifier": "DEMO-REFERENCE",
+            "publication_date": "",
+            "priority_date": "",
+            "applicant_or_author": "Patent Braker offline demo",
+            "summary": "A deliberately fictional placeholder used only to demonstrate the evidence-card layout.",
+            "mapped_features": [
+              "geometric depth",
+              "acoustic ranging"
+            ],
+            "relevance": "uncertain",
+            "novelty_concern": "No novelty conclusion is possible because this is not a real reference.",
+            "verification_notes": "Replace with verified primary-source evidence before relying on the report."
+          }
+        ],
+        "feature_to_reference_analysis": [
+          "The demo shows where feature mapping and verification notes appear."
+        ],
+        "possible_reference_combinations": [],
+        "missing_evidence": [
+          "All real patent and non-patent literature evidence."
+        ],
+        "follow_up_searches": [
+          "Run a live standard or deep search with an API key."
+        ],
+        "search_limitations": "Offline synthetic data is not prior art and must not be used as evidence."
+      },
+      "created_at": "2026-08-08T16:51:19.994762+00:00"
+    }
+  },
+  "filing_packages": {
+    "filing_pL_LXiHr2WAj2FMn": {
+      "id": "filing_pL_LXiHr2WAj2FMn",
+      "version": 1,
+      "parent_id": "",
+      "assembly_id": "assembly_Fhn9dgcjH83F0DFm",
+      "prior_art_report_ids": [
+        "prior_fKVVyej5vIGv_pgj"
+      ],
+      "revision_request": "",
+      "package": {
+        "invention_title": "Correlation-Based Acoustic Target Distance Estimation System",
+        "invention_strategy": "Synthetic offline demonstration of a filing-readiness package linked to an accepted assembled claim.",
+        "technical_differentiators": [
+          "Acoustic transmit/receive front end",
+          "Correlation-derived range proxy",
+          "Calibrated distance-output interface"
+        ],
+        "independent_claims": [
+          {
+            "label": "System claim 1",
+            "claim_text": "1. A sensing system comprising: an ultrasonic transducer configured to transmit a coded acoustic burst toward a target; an acoustic receiver configured to detect echoes of the coded acoustic burst; a correlation circuit configured to derive a range proxy from synchronized samples of received return energy; and a processor configured to calculate a target distance from the range proxy and output a distance estimate to a control interface.",
+            "strategic_purpose": "Demonstrate the accepted assembled system concept.",
+            "support_notes": "Synthetic content requires inventor and attorney review."
+          }
+        ],
+        "dependent_claims": [
+          {
+            "label": "Dependent claim 2",
+            "claim_text": "2. The sensing system of claim 1, wherein the correlation circuit applies matched filtering to the synchronized samples.",
+            "strategic_purpose": "Add a concrete coded-return processing embodiment.",
+            "support_notes": "Add matched-filter structure, sample rates, and calibration disclosure."
+          }
+        ],
+        "abstract": "A synthetic demonstration of a system that emits a coded acoustic burst, correlates sampled return energy to derive a range proxy, and converts the proxy into target-distance information.",
+        "field": "This demonstration relates generally to target sensing and distance estimation.",
+        "background": "Existing systems can rely on a single sensing carrier or ranging architecture. The actual filing record must be supported by verified inventor facts and prior art.",
+        "summary": "The demonstration coordinates an acoustic carrier, correlation processing, calibration, and a distance-output interface.",
+        "detailed_description_outline": [
+          "System overview",
+          "Acoustic front end",
+          "Synchronized sampling",
+          "Correlation and proxy extraction",
+          "Calibration and output validation"
+        ],
+        "embodiments": [
+          "Matched-filter acoustic embodiment",
+          "Learned correlation-feature embodiment",
+          "Multi-frequency confidence-fusion embodiment"
+        ],
+        "alternative_implementations": [
+          "Optical coded return",
+          "Radar chirp correlation",
+          "Learned return-feature embedding with independent calibration"
+        ],
+        "drawing_recommendations": [
+          "Overall block diagram",
+          "Acoustic signal path",
+          "Sampling and correlation pipeline",
+          "Processing flow",
+          "Calibration routine"
+        ],
+        "support_matrix": [
+          {
+            "claim_element": "derive a range proxy from synchronized samples of received return energy",
+            "specification_support": "Describe sample timing, transmitted-code correlation, peak or feature extraction, calibration, and conversion to distance.",
+            "figure_support": "Sampling and correlation pipeline figure.",
+            "gap_or_action": "Inventors must supply tested sample rates, correlation behavior, and calibration tolerances."
+          }
+        ],
+        "prior_art_dossier": [
+          "Offline synthetic reference only; run a verified search."
+        ],
+        "novelty_positions": [
+          "Investigate whether the coordinated architecture and particular confidence/fusion logic are absent from verified references."
+        ],
+        "nonobviousness_positions": [
+          "Develop evidence for technical interaction and unexpected robustness rather than relying on mere aggregation."
+        ],
+        "enablement_review": [
+          "Provide working ranges, calibration procedures, processor requirements, and adverse-condition data."
+        ],
+        "written_description_review": [
+          "Add alternatives and parameter ranges actually possessed by the inventors."
+        ],
+        "unresolved_blockers": [
+          "No real prior-art search",
+          "No inventor verification",
+          "No experimental data"
+        ],
+        "inventor_questions": [
+          "What configurations have been built?",
+          "Which performance ranges were measured?"
+        ],
+        "attorney_questions": [
+          "Which claim category and jurisdictional strategy is appropriate?",
+          "What related applications or disclosures exist?"
+        ],
+        "readiness_dimensions": [
+          {
+            "dimension": "Technical disclosure",
+            "direction": "unknown",
+            "detail": "The offline demo contains no inventor-supplied evidence."
+          },
+          {
+            "dimension": "Prior-art coverage",
+            "direction": "unknown",
+            "detail": "A live professional-quality search has not been completed."
+          }
+        ],
+        "legal_caution": "Synthetic drafting example only. It is not a patentability opinion and is not ready for filing."
+      },
+      "created_at": "2026-08-08T16:51:19.994806+00:00"
+    }
+  },
+  "activity": [
+    {
+      "id": "event_BzEwtEQnbxp0kuh4",
+      "event_type": "case_created",
+      "title": "Offline demonstration opened",
+      "detail": "No network or OpenAI request was made.",
+      "workstream_id": "",
+      "candidate_id": "",
+      "assembly_id": "",
+      "report_id": "",
+      "created_at": "2026-08-08T16:51:19.994147+00:00"
+    },
+    {
+      "id": "event_9Aa5cvPqVthwI3D5",
+      "event_type": "assembly_created",
+      "title": "Two accepted workstreams assembled",
+      "detail": "Acoustic carrier + correlation-derived range concept",
+      "workstream_id": "",
+      "candidate_id": "",
+      "assembly_id": "assembly_Fhn9dgcjH83F0DFm",
+      "report_id": "",
+      "created_at": "2026-08-08T16:51:19.994732+00:00"
+    },
+    {
+      "id": "event_zHZXAWWMYdXMSgrn",
+      "event_type": "filing_package_created",
+      "title": "Offline filing-readiness example created",
+      "detail": "Synthetic content only.",
+      "workstream_id": "",
+      "candidate_id": "",
+      "assembly_id": "",
+      "report_id": "filing_pL_LXiHr2WAj2FMn",
+      "created_at": "2026-08-08T16:51:19.994816+00:00"
+    }
+  ],
+  "counts": {
+    "workstreams": 2,
+    "candidates": 2,
+    "accepted_candidates": 2,
+    "assemblies": 1,
+    "strategic_reports": 0,
+    "prior_art_reports": 1,
+    "filing_versions": 1
+  },
+  "analysis_job_id": "",
+  "workaround_job_id": "",
+  "explanation_job_id": "",
+  "active_job_ids": [],
+  "persistence_warning": "",
+  "revision": 1,
+  "created_at": "2026-08-08T16:51:19.994136+00:00",
+  "updated_at": "2026-08-08T16:51:19.994821+00:00"
+}

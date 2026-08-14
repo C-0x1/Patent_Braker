@@ -1,0 +1,37 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "claim_element": {
+      "maxLength": 6000,
+      "minLength": 1,
+      "title": "Claim Element",
+      "type": "string"
+    },
+    "figure_support": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Figure Support",
+      "type": "string"
+    },
+    "gap_or_action": {
+      "maxLength": 6000,
+      "minLength": 1,
+      "title": "Gap Or Action",
+      "type": "string"
+    },
+    "specification_support": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Specification Support",
+      "type": "string"
+    }
+  },
+  "required": [
+    "claim_element",
+    "specification_support",
+    "figure_support",
+    "gap_or_action"
+  ],
+  "title": "SupportMatrixRow",
+  "type": "object"
+}

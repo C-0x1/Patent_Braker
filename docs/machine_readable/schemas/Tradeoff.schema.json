@@ -1,0 +1,33 @@
+{
+  "properties": {
+    "detail": {
+      "minLength": 1,
+      "title": "Detail",
+      "type": "string"
+    },
+    "dimension": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Dimension",
+      "type": "string"
+    },
+    "direction": {
+      "default": "unknown",
+      "enum": [
+        "better",
+        "worse",
+        "mixed",
+        "neutral",
+        "unknown"
+      ],
+      "title": "Direction",
+      "type": "string"
+    }
+  },
+  "required": [
+    "dimension",
+    "detail"
+  ],
+  "title": "Tradeoff",
+  "type": "object"
+}

@@ -1,0 +1,1 @@
+1. A monitoring system comprising: an optical emitter configured to illuminate a target; a detector configured to measure reflected light from the target; and a processor configured to determine a distance to the target from the measured reflected light.

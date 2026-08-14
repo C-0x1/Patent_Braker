@@ -1,0 +1,176 @@
+[
+  {
+    "name": "ActivityEvent",
+    "file": "machine_readable/schemas/ActivityEvent.schema.json",
+    "title": "ActivityEvent",
+    "property_count": 9
+  },
+  {
+    "name": "AssemblyConflict",
+    "file": "machine_readable/schemas/AssemblyConflict.schema.json",
+    "title": "AssemblyConflict",
+    "property_count": 9
+  },
+  {
+    "name": "AssemblyConflictOption",
+    "file": "machine_readable/schemas/AssemblyConflictOption.schema.json",
+    "title": "AssemblyConflictOption",
+    "property_count": 3
+  },
+  {
+    "name": "CandidateRecord",
+    "file": "machine_readable/schemas/CandidateRecord.schema.json",
+    "title": "CandidateRecord",
+    "property_count": 14
+  },
+  {
+    "name": "ClaimAnalysis",
+    "file": "machine_readable/schemas/ClaimAnalysis.schema.json",
+    "title": "ClaimAnalysis",
+    "property_count": 10
+  },
+  {
+    "name": "ClaimAssembly",
+    "file": "machine_readable/schemas/ClaimAssembly.schema.json",
+    "title": "ClaimAssembly",
+    "property_count": 10
+  },
+  {
+    "name": "ClaimComponent",
+    "file": "machine_readable/schemas/ClaimComponent.schema.json",
+    "title": "ClaimComponent",
+    "property_count": 9
+  },
+  {
+    "name": "CrossPatentPattern",
+    "file": "machine_readable/schemas/CrossPatentPattern.schema.json",
+    "title": "CrossPatentPattern",
+    "property_count": 4
+  },
+  {
+    "name": "DeepExplanation",
+    "file": "machine_readable/schemas/DeepExplanation.schema.json",
+    "title": "DeepExplanation",
+    "property_count": 12
+  },
+  {
+    "name": "FilingClaimDraft",
+    "file": "machine_readable/schemas/FilingClaimDraft.schema.json",
+    "title": "FilingClaimDraft",
+    "property_count": 4
+  },
+  {
+    "name": "FilingPackage",
+    "file": "machine_readable/schemas/FilingPackage.schema.json",
+    "title": "FilingPackage",
+    "property_count": 24
+  },
+  {
+    "name": "FilingPackageRecord",
+    "file": "machine_readable/schemas/FilingPackageRecord.schema.json",
+    "title": "FilingPackageRecord",
+    "property_count": 8
+  },
+  {
+    "name": "GeneratedAtomicMap",
+    "file": "machine_readable/schemas/GeneratedAtomicMap.schema.json",
+    "title": "GeneratedAtomicMap",
+    "property_count": 2
+  },
+  {
+    "name": "GeneratedClaimAnalysis",
+    "file": "machine_readable/schemas/GeneratedClaimAnalysis.schema.json",
+    "title": "GeneratedClaimAnalysis",
+    "property_count": 8
+  },
+  {
+    "name": "GeneratedClaimComponent",
+    "file": "machine_readable/schemas/GeneratedClaimComponent.schema.json",
+    "title": "GeneratedClaimComponent",
+    "property_count": 7
+  },
+  {
+    "name": "GeneratedOverviewBroadMap",
+    "file": "machine_readable/schemas/GeneratedOverviewBroadMap.schema.json",
+    "title": "GeneratedOverviewBroadMap",
+    "property_count": 7
+  },
+  {
+    "name": "MultiWorkaroundProposal",
+    "file": "machine_readable/schemas/MultiWorkaroundProposal.schema.json",
+    "title": "MultiWorkaroundProposal",
+    "property_count": 19
+  },
+  {
+    "name": "PriorArtReference",
+    "file": "machine_readable/schemas/PriorArtReference.schema.json",
+    "title": "PriorArtReference",
+    "property_count": 12
+  },
+  {
+    "name": "PriorArtReport",
+    "file": "machine_readable/schemas/PriorArtReport.schema.json",
+    "title": "PriorArtReport",
+    "property_count": 8
+  },
+  {
+    "name": "PriorArtReportRecord",
+    "file": "machine_readable/schemas/PriorArtReportRecord.schema.json",
+    "title": "PriorArtReportRecord",
+    "property_count": 7
+  },
+  {
+    "name": "RecommendedWorkstream",
+    "file": "machine_readable/schemas/RecommendedWorkstream.schema.json",
+    "title": "RecommendedWorkstream",
+    "property_count": 6
+  },
+  {
+    "name": "StrategicIntelligenceReport",
+    "file": "machine_readable/schemas/StrategicIntelligenceReport.schema.json",
+    "title": "StrategicIntelligenceReport",
+    "property_count": 12
+  },
+  {
+    "name": "StrategicPatentAssessment",
+    "file": "machine_readable/schemas/StrategicPatentAssessment.schema.json",
+    "title": "StrategicPatentAssessment",
+    "property_count": 8
+  },
+  {
+    "name": "StrategicReportRecord",
+    "file": "machine_readable/schemas/StrategicReportRecord.schema.json",
+    "title": "StrategicReportRecord",
+    "property_count": 10
+  },
+  {
+    "name": "SupportMatrixRow",
+    "file": "machine_readable/schemas/SupportMatrixRow.schema.json",
+    "title": "SupportMatrixRow",
+    "property_count": 4
+  },
+  {
+    "name": "Tradeoff",
+    "file": "machine_readable/schemas/Tradeoff.schema.json",
+    "title": "Tradeoff",
+    "property_count": 3
+  },
+  {
+    "name": "WorkaroundEdit",
+    "file": "machine_readable/schemas/WorkaroundEdit.schema.json",
+    "title": "WorkaroundEdit",
+    "property_count": 6
+  },
+  {
+    "name": "WorkaroundProposal",
+    "file": "machine_readable/schemas/WorkaroundProposal.schema.json",
+    "title": "WorkaroundProposal",
+    "property_count": 18
+  },
+  {
+    "name": "Workstream",
+    "file": "machine_readable/schemas/Workstream.schema.json",
+    "title": "Workstream",
+    "property_count": 10
+  }
+]

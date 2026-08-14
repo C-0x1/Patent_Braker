@@ -1,0 +1,905 @@
+[
+  {
+    "file": "test_ai_service.py",
+    "test": "test_structured_create_is_status_aware_and_never_calls_parse",
+    "line": 155,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_output_ceiling_retries_once_with_larger_budget",
+    "line": 176,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_status_is_checked_before_invalid_truncated_json_is_parsed",
+    "line": 195,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_two_output_ceiling_responses_raise_recoverable_limit_error",
+    "line": 203,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_refusal_and_non_token_incomplete_are_terminal",
+    "line": 210,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_json_schema_capability_failure_uses_rejected_request_fallback_only",
+    "line": 221,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_optional_reasoning_controls_are_removed_after_rejected_request",
+    "line": 238,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_reported_model_token_cap_is_honored",
+    "line": 254,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_json_extraction_handles_fence_and_surrounding_text",
+    "line": 271,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_compact_analysis_refines_low_quality_result_without_discarding_first",
+    "line": 280,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_compact_output_limit_switches_to_staged_mapping_instead_of_failing",
+    "line": 294,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_long_claim_is_mapped_as_independent_bounded_sections",
+    "line": 316,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_repeated_section_truncation_uses_exact_local_fallback",
+    "line": 333,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_workaround_regenerates_unchanged_candidate",
+    "line": 356,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_workaround_rejects_two_unchanged_candidates",
+    "line": 373,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_connection_test_and_friendly_errors",
+    "line": 385,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_connection_test_drops_rejected_optional_controls",
+    "line": 396,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_deep_explanation_success",
+    "line": 408,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_strict_schema_fallback_marks_all_object_fields_required",
+    "line": 417,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_model_token_cap_parser_accepts_expected_less_than_or_equal_form",
+    "line": 423,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_client_cleanup_failure_does_not_discard_validated_result",
+    "line": 430,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_optional_compact_refinement_transport_failure_retains_first_map",
+    "line": 443,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_local_broad_fallback_stays_clause_sized_on_long_text",
+    "line": 456,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_optional_atomic_refinement_transport_failure_retains_first_section_map",
+    "line": 464,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_initial_staged_overview_rate_limit_remains_terminal",
+    "line": 485,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_ai_service.py",
+    "test": "test_initial_atomic_section_authentication_failure_remains_terminal",
+    "line": 495,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_application.py",
+    "test": "test_open_existing_rejects_stale_runtime",
+    "line": 9,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_application.py",
+    "test": "test_open_existing_opens_only_verified_loopback_runtime",
+    "line": 18,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_application.py",
+    "test": "test_open_existing_rejects_non_loopback_or_bad_bootstrap_url",
+    "line": 28,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_jobs_quality_render.py",
+    "test": "test_job_progress_completion_and_timing",
+    "line": 29,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_jobs_quality_render.py",
+    "test": "test_job_cancel_and_late_result_discard",
+    "line": 49,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_jobs_quality_render.py",
+    "test": "test_job_hard_timeout",
+    "line": 68,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_jobs_quality_render.py",
+    "test": "test_quality_gate_flags_clause_level_map",
+    "line": 84,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_jobs_quality_render.py",
+    "test": "test_quality_gate_accepts_reasonable_map",
+    "line": 94,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_jobs_quality_render.py",
+    "test": "test_proposal_similarity",
+    "line": 101,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_jobs_quality_render.py",
+    "test": "test_candidate_claim_replaces_exact_occurrence_only",
+    "line": 109,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_jobs_quality_render.py",
+    "test": "test_candidate_claim_alignment_warning",
+    "line": 118,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_jobs_quality_render.py",
+    "test": "test_queued_job_does_not_show_a_running_timeout_countdown",
+    "line": 124,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_jobs_quality_render.py",
+    "test": "test_quality_coverage_does_not_count_formatting_whitespace",
+    "line": 152,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_maintenance.py",
+    "test": "test_clear_recent_projects_removes_only_regular_session_json",
+    "line": 14,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_maintenance.py",
+    "test": "test_legacy_project_directory_is_opt_in",
+    "line": 45,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_maintenance.py",
+    "test": "test_cleanup_refuses_while_instance_lock_is_held",
+    "line": 62,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_maintenance.py",
+    "test": "test_explicit_directories_are_restricted_to_running_service_use",
+    "line": 73,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_maintenance.py",
+    "test": "test_bundled_shell_cleanup_and_dry_run",
+    "line": 78,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_maintenance.py",
+    "test": "test_cli_requires_yes_when_not_interactive",
+    "line": 111,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_maintenance.py",
+    "test": "test_launcher_clear_projects_mode_is_direct_and_idempotent",
+    "line": 127,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_maintenance.py",
+    "test": "test_cleanup_refuses_symbolic_link_sessions_directory",
+    "line": 160,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_maintenance.py",
+    "test": "test_cleanup_refuses_unsafe_instance_lock_path",
+    "line": 173,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_patent_source.py",
+    "test": "test_google_claim_is_complete",
+    "line": 35,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_patent_source.py",
+    "test": "test_justia_continuations_join_and_stop_at_next_claim",
+    "line": 46,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_patent_source.py",
+    "test": "test_duplicate_parent_wrapper_keeps_complete_individual_records",
+    "line": 53,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_patent_source.py",
+    "test": "test_single_design_claim",
+    "line": 64,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_patent_source.py",
+    "test": "test_empty_or_nonclaim_page_rejected",
+    "line": 71,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_patent_source.py",
+    "test": "test_fetch_happy_path_with_mock_transport",
+    "line": 78,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_patent_source.py",
+    "test": "test_fetch_validated_redirect",
+    "line": 88,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_patent_source.py",
+    "test": "test_fetch_blocks_cross_host_redirect",
+    "line": 101,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_patent_source.py",
+    "test": "test_fetch_http_errors",
+    "line": 110,
+    "markers": "pytest.mark.parametrize('status', [403, 404, 429, 500])",
+    "docstring": ""
+  },
+  {
+    "file": "test_patent_source.py",
+    "test": "test_fetch_rejects_non_html_and_oversize",
+    "line": 118,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_patent_source.py",
+    "test": "test_fetch_cancellation_before_network",
+    "line": 131,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_production_workflows.py",
+    "test": "test_mixed_lever_workstream_preserves_five_generation_history",
+    "line": 138,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_production_workflows.py",
+    "test": "test_conflict_assembly_preserves_surrounding_language_and_requires_resolution",
+    "line": 176,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_production_workflows.py",
+    "test": "test_complete_project_round_trip_preserves_explanations_and_all_workspaces",
+    "line": 226,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_production_workflows.py",
+    "test": "test_job_lifecycle_callbacks_run_once_for_success_timeout_and_queued_cancel",
+    "line": 271,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_production_workflows.py",
+    "test": "test_consequential_context_is_exact_preserved_and_used_by_assembly",
+    "line": 323,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_production_workflows.py",
+    "test": "test_parallel_multi_workstream_generation_and_job_cleanup",
+    "line": 405,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_production_workflows.py",
+    "test": "test_strategic_prior_art_and_filing_routes_with_mocked_provider",
+    "line": 450,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_production_workflows.py",
+    "test": "test_generation_uses_submission_snapshot_when_plan_changes_midflight",
+    "line": 552,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_production_workflows.py",
+    "test": "test_repeated_generate_click_reuses_active_job_and_creates_one_candidate",
+    "line": 613,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_production_workflows.py",
+    "test": "test_concurrent_generate_requests_share_one_registered_job",
+    "line": 656,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_production_workflows.py",
+    "test": "test_late_prior_art_and_filing_results_are_rejected_after_claim_change",
+    "line": 724,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_all_python_parses_and_compiles",
+    "line": 19,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_shell_scripts_have_valid_syntax_and_executable_mode",
+    "line": 28,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_javascript_syntax",
+    "line": 35,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_no_embedded_graphics_runtime_or_probe",
+    "line": 40,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_requirements_are_exactly_pinned_and_match_pyproject",
+    "line": 55,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_ui_contract_and_parser_smoke",
+    "line": 67,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_workflow_copy_is_present_and_responsive",
+    "line": 72,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_ui_uses_safe_dom_construction",
+    "line": 84,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_license_metadata_matches_packaged_license",
+    "line": 95,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_release_documents_are_current_and_complete",
+    "line": 103,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_branding_and_version_consistent",
+    "line": 127,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_design_plan_handoff_and_search_regression_guards",
+    "line": 135,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_recent_project_cleanup_release_contract",
+    "line": 147,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_release_contains_no_packaged_user_project_history",
+    "line": 166,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_launcher_keeps_customer_release_tree_unmodified",
+    "line": 179,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_release_ui_contract.py",
+    "test": "test_runtime_artifacts_are_ignored_by_customer_verification_but_identifiable_for_packaging",
+    "line": 186,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_state_session.py",
+    "test": "test_manual_case_and_public_payload",
+    "line": 28,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_state_session.py",
+    "test": "test_select_claim_always_uses_full_reconstructed_text",
+    "line": 39,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_state_session.py",
+    "test": "test_stale_worker_result_is_discarded",
+    "line": 51,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_state_session.py",
+    "test": "test_demo_is_complete_offline_workflow",
+    "line": 66,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_state_session.py",
+    "test": "test_analysis_and_proposal_autosave_round_trip",
+    "line": 78,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_state_session.py",
+    "test": "test_proposal_history_bounded",
+    "line": 96,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_state_session.py",
+    "test": "test_explanation_cache_and_proposal_negative_index",
+    "line": 111,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_state_session.py",
+    "test": "test_recent_session_path_traversal_blocked",
+    "line": 121,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_state_session.py",
+    "test": "test_load_session_rejects_large_malformed_and_unsafe_payload",
+    "line": 130,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_state_session.py",
+    "test": "test_saved_project_clears_transient_workstream_job_ids",
+    "line": 142,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_state_session.py",
+    "test": "test_large_claim_map_preserves_high_numbered_levers_in_one_workstream",
+    "line": 167,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_state_session.py",
+    "test": "test_clear_recent_sessions_removes_saved_projects_only",
+    "line": 185,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_state_session.py",
+    "test": "test_recent_projects_ignore_and_reject_symbolic_links",
+    "line": 199,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_text_config.py",
+    "test": "test_clean_claim_text",
+    "line": 30,
+    "markers": "pytest.mark.parametrize(('raw', 'expected'), [(' 1.  A\\n system\\xa0 comprising ', '1. A system comprising'), ('a\\u200b b\\t c', 'a b c')])",
+    "docstring": ""
+  },
+  {
+    "file": "test_text_config.py",
+    "test": "test_validate_claim_bounds",
+    "line": 34,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_text_config.py",
+    "test": "test_supported_urls_normalized",
+    "line": 48,
+    "markers": "pytest.mark.parametrize(('url', 'prefix'), [('patents.google.com/patent/US123', 'https://patents.google.com/patent/US123'), ('http://patents.justia.com/patent/example#claims', 'https://patents.justia.com/patent/example'), ('https://www.google.com/patents/US123?x=1', 'https://www.google.com/patents/US123?x=1')])",
+    "docstring": ""
+  },
+  {
+    "file": "test_text_config.py",
+    "test": "test_unsupported_urls_rejected",
+    "line": 63,
+    "markers": "pytest.mark.parametrize('url', ['https://example.com/patent/US123', 'file:///etc/passwd', 'https://user:pass@patents.google.com/patent/US123', 'https://patents.google.com:8080/patent/US123', 'https://www.google.com/search?q=patent', ''])",
+    "docstring": ""
+  },
+  {
+    "file": "test_text_config.py",
+    "test": "test_component_alignment_is_ordered_and_whitespace_tolerant",
+    "line": 68,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_text_config.py",
+    "test": "test_unmatched_component_reported",
+    "line": 79,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_text_config.py",
+    "test": "test_claim_number_hint",
+    "line": 86,
+    "markers": "pytest.mark.parametrize(('text', 'number'), [('1. A device', '1'), ('Claim 22: A method', '22'), ('A device', '')])",
+    "docstring": ""
+  },
+  {
+    "file": "test_text_config.py",
+    "test": "test_default_and_upper_structured_token_budget",
+    "line": 90,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_text_config.py",
+    "test": "test_settings_clamped_and_model_validated",
+    "line": 95,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_text_config.py",
+    "test": "test_api_key_validation_and_permissions",
+    "line": 107,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_text_config.py",
+    "test": "test_settings_round_trip_private",
+    "line": 120,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_visual_ui.py",
+    "test": "test_home_is_minimal_responsive_and_complete",
+    "line": 211,
+    "markers": "pytest.mark.parametrize('width', [280, 320, 360, 430, 768, 1024, 1440])",
+    "docstring": ""
+  },
+  {
+    "file": "test_visual_ui.py",
+    "test": "test_home_survives_large_text",
+    "line": 233,
+    "markers": "pytest.mark.parametrize('scale', [1.25, 1.5, 2.0])",
+    "docstring": ""
+  },
+  {
+    "file": "test_visual_ui.py",
+    "test": "test_demo_project_views_and_mixed_lever_workflow",
+    "line": 251,
+    "markers": "pytest.mark.parametrize('width', [280, 360, 768, 1440])",
+    "docstring": ""
+  },
+  {
+    "file": "test_visual_ui.py",
+    "test": "test_selected_levers_carry_into_plan_and_save_generate_uses_created_workstream",
+    "line": 299,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_visual_ui.py",
+    "test": "test_plan_save_is_idempotent_under_double_click",
+    "line": 374,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_visual_ui.py",
+    "test": "test_keyboard_skip_link_and_candidate_tabs",
+    "line": 393,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_visual_ui.py",
+    "test": "test_project_survives_large_text",
+    "line": 424,
+    "markers": "pytest.mark.parametrize('scale', [1.5, 2.0])",
+    "docstring": ""
+  },
+  {
+    "file": "test_visual_ui.py",
+    "test": "test_recent_projects_can_be_cleared_safely_and_responsively",
+    "line": 442,
+    "markers": "pytest.mark.parametrize('width', [280, 1024])",
+    "docstring": ""
+  },
+  {
+    "file": "test_web_server.py",
+    "test": "test_bootstrap_redirect_is_not_cacheable",
+    "line": 61,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_web_server.py",
+    "test": "test_health_auth_bootstrap_and_security_headers",
+    "line": 81,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_web_server.py",
+    "test": "test_favicon_is_empty_success_without_console_noise",
+    "line": 97,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_web_server.py",
+    "test": "test_unauthenticated_and_invalid_host_are_rejected",
+    "line": 108,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_web_server.py",
+    "test": "test_csrf_and_json_contract",
+    "line": 123,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_web_server.py",
+    "test": "test_offline_demo_case_and_exports",
+    "line": 136,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_web_server.py",
+    "test": "test_manual_case_validation",
+    "line": 156,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_web_server.py",
+    "test": "test_asset_path_traversal_and_missing_case",
+    "line": 171,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_web_server.py",
+    "test": "test_settings_strict_bounds_without_writing_real_profile",
+    "line": 183,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_web_server.py",
+    "test": "test_settings_reject_type_confusion",
+    "line": 206,
+    "markers": "",
+    "docstring": ""
+  },
+  {
+    "file": "test_web_server.py",
+    "test": "test_clear_recent_sessions_api_is_csrf_protected_and_preserves_other_files",
+    "line": 225,
+    "markers": "",
+    "docstring": ""
+  }
+]

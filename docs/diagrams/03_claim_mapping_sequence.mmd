@@ -1,0 +1,24 @@
+sequenceDiagram
+  actor User
+  participant UI
+  participant Server
+  participant Jobs
+  participant AI
+  participant OpenAI
+  User->>UI: select complete claim / map
+  UI->>Server: POST analyze
+  Server->>Jobs: submit bounded job
+  Jobs->>AI: analyze_claim(snapshot)
+  AI->>AI: choose compact or staged plan
+  AI->>OpenAI: structured Responses request
+  OpenAI-->>AI: status + output
+  AI->>AI: status before parse; Pydantic; alignment; quality
+  alt output exhausted
+    AI->>OpenAI: deliberate expanded ceiling
+  end
+  alt staged section fails
+    AI->>AI: subdivide only failing segment
+  end
+  AI-->>Jobs: canonical ClaimAnalysis
+  Jobs->>Server: revision-guarded state update + autosave
+  UI->>Server: poll job, then refresh case
